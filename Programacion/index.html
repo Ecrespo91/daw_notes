@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programación · Resumen</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  .cells { display:flex; gap:4px; flex-wrap:wrap; margin:10px 0; }
+  .cells div { width:52px; text-align:center; border:2px solid var(--c-pr); border-radius:6px; padding:6px 0 2px; font-weight:700; background:var(--panel); }
+  .cells div small { display:block; font-weight:400; color:var(--muted); font-size:11px; }
+  .gridm { display:inline-grid; gap:4px; margin:10px 0; }
+  .gridm div { width:52px; height:40px; display:flex; align-items:center; justify-content:center; border:2px solid var(--c-pr); border-radius:6px; font-weight:700; background:var(--panel); font-size:13px; }
+  .gridm div.d { background:var(--c-pr); color:#fff; }
+  .gridm div.h { border:0; background:none; color:var(--muted); font-weight:400; }
+  /* Marcas de «qué entra en el examen» */
+  .examen { display:flex; flex-wrap:wrap; gap:8px; margin:-8px 0 20px; }
+  .ex { display:inline-block; font-size:13.5px; font-weight:600; padding:4px 12px; border-radius:99px; border:1.5px solid; color:var(--text); line-height:1.35; }
+  .ex.si    { background:var(--idea);   border-color:var(--idea-b); }
+  .ex.no    { background:var(--ojo);    border-color:var(--ojo-b); }
+  .ex.quiza { background:var(--analog); border-color:var(--analog-b); }
+  .cells.pc div { width:58px; }
+  .cells.pc div.v { border-color:var(--idea-b); }
+</style>
+</head>
+<body data-subj="pr">
+<main>
+
+<div class="hero">
+  <h1>☕ Programación (C#)</h1>
+  <p>Del primer «Hola» a arrays, matrices y cadenas. En el examen de la 1ª evaluación hubo <b>4 problemas de 2,5 puntos</b>: un juego con aleatorios, accesos con arrays, cadenas (ADN) y matrices (butacas). Al final de esta página los tienes resueltos.</p>
+  <p style="margin-top:10px">🎯 <b>Examen del lunes 30 de noviembre:</b> empieza por el primer apartado, «Qué entra el lunes». En cada tema verás una etiqueta: <b>🎯 entra</b>, <b>🤔 puede entrar</b> o <b>❌ no entra</b>.</p>
+  <div class="chips"><span>T1 · Toma de contacto</span><span>T2 · Estructuras de control</span><span>T3 · Tipos de datos</span><span>T4 · Arrays y cadenas</span></div>
+</div>
+
+<!-- ============ 0. QUÉ ENTRA EL LUNES ============ -->
+<section class="tema" id="examen-lunes" data-unit="🎯 Examen del 30/11" data-short="🎯 Qué entra el lunes">
+  <h2>🎯 Qué entra en el examen del lunes 30/11</h2>
+  <p class="sub">Lo que dijo la profesora en la clase grabada del 25/11 (repaso de arrays con el ejercicio del tren)</p>
+
+  <div class="box idea"><b class="t">En una frase</b>Un <b>test</b> (solo si no lo hiciste), un <b>problema sin arrays</b> como el de los dados y un <b>problema de arrays</b> como el del tren de vagones. <b>Las matrices no entran.</b></div>
+
+  <h3>Las partes del examen</h3>
+  <div class="tw"><table>
+    <tr><th>Parte</th><th>Qué hay que saber</th><th>Para practicar</th><th>¿Seguro?</th></tr>
+    <tr><td><b>Test</b></td><td>Solo para quien no lo hizo en clase</td><td>—</td><td>🎯 Lo dijo</td></tr>
+    <tr><td><b>Problema sin arrays ni strings</b></td><td>Random, if, switch, bucles y do-while</td><td><a href="#examen">Problema 1 · dados</a></td><td>🎯 Lo dijo</td></tr>
+    <tr><td><b>Problema de arrays</b></td><td>Declarar, introducir, mostrar, sumar, contar, mayor y menor, primero y último, filtrar y validar</td><td><a href="#tren">El tren de vagones</a> (más abajo)</td><td>🎯 Lo dijo</td></tr>
+    <tr><td><b>Strings</b></td><td>Recorrer un texto, contar letras, mayúsculas y minúsculas…</td><td><a href="#cadenas">Tema 7 · Cadenas</a></td><td>🤔 Puede entrar</td></tr>
+    <tr><td><b>Matrices</b></td><td>—</td><td>—</td><td>❌ No entran</td></tr>
+  </table></div>
+  <p class="muted">Sobre los strings dijo que «los hemos repasado completo» y que lo de arrays «también sirve» para cadenas, pero no dijo claramente que vaya a haber un problema de strings. Mejor repasarlos.</p>
+
+  <h3>Cómo corrige</h3>
+  <div class="box ojo"><b class="t">Lo que dijo de la corrección</b>
+    • <b>No hay chuleta.</b> Hay que escribir de memoria <code>using System;</code>, <code>class</code>, <code>static void Main()</code> y las llaves bien puestas.<br>
+    • <b>Pedirá validar datos</b> con <code>do-while</code>.<br>
+    • El mensaje del resultado va <b>fuera del for</b>. Si lo pones dentro, se repite en cada vuelta y quita la mitad del apartado (por ejemplo, 0,25 de 0,5).<br>
+    • Al mostrar un vagón o un mes, suma 1 (<code>i + 1</code>), porque el usuario cuenta desde 1.<br>
+    • <b>No hace falta menú</b>: los apartados pueden ir uno detrás de otro.</div>
+
+  <h3>Las 2 preguntas que hay que hacerse siempre</h3>
+  <div class="box analog">Antes de escribir cada apartado de un ejercicio con arrays, la profesora se pregunta siempre lo mismo:<br>
+    <b>1. ¿Hay que recorrer el array?</b> Si hay que mirar todas las casillas → <b>bucle for</b>. Si sé exactamente qué casilla quiero → voy directa, <b>sin bucle</b>.<br>
+    <b>2. ¿Posición o contenido?</b> <code>i</code> es el <b>número de la taquilla</b>; <code>vagones[i]</code> es <b>lo que hay dentro</b>.</div>
+  <div class="cells pc">
+    <div class="v">15<small>[0]</small></div><div class="v">20<small>[1]</small></div><div class="v">35<small>[2]</small></div><div class="v">0<small>[3]</small></div><div class="v">25<small>[4]</small></div><div class="v">55<small>[5]</small></div><div class="v">10<small>[6]</small></div><div class="v">50<small>[7]</small></div>
+  </div>
+  <p>Arriba, en grande, el <b>contenido</b> (los pasajeros); debajo, pequeño, la <b>posición</b>. <code>vagones[5]</code> vale 55, y es el vagón número 6 para el usuario.</p>
+  <div class="tw"><table>
+    <tr><th>Apartado</th><th>¿Recorrer?</th><th>Lo que se escribe</th></tr>
+    <tr><td>Introducir</td><td>✅ Sí</td><td><code>vagones[i] = Convert.ToInt32(Console.ReadLine());</code></td></tr>
+    <tr><td>Mostrar</td><td>✅ Sí</td><td><code>Console.WriteLine(vagones[i]);</code></td></tr>
+    <tr><td>Sumar el total</td><td>✅ Sí</td><td><code>total = total + vagones[i];</code></td></tr>
+    <tr><td>Contar (p. ej. vacíos)</td><td>✅ Sí</td><td><code>if (vagones[i] == 0) vacios++;</code></td></tr>
+    <tr><td>El mayor</td><td>✅ Sí</td><td><code>if (vagones[i] &gt; vagones[iMayor]) iMayor = i;</code></td></tr>
+    <tr><td>Filtrar (más de X)</td><td>✅ Sí</td><td><code>if (vagones[i] &gt; limite) Console.Write(i + 1);</code></td></tr>
+    <tr><td>El primero</td><td>❌ No</td><td><code>vagones[0]</code></td></tr>
+    <tr><td>El último</td><td>❌ No</td><td><code>vagones[n - 1]</code> (con <code>n = vagones.Length</code>)</td></tr>
+    <tr><td>Modificar uno</td><td>❌ No</td><td><code>vagones[vagon] = pasajeros;</code> (validando antes)</td></tr>
+  </table></div>
+  <div class="box ojo">El error más típico: escribir <code>i</code> donde va <code>vagones[i]</code>. <code>total = total + i</code> suma las <b>posiciones</b> (0 + 1 + 2…), no los pasajeros. La profesora lo llamó «comparar peras con manzanas».</div>
+
+  <h3 id="tren">Ejercicio tipo: el tren de 8 vagones (como lo hizo en clase)</h3>
+  <p>Dijo que este es «el ejercicio tipo» del examen. Cada apartado lleva su pregunta de «¿recorrer?».</p>
+<pre class="code"><span class="k">using</span> System;
+
+<span class="k">class</span> <span class="t">Tren</span>
+{
+    <span class="k">static void</span> Main()
+    {
+        <span class="k">int</span>[] vagones = <span class="k">new int</span>[8];                    <span class="c">// declarar</span>
+
+        <span class="c">// a. Introducir → ¿recorrer? SÍ</span>
+        Console.WriteLine(<span class="s">"Introduce pasajeros"</span>);
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; vagones.Length; i++)
+        {
+            Console.Write(<span class="s">"Vagón {0}: "</span>, i + 1);
+            vagones[i] = Convert.ToInt32(Console.ReadLine());
+        }
+
+        <span class="c">// Mostrar → ¿recorrer? SÍ</span>
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; vagones.Length; i++)
+            Console.WriteLine(<span class="s">"Vagón {0}: {1}"</span>, i + 1, vagones[i]);
+
+        <span class="c">// b. Total → ¿recorrer? SÍ. Se suma el CONTENIDO</span>
+        <span class="k">int</span> total = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; vagones.Length; i++)
+            total = total + vagones[i];
+        Console.WriteLine(<span class="s">"Total de pasajeros: "</span> + total);   <span class="c">// ¡FUERA del for!</span>
+
+        <span class="c">// c. Vagón con más pasajeros → ¿recorrer? SÍ. Guardo la POSICIÓN</span>
+        <span class="k">int</span> iMayor = 0;                                   <span class="c">// de momento, el primero</span>
+        <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; vagones.Length; i++)
+            <span class="k">if</span> (vagones[i] &gt; vagones[iMayor])
+                iMayor = i;
+        Console.WriteLine(<span class="s">"El vagón con más pasajeros es el {0} con {1}"</span>, iMayor + 1, vagones[iMayor]);
+
+        <span class="c">// d. Último → ¿recorrer? NO</span>
+        <span class="k">int</span> n = vagones.Length;
+        Console.WriteLine(<span class="s">"El último vagón tiene "</span> + vagones[n - 1]);
+
+        <span class="c">// e. Primero → ¿recorrer? NO. Siempre es el 0</span>
+        Console.WriteLine(<span class="s">"El primer vagón tiene "</span> + vagones[0]);
+
+        <span class="c">// f. Vagones con más de X → primero PIDO el límite, luego recorro</span>
+        Console.Write(<span class="s">"Introduce el límite: "</span>);
+        <span class="k">int</span> limite = Convert.ToInt32(Console.ReadLine());
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; vagones.Length; i++)
+            <span class="k">if</span> (vagones[i] &gt; limite)                     <span class="c">// comparo el CONTENIDO</span>
+                Console.Write((i + 1) + <span class="s">" "</span>);              <span class="c">// muestro la POSICIÓN + 1</span>
+        Console.WriteLine();
+
+        <span class="c">// g. Modificar un vagón → ¿recorrer? NO. Pero hay que VALIDAR</span>
+        <span class="k">int</span> vagon;
+        <span class="k">do</span>
+        {
+            Console.Write(<span class="s">"¿Qué vagón quieres modificar? "</span>);
+            vagon = Convert.ToInt32(Console.ReadLine()) - 1;  <span class="c">// el usuario dice 1 → posición 0</span>
+            <span class="k">if</span> (vagon &lt; 0 || vagon &gt;= vagones.Length)
+                Console.WriteLine(<span class="s">"Vagón no válido"</span>);
+        } <span class="k">while</span> (vagon &lt; 0 || vagon &gt;= vagones.Length);   <span class="c">// misma condición que el if</span>
+
+        <span class="k">int</span> pasajeros;
+        <span class="k">do</span>
+        {
+            Console.Write(<span class="s">"Nuevo número de pasajeros: "</span>);
+            pasajeros = Convert.ToInt32(Console.ReadLine());
+            <span class="k">if</span> (pasajeros &lt; 0)
+                Console.WriteLine(<span class="s">"Número no válido"</span>);
+        } <span class="k">while</span> (pasajeros &lt; 0);
+        vagones[vagon] = pasajeros;
+
+        <span class="c">// Extra (le gusta pedir «contar»): vagones vacíos</span>
+        <span class="k">int</span> vacios = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; vagones.Length; i++)
+            <span class="k">if</span> (vagones[i] == 0)
+                vacios++;
+        Console.WriteLine(<span class="s">"Hay {0} vagones vacíos"</span>, vacios);
+    }
+}</pre>
+  <div class="box truco"><b class="t">Datos de prueba (los mismos que usó ella)</b><code>15 20 35 0 25 55 10 50</code> → total 210 · el vagón con más pasajeros es el 6 (55) · el primero tiene 15 y el último 50 · con límite 20 salen los vagones 2 3 5 6 8 · hay 1 vagón vacío.</div>
+
+  <h3>El truco para validar con do-while</h3>
+  <div class="flow">
+    <div class="st"><b>1. Escribe el if del error</b>«si el vagón es menor que 0 <b>o</b> mayor o igual que la longitud…»</div>
+    <div class="ar">→</div>
+    <div class="st"><b>2. Copia la misma condición</b>en el <code>while</code> del final</div>
+    <div class="ar">→</div>
+    <div class="st"><b>3. Se lee así</b>«repite <b>mientras</b> haya error»</div>
+  </div>
+  <div class="box ojo">Un <code>if</code> solo no basta: si el usuario se vuelve a equivocar, el programa ya no lo comprueba. Por eso el <code>if</code> va <b>dentro de un do-while</b>.</div>
+
+  <h3>Qué repasar de esta página</h3>
+  <div class="tw"><table class="centro-datos">
+    <tr><th>Tema</th><th>¿Entra?</th><th>Lo importante</th></tr>
+    <tr><td><a href="#conceptos">Conceptos y primer programa</a></td><td>🎯</td><td>El esqueleto del programa, de memoria</td></tr>
+    <tr><td><a href="#llaves">⭐ ¿Punto y coma o llaves?</a></td><td>🎯</td><td>Las llaves bien puestas</td></tr>
+    <tr><td><a href="#tipos">Variables, tipos y operadores</a></td><td>🎯</td><td><code>int</code>, <code>double</code>, <code>Convert</code>, <code>%</code></td></tr>
+    <tr><td><a href="#if">Condiciones: if y switch</a></td><td>🎯</td><td>Condiciones con <code>&amp;&amp;</code> y <code>||</code>, switch</td></tr>
+    <tr><td><a href="#bucles">Bucles y patrones</a></td><td>🎯</td><td>for, do-while, plantillas de contar, acumular y validar</td></tr>
+    <tr><td><a href="#arrays">Arrays (vectores)</a></td><td>🎯</td><td>Hasta «Buscar el máximo». Insertar, borrar, ordenar y struct no los nombró</td></tr>
+    <tr><td><a href="#matrices">Matrices</a></td><td>❌</td><td>No entran</td></tr>
+    <tr><td><a href="#cadenas">Cadenas (string)</a></td><td>🤔</td><td>Recorrer un texto y contar</td></tr>
+    <tr><td><a href="#examen">⭐ Examen 1ª ev. resuelto</a></td><td>🎯</td><td>Problemas 1 (dados) y 2 (accesos). El 4 es de matrices: no entra</td></tr>
+  </table></div>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Quieres saber cuántos pasajeros hay en el primer vagón. ¿Hace falta un bucle?</summary><div>No. Vas directa a la casilla: <code>vagones[0]</code>.</div></details>
+    <details><summary>¿Qué está mal en <code>total = total + i;</code>?</summary><div>Suma la posición, no el contenido. Tiene que ser <code>total = total + vagones[i];</code>.</div></details>
+    <details><summary>¿Dónde va el <code>Console.WriteLine</code> del total: dentro o fuera del for?</summary><div>Fuera. Dentro se repetiría en cada vuelta y en el examen te quitan puntos.</div></details>
+    <details><summary>¿Por qué el último vagón es <code>vagones[n - 1]</code> y no <code>vagones[n]</code>?</summary><div>Porque las posiciones empiezan en 0: con 8 vagones van de 0 a 7. <code>vagones[8]</code> no existe y da IndexOutOfRangeException («el acantilado», como dijo la profe).</div></details>
+  </div>
+  <p class="fuente">Fuente: grabación de la clase del 25/11/2026 (repaso de arrays), vectores2026</p>
+</section>
+
+<!-- ============ 1. CONCEPTOS ============ -->
+<section class="tema" id="conceptos" data-unit="T1 y T3 · Primer programa y tipos" data-short="1. Conceptos y primer programa 🎯">
+  <h2>1. Conceptos básicos y primer programa</h2>
+  <p class="sub">T1 · Qué es programar y cómo se escribe un programa en C#</p>
+  <div class="examen"><span class="ex si">🎯 Entra: el esqueleto del programa (<code>using</code>, <code>class</code>, <code>Main</code>), de memoria y sin chuleta</span></div>
+
+  <div class="box idea"><b class="t">En una frase</b><b>Programar</b> es escribir instrucciones muy precisas para que el ordenador haga una tarea. El ordenador no adivina nada: hace <b>exactamente</b> lo que pone, en el orden en que lo pone.</div>
+  <div class="box analog">Un programa es como una <b>receta de cocina</b> para alguien que no sabe nada: «coge 2 huevos, bátelos, si la mezcla está espesa añade leche, repite hasta que no haya grumos…». Si te saltas un paso o lo escribes ambiguo, el resultado sale mal.</div>
+  <div class="grid">
+    <div class="card"><h4>Programa</h4><p>Conjunto de órdenes para el ordenador, escritas en un lenguaje que pueda entender.</p></div>
+    <div class="card"><h4>Algoritmo</h4><p>La lista de pasos para resolver un problema. Tiene que tener un número <b>finito</b> de pasos y terminar.</p></div>
+    <div class="card"><h4>Pseudocódigo</h4><p>El algoritmo escrito en un idioma «inventado», parecido al español (Si… Fin Si), para pensar antes de programar. Se puede probar con PSeInt.</p></div>
+  </div>
+
+  <h3>Lenguajes de alto y de bajo nivel</h3>
+  <div class="stack" style="max-width:640px">
+    <div style="background:#e8590c"><b>Alto nivel</b>: se parece al inglés (C#, Java, Python). Fácil de leer: <code style="background:none;color:#fff">Console.WriteLine("Hola");</code></div>
+    <div style="background:#f76707"><b>Bajo nivel</b>: ensamblador (<code style="background:none;color:#fff">mov ah, 9</code>). Más control, pero mucho más difícil</div>
+    <div style="background:#ff922b"><b>Código máquina</b>: ceros y unos (<code style="background:none;color:#fff">1000 0011 1101…</code>). Es lo único que entiende la CPU</div>
+  </div>
+
+  <h3>¿Cómo se traduce lo que escribes?</h3>
+  <p>Tú escribes en alto nivel (el <b>código fuente</b>), pero la CPU solo entiende código máquina. Alguien tiene que traducir:</p>
+  <figure class="svg">
+    <svg viewBox="0 0 640 230" width="640" role="img" aria-label="Compilador, intérprete y máquina virtual">
+      <defs><marker id="p-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <text x="10" y="40" text-anchor="start" font-weight="700">Compilador</text><text x="10" y="56" text-anchor="start" font-size="11" style="fill:var(--muted)">C, Pascal</text>
+        <rect x="120" y="22" width="100" height="40" rx="6" class="bx"/><text x="170" y="40">📄 hola.c</text><text x="170" y="55" font-size="10.5">código fuente</text>
+        <path class="ln" d="M220 42 H268" marker-end="url(#p-a)"/>
+        <rect x="270" y="22" width="110" height="40" rx="6" style="fill:#e8590c"/><text x="325" y="47" font-weight="700" style="fill:#fff">compilador</text>
+        <path class="ln" d="M380 42 H428" marker-end="url(#p-a)"/>
+        <rect x="430" y="22" width="100" height="40" rx="6" class="bx"/><text x="480" y="40">⚙️ hola.exe</text><text x="480" y="55" font-size="10.5">se ejecuta solo</text>
+        <text x="585" y="46" font-size="11" style="fill:var(--muted)">traduce</text><text x="585" y="60" font-size="11" style="fill:var(--muted)">todo de una vez</text>
+
+        <text x="10" y="114" text-anchor="start" font-weight="700">Intérprete</text><text x="10" y="130" text-anchor="start" font-size="11" style="fill:var(--muted)">Python, PHP</text>
+        <rect x="120" y="96" width="100" height="40" rx="6" class="bx"/><text x="170" y="114">📄 hola.py</text><text x="170" y="129" font-size="10.5">código fuente</text>
+        <path class="ln" d="M220 116 H268" marker-end="url(#p-a)"/>
+        <rect x="270" y="96" width="110" height="40" rx="6" style="fill:#e8590c"/><text x="325" y="121" font-weight="700" style="fill:#fff">intérprete</text>
+        <path class="ln" d="M380 116 H428" marker-end="url(#p-a)"/>
+        <rect x="430" y="96" width="100" height="40" rx="6" class="bx"/><text x="480" y="121">▶ se ejecuta</text>
+        <text x="585" y="114" font-size="11" style="fill:var(--muted)">traduce línea</text><text x="585" y="128" font-size="11" style="fill:var(--muted)">a línea, cada vez</text>
+
+        <text x="10" y="188" text-anchor="start" font-weight="700">Máquina virtual</text><text x="10" y="204" text-anchor="start" font-size="11" style="fill:var(--muted)">Java, <tspan font-weight="700">C#</tspan></text>
+        <rect x="120" y="170" width="100" height="40" rx="6" class="bx"/><text x="170" y="188">📄 Hola.cs</text><text x="170" y="203" font-size="10.5">código fuente</text>
+        <path class="ln" d="M220 190 H268" marker-end="url(#p-a)"/>
+        <rect x="270" y="170" width="110" height="40" rx="6" style="fill:#e8590c"/><text x="325" y="188" font-weight="700" style="fill:#fff">compilador</text><text x="325" y="203" font-size="10.5" style="fill:#fff">a código intermedio</text>
+        <path class="ln" d="M380 190 H428" marker-end="url(#p-a)"/>
+        <rect x="430" y="170" width="100" height="40" rx="6" class="bx"/><text x="480" y="188">.NET (o JVM)</text><text x="480" y="203" font-size="10.5">lo ejecuta</text>
+        <text x="585" y="188" font-size="11" style="fill:var(--muted)">funciona en</text><text x="585" y="202" font-size="11" style="fill:var(--muted)">cualquier sistema</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Traductor</th><th>Cómo funciona</th><th>Ejemplos</th></tr>
+    <tr><td><b>Ensamblador</b></td><td>Traduce de ensamblador a código máquina, casi palabra por palabra</td><td>ASM</td></tr>
+    <tr><td><b>Compilador</b></td><td>Traduce <b>todo</b> el programa de una vez y crea un <b>.exe</b>, que funciona sin el compilador (en el mismo sistema operativo)</td><td>C, Pascal</td></tr>
+    <tr><td><b>Intérprete</b></td><td>Traduce cada orden <b>justo cuando se ejecuta</b>. No crea .exe: hay que tener el código fuente y el intérprete</td><td>PHP, Python</td></tr>
+    <tr><td><b>Máquina virtual</b></td><td>Compila a un código «intermedio» que la máquina virtual ejecuta en cualquier equipo que la tenga</td><td>Java (JVM), <b>C# (.NET)</b></td></tr>
+  </table></div>
+
+  <h3>Tu primer programa en C#, línea a línea</h3>
+<pre class="code"><span class="k">using</span> System;                 <span class="c">// trae las herramientas básicas, como Console</span>
+
+<span class="k">class</span> <span class="t">Saludo</span>                  <span class="c">// todo programa vive dentro de una "clase"</span>
+{
+    <span class="k">static void</span> Main()        <span class="c">// aquí EMPIEZA a ejecutarse el programa</span>
+    {
+        Console.Write(<span class="s">"¿Cómo te llamas? "</span>);       <span class="c">// escribe en pantalla, sin saltar de línea</span>
+        <span class="k">string</span> nombre = Console.ReadLine();    <span class="c">// espera a que el usuario escriba y pulse Intro</span>
+        Console.WriteLine(<span class="s">"Hola, {0}"</span>, nombre); <span class="c">// escribe y salta de línea. {0} = el primer dato</span>
+        Console.WriteLine(<span class="s">$"Hola, {nombre}"</span>);   <span class="c">// lo mismo, con interpolación ($)</span>
+    }
+}</pre>
+  <div class="flow">
+    <div class="st">Pantalla: <b>¿Cómo te llamas?</b></div><div class="ar">→</div>
+    <div class="st">El usuario escribe <b>Ana</b> e Intro</div><div class="ar">→</div>
+    <div class="st">Pantalla: <b>Hola, Ana</b></div>
+  </div>
+  <div class="box ojo">Cada orden termina en <code>;</code> y los bloques van entre <code>{ }</code> (lo tienes explicado a fondo en el apartado siguiente). C# distingue <b>mayúsculas de minúsculas</b>: <code>Main</code> no es lo mismo que <code>main</code>.</div>
+  <ul>
+    <li><b>Comentarios:</b> notas para personas que el ordenador ignora: <code>// una línea</code> y <code>/* varias líneas */</code>.</li>
+    <li><b>Identificadores</b> (los nombres que inventas para tus variables): empiezan por letra o <code>_</code>, sin espacios ni tildes, y no pueden ser palabras reservadas como <code>int</code> o <code>class</code>.</li>
+    <li><b>Dónde programar:</b> el compilador de .NET + un editor (Geany, VS Code), Visual Studio Community o Mono en Linux.</li>
+  </ul>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué diferencia hay entre un compilador y un intérprete?</summary><div>El compilador traduce todo de una vez y genera un ejecutable que funciona solo. El intérprete traduce y ejecuta orden a orden, y siempre hace falta tenerlo instalado.</div></details>
+    <details><summary>¿Qué muestra <code>Console.WriteLine("{1}-{0}", 5, 7);</code>?</summary><div>7-5 ({1} es el segundo dato y {0} el primero).</div></details>
+    <details><summary>¿Qué diferencia hay entre Write y WriteLine?</summary><div>WriteLine salta a la línea siguiente después de escribir; Write no.</div></details>
+  </div>
+  <p class="fuente">Fuente: programacion2025-tema01-tomaContacto.pdf</p>
+</section>
+
+<!-- ============ ESPECIAL: ; y { } ============ -->
+<section class="tema" id="llaves" data-unit="T1 y T3 · Primer programa y tipos" data-short="⭐ ¿Punto y coma o llaves? 🎯">
+  <h2>⭐ Especial: ¿cuándo va <code>;</code> y cuándo van <code>{ }</code>?</h2>
+  <p class="sub">El error que más se repite al empezar a programar en C#</p>
+  <div class="examen"><span class="ex si">🎯 Entra: la profesora pidió «las llaves bien puestas»</span></div>
+
+  <div class="box idea"><b class="t">En una frase</b><code>;</code> <b>termina una orden</b>.<br><code>{ }</code> <b>agrupan varias órdenes</b> en un bloque que pertenece a algo: una clase, un método, un if, un bucle…</div>
+  <div class="box analog">Piensa en un texto. El <code>;</code> es el <b>punto final de una frase</b>: «Escribe hola.» Las <code>{ }</code> son una <b>caja</b> con una etiqueta que dice a quién pertenece lo de dentro: «Si llueve → {coge el paraguas. cierra la ventana.}». La etiqueta («si llueve») no es una frase completa: anuncia la caja, así que <b>no lleva punto</b>.</div>
+
+  <h3>La regla de oro</h3>
+  <div class="grid">
+    <div class="card"><div class="big">✅;</div><h4>Si la línea HACE algo</h4><p>Declarar, asignar, llamar a un método, return, break… → termina en <code>;</code></p></div>
+    <div class="card"><div class="big">📦{</div><h4>Si la línea ANUNCIA algo</h4><p><code>class</code>, <code>Main()</code>, <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>switch</code>, <code>try</code>… → <b>sin</b> <code>;</code> y a continuación se abre <code>{</code></p></div>
+  </div>
+
+  <h3>Un programa anotado</h3>
+<pre class="code"><span class="k">using</span> System;<span class="s">                                  ← ; orden</span>
+
+<span class="k">class</span> <span class="t">Notas</span><span class="n">                                     ← anuncia: sin ;</span>
+{                                               <span class="n">← abre la caja de la clase</span>
+    <span class="k">static void</span> Main()<span class="n">                         ← anuncia: sin ;</span>
+    {                                           <span class="n">← abre la caja de Main</span>
+        <span class="k">int</span> suma = 0;<span class="s">                           ← ; orden (declarar)</span>
+        <span class="k">for</span> (<span class="k">int</span> i = 0<span class="k">;</span> i &lt; 3<span class="k">;</span> i++)<span class="n">           ← anuncia: sin ; al final</span>
+        {                                       <span class="n">← abre la caja del for</span>
+            Console.Write(<span class="s">"Nota: "</span>);<span class="s">          ← ; orden (llamada)</span>
+            suma += Convert.ToInt32(Console.ReadLine());<span class="s"> ← ;</span>
+        }                                       <span class="n">← cierra el for: sin ;</span>
+        <span class="k">if</span> (suma &gt;= 15)<span class="n">                         ← anuncia: sin ;</span>
+        {
+            Console.WriteLine(<span class="s">"Aprobado"</span>);<span class="s">      ← ;</span>
+        }
+        <span class="k">else</span><span class="n">                                    ← anuncia: sin ;</span>
+        {
+            Console.WriteLine(<span class="s">"Suspenso"</span>);<span class="s">      ← ;</span>
+        }
+    }                                           <span class="n">← cierra Main</span>
+}                                               <span class="n">← cierra la clase</span></pre>
+  <p class="muted">En verde, las órdenes que acaban en <code>;</code>. En naranja, lo que anuncia un bloque y las llaves que lo abren y cierran.</p>
+
+  <h3>Chuleta</h3>
+  <div class="tw"><table class="centro-datos">
+    <tr><th>Escribes…</th><th>¿Lleva <code>;</code> al final?</th><th>¿Abre <code>{ }</code>?</th></tr>
+    <tr><td><code>int n = 5</code></td><td>✅ Sí</td><td>—</td></tr>
+    <tr><td><code>n = n + 1</code> · <code>n++</code></td><td>✅ Sí</td><td>—</td></tr>
+    <tr><td><code>Console.WriteLine("Hola")</code></td><td>✅ Sí</td><td>—</td></tr>
+    <tr><td><code>return x</code> · <code>break</code> · <code>continue</code></td><td>✅ Sí</td><td>—</td></tr>
+    <tr><td><code>using System</code></td><td>✅ Sí</td><td>—</td></tr>
+    <tr><td><code>class Programa</code> · <code>static void Main()</code></td><td>❌ No</td><td>✅ Sí</td></tr>
+    <tr><td><code>if (…)</code> · <code>else</code> · <code>else if (…)</code></td><td>❌ No</td><td>✅ Sí</td></tr>
+    <tr><td><code>for (…)</code> · <code>while (…)</code> · <code>foreach (…)</code></td><td>❌ No</td><td>✅ Sí</td></tr>
+    <tr><td><code>switch (…)</code> · <code>try</code> · <code>catch (…)</code></td><td>❌ No</td><td>✅ Sí</td></tr>
+    <tr><td><code>}</code> que cierra un bloque</td><td>❌ No</td><td>—</td></tr>
+    <tr><td><code>do { … } while (…)</code></td><td>✅ <b>Sí, después del while</b></td><td>✅ Sí, tras el do</td></tr>
+    <tr><td><code>int[] v = { 1, 2, 3 }</code></td><td>✅ <b>Sí, después de la }</b></td><td>Son llaves de valores, no de bloque</td></tr>
+  </table></div>
+
+  <h3>⚠️ Las 4 trampas que más fallan</h3>
+  <h4>1. Punto y coma detrás de if, for o while</h4>
+<pre class="code"><span class="k">if</span> (nota &gt;= 5)<span class="k">;</span>                  <span class="c">// ✘ el ; es una orden VACÍA: el if "hace nada"</span>
+{
+    Console.WriteLine(<span class="s">"Aprobado"</span>);  <span class="c">// ...y esto se ejecuta SIEMPRE</span>
+}
+
+<span class="k">while</span> (i &lt; 10)<span class="k">;</span>                  <span class="c">// ✘ bucle infinito: repite "nada" y nunca cambia i</span>
+{ i++; }</pre>
+  <div class="box ojo">Compila (como mucho da un aviso), así que <b>no te avisa con un error</b>. Si un if «siempre entra» o un bucle se cuelga, busca un <code>;</code> justo después del paréntesis.</div>
+
+  <h4>2. El do-while sí lleva ;</h4>
+<pre class="code"><span class="k">do</span>
+{
+    n = Convert.ToInt32(Console.ReadLine());
+} <span class="k">while</span> (n &lt; 0)<span class="s">;</span>                  <span class="c">// ✔ aquí SÍ: el while cierra la orden do-while</span></pre>
+  <p>Truco: el <code>while</code> del do-while va <b>al final</b> y cierra la orden, por eso lleva <code>;</code>. El <code>while</code> normal va <b>al principio</b>, anuncia el bloque y no lo lleva.</p>
+
+  <h4>3. Los ; de dentro del for no son finales</h4>
+<pre class="code"><span class="k">for</span> (<span class="k">int</span> i = 0<span class="s">;</span> i &lt; 10<span class="s">;</span> i++)        <span class="c">// los dos ; SEPARAN las 3 partes: inicio ; condición ; incremento</span>
+{                                  <span class="c">// detrás del ) no va ;</span>
+    ...
+}</pre>
+
+  <h4>4. Llaves sin cerrar o desordenadas</h4>
+<pre class="code"><span class="k">if</span> (a &gt; b)
+{
+    Console.WriteLine(<span class="s">"a"</span>);
+<span class="k">else</span>                               <span class="c">// ✘ falta la } antes del else</span>
+{ ... }</pre>
+  <div class="box truco"><b class="t">Para no perderte con las llaves</b>
+    1. Cuando abras <code>{</code>, escribe ya la <code>}</code> y luego rellena el hueco.<br>
+    2. <b>Indenta</b>: todo lo que hay dentro de una llave va 4 espacios más a la derecha. Si al final la última <code>}</code> no queda pegada a la izquierda, falta o sobra una.<br>
+    3. Cada <code>{</code> tiene su <code>}</code> justo debajo, en la misma columna.<br>
+    4. En Visual Studio, al poner el cursor junto a una llave, se resalta su pareja.</div>
+
+  <h3>¿Puedo quitar las llaves?</h3>
+  <p>Si el bloque tiene <b>una sola orden</b>, C# deja quitar las llaves:</p>
+<pre class="code"><span class="k">if</span> (n &gt; 0) Console.WriteLine(<span class="s">"Positivo"</span>);       <span class="c">// ✔ válido: una sola orden</span>
+
+<span class="k">if</span> (n &gt; 0)
+    Console.WriteLine(<span class="s">"Positivo"</span>);
+    contador++;                              <span class="c">// ✘ ¡esto ya NO es del if! Se ejecuta siempre</span></pre>
+  <div class="box ojo">La indentación engaña: sin llaves, <b>solo la primera orden</b> pertenece al if o al bucle. Recomendación del tema 2: <b>pon siempre las llaves</b>, aunque haya una sola orden.</div>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba: ¿qué falla?</h4>
+    <details><summary><code>static void Main();</code></summary><div>Sobra el <code>;</code>: Main anuncia un bloque, así que va seguido de <code>{</code>.</div></details>
+    <details><summary><code>int edad = 18</code> (en una línea sola)</summary><div>Falta el <code>;</code> al final: es una orden.</div></details>
+    <details><summary><code>for (int i = 0; i &lt; 5; i++);  Console.Write(i);</code></summary><div>El <code>;</code> tras el paréntesis deja el for vacío. Además, <code>i</code> ya no existe fuera del for: error de compilación.</div></details>
+    <details><summary><code>do { x++; } while (x &lt; 5)</code></summary><div>Falta el <code>;</code> final del do-while.</div></details>
+    <details><summary><code>int[] dias = { 31, 28, 31 }</code></summary><div>Falta el <code>;</code> tras la llave: es una declaración (una orden), aunque tenga llaves.</div></details>
+    <details><summary><code>if (x &gt; 0) { Console.WriteLine("Sí"); };</code></summary><div>El <code>;</code> tras la <code>}</code> sobra. No da error (es una orden vacía), pero no se pone.</div></details>
+  </div>
+  <p class="fuente">Basado en: tema01 (estructura del programa), tema02 (2.1.6 «el peligro de la asignación en un if», 2.2.9 «las llaves son recomendables»)</p>
+</section>
+
+<!-- ============ 2. TIPOS ============ -->
+<section class="tema" id="tipos" data-unit="T1 y T3 · Primer programa y tipos" data-short="2. Variables, tipos y operadores 🎯">
+  <h2>2. Variables, tipos de datos y operadores</h2>
+  <p class="sub">T1 y T3 · Dónde se guardan los datos y cómo se hacen cuentas con ellos</p>
+  <div class="examen"><span class="ex si">🎯 Entra: tipos, <code>Convert</code>, <code>Console.ReadLine</code> y <code>Console.Write</code></span></div>
+
+  <div class="box idea"><b class="t">En una frase</b>Una <b>variable</b> es una <b>caja con nombre</b> donde el programa guarda un dato para usarlo después. El <b>tipo</b> dice qué puede ir dentro (números enteros, decimales, texto…) y cuánto espacio ocupa.</div>
+  <figure class="svg">
+    <svg viewBox="0 0 620 150" width="620" role="img" aria-label="Variables como cajas con nombre, tipo y valor">
+      <g font-size="12.5" text-anchor="middle">
+        <g><rect x="20" y="40" width="130" height="64" rx="8" style="fill:#fff3bf;stroke:#e0a100" stroke-width="2"/><text x="85" y="80" font-size="22" font-weight="700" font-family="Consolas,monospace" style="fill:#5c4400">18</text><text x="85" y="28" font-weight="700">edad</text><text x="85" y="124" style="fill:var(--muted)">int · número entero</text></g>
+        <g><rect x="170" y="40" width="130" height="64" rx="8" style="fill:#d0ebff;stroke:#1c7ed6" stroke-width="2"/><text x="235" y="80" font-size="22" font-weight="700" font-family="Consolas,monospace" style="fill:#0b3a66">8.25</text><text x="235" y="28" font-weight="700">nota</text><text x="235" y="124" style="fill:var(--muted)">double · decimal</text></g>
+        <g><rect x="320" y="40" width="130" height="64" rx="8" style="fill:#d3f9d8;stroke:#2f9e44" stroke-width="2"/><text x="385" y="80" font-size="20" font-weight="700" font-family="Consolas,monospace" style="fill:#1b4d2b">"Ana"</text><text x="385" y="28" font-weight="700">nombre</text><text x="385" y="124" style="fill:var(--muted)">string · texto</text></g>
+        <g><rect x="470" y="40" width="130" height="64" rx="8" style="fill:#f3d9fa;stroke:#ae3ec9" stroke-width="2"/><text x="535" y="80" font-size="20" font-weight="700" font-family="Consolas,monospace" style="fill:#5f1d6e">true</text><text x="535" y="28" font-weight="700">aprobado</text><text x="535" y="124" style="fill:var(--muted)">bool · sí / no</text></g>
+        <text x="310" y="146" font-size="11.5" style="fill:var(--muted)">arriba, el nombre · dentro, el valor · debajo, el tipo</text>
+      </g>
+    </svg>
+  </figure>
+<pre class="code"><span class="k">int</span> edad;          <span class="c">// 1. declarar: crear la caja vacía</span>
+edad = 18;          <span class="c">// 2. asignar: meter un valor (el = significa "guarda", no "es igual")</span>
+edad = edad + 1;    <span class="c">// 3. cambiar: ahora vale 19</span>
+<span class="k">int</span> año = 2025;    <span class="c">// declarar y asignar a la vez</span></pre>
+
+  <h3>Los tipos de datos</h3>
+  <div class="tw"><table>
+    <tr><th>Tipo</th><th>Guarda</th><th>Tamaño / rango</th><th>Ejemplo</th></tr>
+    <tr><td><code>byte</code></td><td>entero pequeño, sin negativos</td><td>1 B · 0 a 255</td><td><code>byte edad = 74;</code></td></tr>
+    <tr><td><code>short</code></td><td>entero</td><td>2 B · ±32 767</td><td></td></tr>
+    <tr><td><code>int</code> ⭐</td><td>entero (el más usado)</td><td>4 B · ±2 147 483 647</td><td><code>int n = 5;</code></td></tr>
+    <tr><td><code>long</code></td><td>entero muy grande</td><td>8 B</td><td><code>long x = 10000000000;</code></td></tr>
+    <tr><td><code>float</code></td><td>decimal</td><td>4 B · unas 7 cifras</td><td><code>float f = 2.5f;</code></td></tr>
+    <tr><td><code>double</code> ⭐</td><td>decimal (el más usado)</td><td>8 B · unas 15 cifras</td><td><code>double nota = 8.25;</code></td></tr>
+    <tr><td><code>decimal</code></td><td>dinero (muy preciso)</td><td>16 B</td><td><code>decimal p = 9.99m;</code></td></tr>
+    <tr><td><code>char</code></td><td>una sola letra o símbolo</td><td>entre comillas simples</td><td><code>char c = 'A';</code></td></tr>
+    <tr><td><code>string</code></td><td>texto</td><td>entre comillas dobles</td><td><code>string s = "Hola";</code></td></tr>
+    <tr><td><code>bool</code></td><td>verdadero o falso</td><td><code>true</code> / <code>false</code></td><td><code>bool fin = false;</code></td></tr>
+  </table></div>
+  <p>Una <b>u</b> delante (<code>uint</code>, <code>ushort</code>, <code>ulong</code>) significa sin signo: solo positivos. <code>sbyte</code> es un byte con signo. <code>const double PI = 3.14;</code> crea una <b>constante</b>, que no se puede cambiar. <code>var x = 5;</code> deja que C# deduzca el tipo.</p>
+
+  <h3>Leer datos del teclado</h3>
+  <div class="box ojo"><b class="t">Lo más importante</b><code>Console.ReadLine()</code> siempre devuelve <b>texto</b> (string), aunque el usuario escriba un número. Para hacer cuentas hay que <b>convertirlo</b>. Si escribe «hola» donde esperabas un número, salta un error: <b>FormatException</b>.</div>
+<pre class="code"><span class="k">int</span>    n = Convert.ToInt32(Console.ReadLine());   <span class="c">// texto → entero  (o int.Parse(...))</span>
+<span class="k">double</span> d = Convert.ToDouble(Console.ReadLine());  <span class="c">// texto → decimal (en español se escribe con coma: 2,5)</span>
+<span class="k">char</span>   c = Convert.ToChar(Console.ReadLine());    <span class="c">// texto → una letra</span>
+<span class="k">long</span>   l = Convert.ToInt64(Console.ReadLine());   <span class="c">// Int16 = short, Byte = byte</span></pre>
+
+  <h3>Operadores: las cuentas</h3>
+  <div class="tw"><table>
+    <tr><th>Operador</th><th>Qué hace</th><th>Ejemplo</th></tr>
+    <tr><td><code>+ - * /</code></td><td>suma, resta, multiplicación y división</td><td><code>7 / 2 = 3</code> ⚠️ entre enteros se pierden los decimales</td></tr>
+    <tr><td><code>%</code></td><td>el <b>resto</b> de la división</td><td><code>7 % 2 = 1</code> → un número es par si <code>n % 2 == 0</code></td></tr>
+    <tr><td><code>++ --</code></td><td>sumar o restar 1</td><td><code>i++</code> es lo mismo que <code>i = i + 1</code></td></tr>
+    <tr><td><code>+= -= *= /=</code></td><td>operar y guardar en la misma variable</td><td><code>total += precio;</code> = <code>total = total + precio;</code></td></tr>
+  </table></div>
+  <figure class="svg">
+    <svg viewBox="0 0 560 120" width="560" role="img" aria-label="7 entre 2: cociente 3 y resto 1">
+      <g font-size="13">
+        <g style="fill:#ff922b"><circle cx="40" cy="40" r="12"/><circle cx="70" cy="40" r="12"/><circle cx="120" cy="40" r="12"/><circle cx="150" cy="40" r="12"/><circle cx="200" cy="40" r="12"/><circle cx="230" cy="40" r="12"/></g>
+        <circle cx="290" cy="40" r="12" style="fill:#e03131"/>
+        <g fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"><rect x="22" y="22" width="66" height="36" rx="8"/><rect x="102" y="22" width="66" height="36" rx="8"/><rect x="182" y="22" width="66" height="36" rx="8"/></g>
+        <text x="135" y="84" text-anchor="middle" font-weight="700">7 / 2 = 3 grupos</text>
+        <text x="290" y="84" text-anchor="middle" font-weight="700" style="fill:#e03131">7 % 2 = 1 sobra</text>
+        <text x="340" y="36">7 caramelos entre 2 personas:</text>
+        <text x="340" y="56">3 para cada una y sobra 1.</text>
+        <text x="20" y="112" font-size="12" style="fill:var(--muted)">La división entera ( / ) da los grupos y el módulo ( % ) da lo que sobra</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="box truco"><b class="t">Cómo conseguir decimales al dividir</b><code>7 / 2</code> → 3, pero <code>7 / 2.0</code> → 3.5. Si las dos son variables int, convierte una (<b>cast</b>): <code>(double)suma / n</code>. Para porcentajes: <code>vendidas * 100.0 / total</code>.</div>
+  <ul>
+    <li><b>Orden de las cuentas:</b> primero <code>* / %</code>, después <code>+ -</code>, como en matemáticas. Con paréntesis decides tú.</li>
+    <li><b>Antes o después:</b> <code>a = b++</code> guarda b en a y luego suma 1 a b; <code>a = ++b</code> suma 1 a b y luego lo guarda en a.</li>
+    <li><b>Desbordamiento:</b> si un int se pasa de su máximo, «da la vuelta» y se vuelve negativo. Para números enormes, usa <code>long</code>.</li>
+  </ul>
+
+  <h3>Mostrar números bonitos y otras herramientas</h3>
+<pre class="code">Console.WriteLine(<span class="s">"{0:F2}"</span>, 66.6666);        <span class="c">// 66,67 (con 2 decimales)</span>
+Console.WriteLine(x.ToString(<span class="s">"0.00"</span>));        <span class="c">// lo mismo</span>
+Math.Sqrt(16)   <span class="c">// raíz cuadrada: 4</span>       Math.Pow(2, 3)   <span class="c">// potencia: 8</span>
+Math.Abs(-5)    <span class="c">// valor absoluto: 5</span>     Math.Round(2.567, 2) <span class="c">// redondear: 2,57</span>
+Math.Max(a, b)  <span class="c">// el mayor de los dos</span>
+Convert.ToString(10, 2)   <span class="c">// "1010": 10 pasado a binario</span>
+<span class="s">"\n"</span> salto de línea · <span class="s">"\t"</span> tabulador · <span class="s">"\""</span> comillas · <span class="s">"\\"</span> barra</pre>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Cuánto vale <code>17 % 5</code>? ¿Y <code>17 / 5</code>?</summary><div>17 % 5 = 2 (sobran 2) y 17 / 5 = 3.</div></details>
+    <details><summary>¿Qué tipo usarías para una edad? ¿Y para un precio?</summary><div>byte o int para la edad; double o decimal para el precio.</div></details>
+    <details><summary><code>int a = 5; int b = a++;</code> ¿Cuánto valen a y b?</summary><div>a = 6 y b = 5 (primero se copia y luego se suma).</div></details>
+    <details><summary>¿Por qué falla <code>int n = Console.ReadLine();</code>?</summary><div>Porque ReadLine devuelve texto: hay que convertirlo con Convert.ToInt32(...).</div></details>
+  </div>
+  <p class="fuente">Fuente: tema01 (1.5–1.12), programacion2025-tema03-tiposDatos.pdf</p>
+</section>
+
+<!-- ============ 3. IF ============ -->
+<section class="tema" id="if" data-unit="T2 · Estructuras de control" data-short="3. Condiciones: if y switch 🎯">
+  <h2>3. Tomar decisiones: if, switch y ?</h2>
+  <p class="sub">T2 · Que el programa haga una cosa u otra según lo que pase</p>
+  <div class="examen"><span class="ex si">🎯 Entra: if y switch (los usa el problema de los dados)</span></div>
+
+  <div class="box idea"><b class="t">En una frase</b>Un <b>if</b> («si») hace una pregunta de sí o no. Si la respuesta es <b>sí</b> (true), hace un bloque de órdenes; si es <b>no</b> (false), hace otro (el <b>else</b>, «si no») o nada.</div>
+  <div class="box analog">«<b>Si</b> llueve, coge el paraguas; <b>si no</b>, coge las gafas de sol.» Cada mañana haces un if sin darte cuenta.</div>
+  <figure class="svg">
+    <svg viewBox="0 0 560 230" width="560" role="img" aria-label="Diagrama de flujo de un if-else">
+      <defs><marker id="p-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+        <path class="ln" d="M280 8 V28" marker-end="url(#p-b)"/>
+        <polygon class="bx" points="280,30 360,62 280,94 200,62"/><text x="280" y="67" font-weight="700">¿nota &gt;= 5?</text>
+        <path class="ln" d="M360 62 H440 V118" marker-end="url(#p-b)"/><text x="400" y="54" font-weight="700" style="fill:#2f9e44">sí (true)</text>
+        <path class="ln" d="M200 62 H120 V118" marker-end="url(#p-b)"/><text x="160" y="54" font-weight="700" style="fill:#e03131">no (false)</text>
+        <rect x="370" y="120" width="140" height="40" rx="8" style="fill:#d3f9d8;stroke:#2f9e44"/><text x="440" y="145" style="fill:#1b4d2b">«Aprobado»</text>
+        <rect x="50" y="120" width="140" height="40" rx="8" style="fill:#ffe3e3;stroke:#e03131"/><text x="120" y="145" style="fill:#7a1a1a">«Suspenso»</text>
+        <path class="ln" d="M440 160 V190 H284 M120 160 V190 H276"/><path class="ln" d="M280 190 V218" marker-end="url(#p-b)"/>
+        <text x="280" y="210" font-size="11" style="fill:var(--muted)">el programa sigue</text>
+      </g>
+    </svg>
+    <figcaption>El rombo es la pregunta. Solo se recorre uno de los dos caminos</figcaption>
+  </figure>
+<pre class="code"><span class="k">if</span> (nota >= 5)                       <span class="c">// la pregunta va entre paréntesis</span>
+{
+    Console.WriteLine(<span class="s">"Aprobado"</span>);      <span class="c">// si la respuesta es sí</span>
+}
+<span class="k">else if</span> (nota >= 4)                  <span class="c">// si no... otra pregunta</span>
+{
+    Console.WriteLine(<span class="s">"Casi..."</span>);
+}
+<span class="k">else</span>                                  <span class="c">// si no se cumple ninguna</span>
+{
+    Console.WriteLine(<span class="s">"Suspenso"</span>);
+}</pre>
+
+  <h3>Cómo se hacen las preguntas</h3>
+  <div class="grid">
+    <div class="card"><h4>Comparar</h4><p><code>==</code> igual · <code>!=</code> distinto · <code>&lt;</code> menor · <code>&lt;=</code> menor o igual · <code>&gt;</code> mayor · <code>&gt;=</code> mayor o igual</p></div>
+    <div class="card"><h4>Combinar preguntas</h4><p><code>&amp;&amp;</code> <b>Y</b>: tienen que cumplirse las dos · <code>||</code> <b>O</b>: basta con una · <code>!</code> <b>NO</b>: le da la vuelta</p></div>
+  </div>
+  <div class="box analog">«Voy a la playa <b>si</b> hace sol <b>Y</b> no trabajo» → hacen falta las dos cosas (<code>&amp;&amp;</code>).<br>«Me quedo en casa <b>si</b> llueve <b>O</b> estoy malo» → basta con una (<code>||</code>).</div>
+  <div class="tw"><table class="centro" style="max-width:420px">
+    <tr><th>A</th><th>B</th><th>A &amp;&amp; B</th><th>A || B</th></tr>
+    <tr><td>V</td><td>V</td><td>V</td><td>V</td></tr>
+    <tr><td>V</td><td>F</td><td>F</td><td>V</td></tr>
+    <tr><td>F</td><td>V</td><td>F</td><td>V</td></tr>
+    <tr><td>F</td><td>F</td><td>F</td><td>F</td></tr>
+  </table></div>
+  <div class="box ojo"><code>=</code> <b>guarda</b> un valor y <code>==</code> <b>compara</b>. <code>if (x = 5)</code> es un error.<br>¿Está entre 1 y 10? → <code>n &gt;= 1 &amp;&amp; n &lt;= 10</code>. ¿Está fuera? → <code>n &lt; 1 || n &gt; 10</code>. (No se puede escribir <code>1 &lt;= n &lt;= 10</code> como en matemáticas.)</div>
+
+  <h3>switch: elegir entre muchas opciones</h3>
+  <p>Cuando comparas la misma variable con muchos valores (un menú), <code>switch</code> queda más ordenado que muchos <code>else if</code>.</p>
+<pre class="code"><span class="k">switch</span> (opcion)
+{
+    <span class="k">case</span> 1:                          <span class="c">// si opcion vale 1</span>
+        Console.WriteLine(<span class="s">"Añadir"</span>);
+        <span class="k">break</span>;                       <span class="c">// ¡obligatorio en C#! termina el case</span>
+    <span class="k">case</span> 2:
+    <span class="k">case</span> 3:                          <span class="c">// varios casos que hacen lo mismo</span>
+        Console.WriteLine(<span class="s">"Mostrar"</span>);
+        <span class="k">break</span>;
+    <span class="k">default</span>:                         <span class="c">// cualquier otro valor</span>
+        Console.WriteLine(<span class="s">"Opción no válida"</span>);
+        <span class="k">break</span>;
+}</pre>
+  <p>En C#, <code>switch</code> también funciona con texto y letras: <code>case "S":</code>, <code>case 'A':</code>.</p>
+
+  <h3>El operador ? (un if en una línea)</h3>
+<pre class="code"><span class="k">int</span> mayor = (a > b) ? a : b;     <span class="c">// ¿a > b? si sí, vale a; si no, vale b</span></pre>
+  <p><b>Diagramas:</b> en un diagrama de flujo la pregunta es un <b>rombo</b> (el dibujo de arriba). En los de Nassi–Shneiderman (de cajas), la caja se parte en dos columnas (sí / no) y los bucles se marcan con una barra lateral.</p>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Escribe la condición «c es una letra mayúscula» para un char c</summary><div><code>c &gt;= 'A' &amp;&amp; c &lt;= 'Z'</code> (o <code>char.IsUpper(c)</code>).</div></details>
+    <details><summary>¿Qué pasa si olvidas el break en un case de C#?</summary><div>Da error al compilar: C# no deja «caer» al siguiente case.</div></details>
+    <details><summary><code>edad = 20</code>. ¿Es verdad <code>edad &gt; 18 || edad &lt; 5</code>?</summary><div>Sí: basta con que se cumpla una (20 &gt; 18).</div></details>
+  </div>
+  <p class="fuente">Fuente: programacion2025-tema02-estructControl.pdf (2.1)</p>
+</section>
+
+<!-- ============ 4. BUCLES ============ -->
+<section class="tema" id="bucles" data-unit="T2 · Estructuras de control" data-short="4. Bucles y patrones 🎯">
+  <h2>4. Bucles: repetir sin copiar</h2>
+  <p class="sub">T2 · Repetir órdenes y las plantillas que siempre se usan</p>
+  <div class="examen"><span class="ex si">🎯 Entra todo, sobre todo las plantillas: contar, acumular y validar con do-while</span></div>
+
+  <div class="box idea"><b class="t">En una frase</b>Un <b>bucle</b> repite un bloque de órdenes <b>mientras</b> se cumpla una condición. Cada repetición se llama <b>vuelta</b> o <b>iteración</b>.</div>
+  <div class="box analog">«<b>Mientras</b> queden platos sucios, friega uno.» No dices «friega el plato 1, friega el plato 2…»: repites lo mismo hasta que la condición deja de cumplirse.</div>
+
+  <h3>while frente a do-while: ¿la pregunta va antes o después?</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 240" width="600" role="img" aria-label="Diagramas de flujo de while y do-while">
+      <defs><marker id="p-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g font-size="12.5" text-anchor="middle">
+        <text x="140" y="16" font-weight="700" font-size="14">while: pregunta ANTES</text>
+        <path class="ln" d="M140 22 V38" marker-end="url(#p-c)"/>
+        <polygon class="bx" points="140,40 205,68 140,96 75,68"/><text x="140" y="73">¿condición?</text>
+        <path class="ln" d="M140 96 V124" marker-end="url(#p-c)"/><text x="152" y="114" text-anchor="start" style="fill:#2f9e44" font-weight="700">sí</text>
+        <rect x="80" y="126" width="120" height="36" rx="8" class="bx"/><text x="140" y="149">repite esto</text>
+        <path class="ln" d="M80 144 H40 V68 H73" marker-end="url(#p-c)"/>
+        <path class="ln" d="M205 68 H250 V210" marker-end="url(#p-c)"/><text x="228" y="60" style="fill:#e03131" font-weight="700">no</text>
+        <text x="250" y="228" style="fill:var(--muted)">sigue</text>
+        <text x="140" y="190" font-size="11.5" style="fill:var(--muted)">puede que no se repita</text><text x="140" y="205" font-size="11.5" style="fill:var(--muted)">NINGUNA vez</text>
+
+        <path d="M300 20 V230" style="stroke:var(--line)" stroke-dasharray="6 5"/>
+
+        <text x="450" y="16" font-weight="700" font-size="14">do-while: pregunta DESPUÉS</text>
+        <path class="ln" d="M450 22 V38" marker-end="url(#p-c)"/>
+        <rect x="390" y="40" width="120" height="36" rx="8" class="bx"/><text x="450" y="63">repite esto</text>
+        <path class="ln" d="M450 76 V100" marker-end="url(#p-c)"/>
+        <polygon class="bx" points="450,102 515,130 450,158 385,130"/><text x="450" y="135">¿condición?</text>
+        <path class="ln" d="M385 130 H345 V58 H388" marker-end="url(#p-c)"/><text x="362" y="122" style="fill:#2f9e44" font-weight="700">sí</text>
+        <path class="ln" d="M450 158 V210" marker-end="url(#p-c)"/><text x="462" y="180" text-anchor="start" style="fill:#e03131" font-weight="700">no</text>
+        <text x="450" y="228" style="fill:var(--muted)">sigue</text>
+        <text x="540" y="70" font-size="11.5" style="fill:var(--muted)">se hace</text><text x="540" y="85" font-size="11.5" style="fill:var(--muted)">AL MENOS</text><text x="540" y="100" font-size="11.5" style="fill:var(--muted)">una vez</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>¿Qué bucle uso?</h3>
+  <div class="grid">
+    <div class="card"><div class="big">🔁</div><h4>while</h4><p>Puede que <b>no haga falta repetir ninguna vez</b>. Pregunta al principio.</p></div>
+    <div class="card"><div class="big">🔂</div><h4>do … while</h4><p>Hay que hacerlo <b>al menos una vez</b>: pedir datos hasta que sean correctos, menús.</p></div>
+    <div class="card"><div class="big">🔢</div><h4>for</h4><p>Sabes <b>cuántas veces</b> repetir: contar del 1 al 10, recorrer un array.</p></div>
+    <div class="card"><div class="big">📦</div><h4>foreach</h4><p>Pasar por <b>todos</b> los elementos de un array o de un texto, uno a uno (solo para leer).</p></div>
+  </div>
+
+  <h3>Las partes de un for</h3>
+  <pre class="code" style="font-size:18px;text-align:center"><span class="k">for</span> (<b style="color:#74c0fc">int i = 1</b>; <b style="color:#8ce99a">i &lt;= 10</b>; <b style="color:#ffc078">i++</b>)</pre>
+  <div class="grid">
+    <div class="card" style="border-top:4px solid #1c7ed6"><h4 style="color:#1c7ed6">① Inicio: <code>int i = 1</code></h4><p>Crea el contador. Se hace <b>una sola vez</b>, al empezar.</p></div>
+    <div class="card" style="border-top:4px solid #2f9e44"><h4 style="color:#2f9e44">② Condición: <code>i &lt;= 10</code></h4><p>Se pregunta <b>antes de cada vuelta</b>. Si es falsa, el bucle termina.</p></div>
+    <div class="card" style="border-top:4px solid #e8590c"><h4 style="color:#e8590c">③ Incremento: <code>i++</code></h4><p>Se hace <b>al final de cada vuelta</b>, para avanzar el contador.</p></div>
+  </div>
+<pre class="code"><span class="k">while</span> (n != 0) { ... }                       <span class="c">// mientras n no sea 0</span>
+
+<span class="k">do</span> { ... } <span class="k">while</span> (respuesta == <span class="s">"S"</span>);    <span class="c">// ¡ojo al ; del final!</span>
+
+<span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 10; i++) { ... }   <span class="c">// i vale 1, 2, 3 ... 10</span>
+
+<span class="k">foreach</span> (<span class="k">char</span> letra <span class="k">in</span> frase) { ... }   <span class="c">// cada letra de la frase</span></pre>
+
+  <h3>Seguir un bucle a mano (tabla de seguimiento)</h3>
+  <p>Para entender qué hace un bucle, apunta en una tabla el valor de cada variable en cada vuelta. Es lo que hace el ordenador por dentro:</p>
+<pre class="code"><span class="k">int</span> suma = 0;
+<span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 4; i++)
+    suma += i;</pre>
+  <div class="tw"><table class="centro" style="max-width:520px">
+    <tr><th>Vuelta</th><th>i</th><th>¿i &lt;= 4?</th><th>suma después</th></tr>
+    <tr><td>1</td><td>1</td><td>sí</td><td>0 + 1 = 1</td></tr>
+    <tr><td>2</td><td>2</td><td>sí</td><td>1 + 2 = 3</td></tr>
+    <tr><td>3</td><td>3</td><td>sí</td><td>3 + 3 = 6</td></tr>
+    <tr><td>4</td><td>4</td><td>sí</td><td>6 + 4 = 10</td></tr>
+    <tr><td>—</td><td>5</td><td><b>no → sale</b></td><td><b>10</b></td></tr>
+  </table></div>
+  <ul>
+    <li><code>break</code> → sale del bucle en ese momento. <code>continue</code> → se salta el resto de la vuelta y pasa a la siguiente.</li>
+    <li><b>Bucle infinito:</b> si la condición nunca deja de cumplirse, no termina nunca (por ejemplo, si se te olvida el <code>i++</code>).</li>
+    <li><b>Bucles anidados:</b> un bucle dentro de otro. Por cada vuelta del de fuera, el de dentro da todas las suyas (tablas de multiplicar, matrices, dibujar figuras con *).</li>
+  </ul>
+
+  <h3>🧰 Plantillas que caen en todos los exámenes</h3>
+  <h4>Validar una entrada (repetir hasta que sea correcta)</h4>
+<pre class="code"><span class="k">int</span> n;
+<span class="k">do</span>
+{
+    Console.Write(<span class="s">"Número entre 1 y 10: "</span>);
+    n = Convert.ToInt32(Console.ReadLine());
+    <span class="k">if</span> (n &lt; 1 || n &gt; 10) Console.WriteLine(<span class="s">"Incorrecto"</span>);
+} <span class="k">while</span> (n &lt; 1 || n &gt; 10);          <span class="c">// vuelve a pedir mientras esté fuera</span></pre>
+  <h4>Contador, acumulador y máximo</h4>
+<pre class="code"><span class="k">int</span> contador = 0, suma = 0, max = <span class="k">int</span>.MinValue;   <span class="c">// max empieza en el número más pequeño posible</span>
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 5; i++)
+{
+    <span class="k">int</span> x = Convert.ToInt32(Console.ReadLine());
+    suma += x;                    <span class="c">// ACUMULADOR: va sumando</span>
+    <span class="k">if</span> (x % 2 == 0) contador++;  <span class="c">// CONTADOR: cuenta cuántos pares</span>
+    <span class="k">if</span> (x &gt; max) max = x;        <span class="c">// MÁXIMO: se queda con el mayor visto</span>
+}
+<span class="k">double</span> media = (<span class="k">double</span>)suma / 5;</pre>
+  <h4>Menú que se repite</h4>
+<pre class="code"><span class="k">int</span> op;
+<span class="k">do</span>
+{
+    Console.WriteLine(<span class="s">"1. Añadir  2. Mostrar  0. Salir"</span>);
+    op = Convert.ToInt32(Console.ReadLine());
+    <span class="k">switch</span> (op) { <span class="k">case</span> 1: ... <span class="k">break</span>; <span class="k">case</span> 2: ... <span class="k">break</span>; }
+} <span class="k">while</span> (op != 0);</pre>
+  <h4>Números aleatorios (dados, juegos)</h4>
+<pre class="code">Random r = <span class="k">new</span> Random();     <span class="c">// créalo UNA vez, fuera del bucle</span>
+<span class="k">int</span> dado = r.Next(1, 7);       <span class="c">// de 1 a 6: ¡el segundo número NO se incluye!</span></pre>
+  <h4>Bandera (¿lo he encontrado?)</h4>
+<pre class="code"><span class="k">bool</span> encontrado = <span class="k">false</span>;           <span class="c">// la bandera empieza bajada</span>
+<span class="k">for</span> (...) <span class="k">if</span> (dato == buscado) encontrado = <span class="k">true</span>;   <span class="c">// se levanta si aparece</span>
+<span class="k">if</span> (encontrado) ... <span class="k">else</span> ...</pre>
+
+  <h3>Errores en tiempo de ejecución (excepciones) y depuración</h3>
+  <p>Una <b>excepción</b> es un error que ocurre mientras el programa funciona (por ejemplo, dividir entre 0). Con <code>try</code>/<code>catch</code> lo «atrapas» y decides qué hacer, en vez de que el programa se cierre de golpe.</p>
+<pre class="code"><span class="k">try</span>                                       <span class="c">// intenta hacer esto...</span>
+{
+    <span class="k">int</span> n = Convert.ToInt32(Console.ReadLine());
+    Console.WriteLine(10 / n);
+}
+<span class="k">catch</span> (FormatException)     { Console.WriteLine(<span class="s">"No es un número"</span>); }      <span class="c">// ...y si falla por esto</span>
+<span class="k">catch</span> (DivideByZeroException) { Console.WriteLine(<span class="s">"No se puede dividir entre 0"</span>); }
+<span class="k">catch</span> (Exception e)          { Console.WriteLine(e.Message); }  <span class="c">// cualquier otro error</span></pre>
+  <p><b>Depurar</b> es buscar errores ejecutando el programa paso a paso. En Visual Studio: <kbd>F9</kbd> pone un punto de parada · <kbd>F11</kbd> avanza orden a orden (entrando en las funciones) · <kbd>F10</kbd> avanza sin entrar · y ves el valor de cada variable en cada momento.</p>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué bucle usarías para pedir una contraseña hasta que sea correcta?</summary><div>do…while: hay que pedirla al menos una vez.</div></details>
+    <details><summary>¿Qué valores puede dar <code>r.Next(0, 10)</code>?</summary><div>De 0 a 9.</div></details>
+    <details><summary>¿Cuántas vueltas da <code>for (int i = 10; i &gt; 0; i -= 2)</code>?</summary><div>5 (i vale 10, 8, 6, 4 y 2).</div></details>
+    <details><summary>¿Qué escribe este bucle? <code>int i = 5; while (i &lt; 3) { Console.Write(i); i++; }</code></summary><div>Nada: la condición es falsa desde el principio y el while no entra ni una vez.</div></details>
+  </div>
+  <p class="fuente">Fuente: tema02 (2.2–2.7), Actividades bucles, JuegosProgramacion</p>
+</section>
+
+<!-- ============ 5. ARRAYS ============ -->
+<section class="tema" id="arrays" data-unit="T4 · Arrays, matrices y cadenas" data-short="5. Arrays (vectores) 🎯">
+  <h2>5. Arrays (vectores)</h2>
+  <p class="sub">T4 · Guardar muchos datos del mismo tipo bajo un solo nombre</p>
+  <div class="examen"><span class="ex si">🎯 Entra hasta «Buscar el máximo»</span><span class="ex no">❌ Insertar, borrar, ordenar y struct: no los nombró</span></div>
+  <div class="box truco"><b class="t">Para el examen</b>Mira el <a href="#tren">ejercicio tipo del tren</a> y la tabla de las 2 preguntas en «🎯 Qué entra el lunes».</div>
+
+  <div class="box idea"><b class="t">En una frase</b>Un <b>array</b> es una fila de cajas con un solo nombre, donde cada caja tiene un <b>número de posición</b> (el <b>índice</b>). Sirve cuando tienes muchos datos parecidos: las 12 lluvias del año, las notas de 30 alumnos…</div>
+  <div class="box analog">Es como una <b>fila de taquillas numeradas</b>. Todas guardan el mismo tipo de cosa y para abrir una dices su número. Detalle importante: <b>la primera taquilla es la 0</b>, no la 1.</div>
+  <div class="cells">
+    <div>15<small>[0]</small></div><div>25<small>[1]</small></div><div>78<small>[2]</small></div><div>68<small>[3]</small></div><div>23<small>[4]</small></div>
+  </div>
+  <p>Un array <code>lluvia</code> de 5 casillas: <code>lluvia[2]</code> vale 78 · <code>lluvia.Length</code> vale 5 (cuántas casillas hay) · la última es <code>lluvia[lluvia.Length - 1]</code>, es decir, <code>lluvia[4]</code>.</p>
+  <div class="box truco"><b class="t">¿Por qué no usar 5 variables?</b>Con <code>int l1, l2, l3, l4, l5;</code> no puedes recorrerlas con un bucle. Con un array, un <code>for</code> pasa por todas las casillas, sean 5 o 5000.</div>
+<pre class="code"><span class="k">int</span>[] datos = <span class="k">new int</span>[5];              <span class="c">// 5 casillas, todas a 0</span>
+<span class="k">int</span>[] dias  = { 31, 28, 31, 30 };        <span class="c">// con valores desde el principio</span>
+<span class="k">string</span>[] nombres = <span class="k">new string</span>[n];      <span class="c">// tamaño que elige el usuario</span>
+
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; datos.Length; i++)     <span class="c">// rellenar: i va de 0 a 4</span>
+{
+    Console.Write(<span class="s">"Dato {0}: "</span>, i + 1);     <span class="c">// al usuario le enseñamos 1..5</span>
+    datos[i] = Convert.ToInt32(Console.ReadLine());
+}</pre>
+  <div class="box ojo">El índice va de <b>0</b> a <b>Length − 1</b>. Si pides <code>datos[5]</code> en un array de 5 casillas, el programa se para con un error: <b>IndexOutOfRangeException</b> («índice fuera de rango»). Por eso el bucle usa <code>i &lt; datos.Length</code> y no <code>&lt;=</code>. Al mostrar «Mes 1», usa <code>i + 1</code>.</div>
+
+  <h3>Buscar el máximo, paso a paso</h3>
+<pre class="code"><span class="k">int</span> posMax = 0;                        <span class="c">// suponemos que el mayor es el primero</span>
+<span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; v.Length; i++)
+    <span class="k">if</span> (v[i] &gt; v[posMax]) posMax = i;   <span class="c">// si encuentro uno mayor, me lo apunto</span>
+Console.WriteLine(<span class="s">"Mes con más lluvia: {0}"</span>, posMax + 1);</pre>
+  <div class="tw"><table class="centro" style="max-width:560px">
+    <tr><th>i</th><th>v[i]</th><th>¿v[i] &gt; v[posMax]?</th><th>posMax después</th></tr>
+    <tr><td>—</td><td>—</td><td>empezamos</td><td>0 (vale 15)</td></tr>
+    <tr><td>1</td><td>25</td><td>25 &gt; 15 → sí</td><td>1</td></tr>
+    <tr><td>2</td><td>78</td><td>78 &gt; 25 → sí</td><td>2</td></tr>
+    <tr><td>3</td><td>68</td><td>68 &gt; 78 → no</td><td>2</td></tr>
+    <tr><td>4</td><td>23</td><td>23 &gt; 78 → no</td><td><b>2</b> → el mes 3</td></tr>
+  </table></div>
+
+  <div class="examen" style="margin:36px 0 -20px"><span class="ex no">❌ Desde aquí hasta el final del tema no entra en el examen del lunes</span></div>
+  <h3>Insertar y borrar: hay que mover las demás casillas</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 190" width="600" role="img" aria-label="Insertar un 99 en la posición 1 desplazando a la derecha">
+      <defs><marker id="p-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8590c"/></marker></defs>
+      <g font-size="15" text-anchor="middle" font-weight="700">
+        <text x="10" y="42" text-anchor="start" font-size="12" font-weight="400">Antes</text>
+        <g><rect x="80" y="20" width="60" height="36" rx="6" class="bx"/><rect x="146" y="20" width="60" height="36" rx="6" class="bx"/><rect x="212" y="20" width="60" height="36" rx="6" class="bx"/><rect x="278" y="20" width="60" height="36" rx="6" class="bx"/><rect x="344" y="20" width="60" height="36" rx="6" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/></g>
+        <text x="110" y="44">10</text><text x="176" y="44">20</text><text x="242" y="44">30</text><text x="308" y="44">40</text><text x="374" y="44" font-weight="400" font-size="11" style="fill:var(--muted)">libre</text>
+        <path d="M176 60 Q209 80 242 104 M242 60 Q275 80 308 104 M308 60 Q341 80 374 104" fill="none" style="stroke:#e8590c" stroke-width="2" marker-end="url(#p-d)"/>
+        <text x="10" y="132" text-anchor="start" font-size="12" font-weight="400">Después</text>
+        <g><rect x="80" y="110" width="60" height="36" rx="6" class="bx"/><rect x="146" y="110" width="60" height="36" rx="6" style="fill:#fff3bf;stroke:#e0a100" stroke-width="2"/><rect x="212" y="110" width="60" height="36" rx="6" class="bx"/><rect x="278" y="110" width="60" height="36" rx="6" class="bx"/><rect x="344" y="110" width="60" height="36" rx="6" class="bx"/></g>
+        <text x="110" y="134">10</text><text x="176" y="134" style="fill:#5c4400">99</text><text x="242" y="134">20</text><text x="308" y="134">30</text><text x="374" y="134">40</text>
+        <g font-size="12" font-weight="400" text-anchor="start"><text x="420" y="36">Insertar 99 en la posición 1:</text><text x="420" y="54">1. mueve cada casilla una a la</text><text x="420" y="70">   derecha, empezando por la última</text><text x="420" y="90">2. escribe el 99 en el hueco</text></g>
+        <text x="300" y="176" font-size="12" font-weight="400" style="fill:var(--muted)">Para borrar se hace al revés: cada casilla se mueve una a la izquierda</text>
+      </g>
+    </svg>
+  </figure>
+<pre class="code"><span class="c">// Insertar en la posición pos ('cantidad' = casillas ocupadas): de derecha a izquierda</span>
+<span class="k">for</span> (<span class="k">int</span> i = cantidad; i &gt; pos; i--) v[i] = v[i - 1];
+v[pos] = nuevo; cantidad++;
+
+<span class="c">// Borrar la posición pos: de izquierda a derecha</span>
+<span class="k">for</span> (<span class="k">int</span> i = pos; i &lt; cantidad - 1; i++) v[i] = v[i + 1];
+cantidad--;
+
+<span class="c">// Mostrar al revés</span>
+<span class="k">for</span> (<span class="k">int</span> i = v.Length - 1; i &gt;= 0; i--) Console.Write(v[i] + <span class="s">" "</span>);
+
+<span class="c">// Ordenar de menor a mayor (método de la burbuja: compara vecinos y los cambia si están mal)</span>
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; v.Length - 1; i++)
+    <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; v.Length - 1 - i; j++)
+        <span class="k">if</span> (v[j] &gt; v[j + 1]) { <span class="k">int</span> aux = v[j]; v[j] = v[j + 1]; v[j + 1] = aux; }
+<span class="c">// o, directamente: Array.Sort(v);</span></pre>
+  <div class="box analog"><b>Intercambiar dos valores</b> necesita una variable auxiliar (<code>aux</code>), como cambiar el contenido de dos vasos: hace falta un tercer vaso vacío.</div>
+  <p><b>Structs (registros):</b> agrupan datos de <b>distinto</b> tipo que van juntos, como una ficha.</p>
+<pre class="code"><span class="k">struct</span> <span class="t">Persona</span> { <span class="k">public string</span> nombre; <span class="k">public int</span> edad; }
+Persona[] gente = <span class="k">new</span> Persona[10];   <span class="c">// un array de 10 fichas</span>
+gente[0].nombre = <span class="s">"Ana"</span>;</pre>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Un array tiene 8 casillas. ¿Cuál es el índice de la última?</summary><div>7 (Length − 1).</div></details>
+    <details><summary>Subir las notas sin pasar de 10</summary><div><code>notas[i] = Math.Min(notas[i] + puntos, 10);</code></div></details>
+    <details><summary>¿Cómo sabes si un número ya había aparecido antes de la posición i?</summary><div>Recorres j de 0 a i − 1 y compruebas si <code>v[j] == v[i]</code>, con una bandera.</div></details>
+  </div>
+  <p class="fuente">Fuente: programacion_tema04.pdf (4.1, 4.3, 4.7), vectores2026, Arrays-Matrices-apuntes</p>
+</section>
+
+<!-- ============ 6. MATRICES ============ -->
+<section class="tema" id="matrices" data-unit="T4 · Arrays, matrices y cadenas" data-short="6. Matrices (arrays 2D) ❌">
+  <h2>6. Matrices (arrays de dos dimensiones)</h2>
+  <p class="sub">T4 · Filas × columnas, como una hoja de cálculo o las butacas de un cine</p>
+  <div class="examen"><span class="ex no">❌ No entra el lunes: las matrices se empiezan después</span></div>
+  <div class="box idea"><b class="t">En una frase</b>Una <b>matriz</b> es una tabla: cada casilla se localiza con <b>dos números</b>, la <b>fila</b> y la <b>columna</b>, como en «fila 3, butaca 7» de un cine o en el juego de los barquitos.</div>
+  <div class="gridm" style="grid-template-columns:repeat(4,52px)">
+    <div class="h"></div><div class="h">col 0</div><div class="h">col 1</div><div class="h">col 2</div>
+    <div class="h">fila 0</div><div class="d">[0,0]</div><div>[0,1]</div><div>[0,2]</div>
+    <div class="h">fila 1</div><div>[1,0]</div><div class="d">[1,1]</div><div>[1,2]</div>
+    <div class="h">fila 2</div><div>[2,0]</div><div>[2,1]</div><div class="d">[2,2]</div>
+  </div>
+  <p class="muted">Primero la fila y después la columna. En naranja, la diagonal principal: las casillas donde fila == columna.</p>
+<pre class="code"><span class="k">int</span>[,] m = <span class="k">new int</span>[filas, columnas];
+m[1, 2] = 7;     <span class="c">// fila 1, columna 2</span>
+m.GetLength(0)   <span class="c">// cuántas filas hay</span>
+m.GetLength(1)   <span class="c">// cuántas columnas hay</span></pre>
+
+  <h3>Recorrerla: un bucle dentro de otro</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 170" width="600" role="img" aria-label="Orden de recorrido de una matriz fila a fila">
+      <defs><marker id="p-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8590c"/></marker></defs>
+      <g font-size="14" text-anchor="middle" font-weight="700">
+        <g><rect x="30" y="20" width="50" height="40" class="bx"/><rect x="80" y="20" width="50" height="40" class="bx"/><rect x="130" y="20" width="50" height="40" class="bx"/><rect x="180" y="20" width="50" height="40" class="bx"/>
+        <rect x="30" y="60" width="50" height="40" class="bx"/><rect x="80" y="60" width="50" height="40" class="bx"/><rect x="130" y="60" width="50" height="40" class="bx"/><rect x="180" y="60" width="50" height="40" class="bx"/>
+        <rect x="30" y="100" width="50" height="40" class="bx"/><rect x="80" y="100" width="50" height="40" class="bx"/><rect x="130" y="100" width="50" height="40" class="bx"/><rect x="180" y="100" width="50" height="40" class="bx"/></g>
+        <text x="55" y="45">1</text><text x="105" y="45">2</text><text x="155" y="45">3</text><text x="205" y="45">4</text>
+        <text x="55" y="85">5</text><text x="105" y="85">6</text><text x="155" y="85">7</text><text x="205" y="85">8</text>
+        <text x="55" y="125">9</text><text x="105" y="125">10</text><text x="155" y="125">11</text><text x="205" y="125">12</text>
+        <path d="M44 31 H222 M222 31 Q240 50 44 71 M44 71 H222 M222 71 Q240 90 44 111 M44 111 H218" fill="none" style="stroke:#e8590c" stroke-width="2" opacity=".55" marker-end="url(#p-e)"/>
+      </g>
+      <g font-size="12.5">
+        <text x="260" y="34" font-weight="700">El orden en que se visitan las casillas:</text>
+        <text x="260" y="56">• El <tspan font-weight="700">for de fuera</tspan> elige la <tspan font-weight="700">fila</tspan> (f = 0, 1, 2).</text>
+        <text x="260" y="76">• Por cada fila, el <tspan font-weight="700">for de dentro</tspan> recorre todas</text>
+        <text x="270" y="92">las <tspan font-weight="700">columnas</tspan> (c = 0, 1, 2, 3).</text>
+        <text x="260" y="114">• Al acabar una fila, se salta a la siguiente,</text>
+        <text x="270" y="130">como cuando lees un libro.</text>
+        <text x="260" y="156" style="fill:var(--muted)">3 filas × 4 columnas = 12 vueltas en total</text>
+      </g>
+    </svg>
+  </figure>
+<pre class="code"><span class="k">for</span> (<span class="k">int</span> f = 0; f &lt; m.GetLength(0); f++)        <span class="c">// cada fila...</span>
+{
+    <span class="k">for</span> (<span class="k">int</span> c = 0; c &lt; m.GetLength(1); c++)    <span class="c">// ...cada columna de esa fila</span>
+        Console.Write(m[f, c] + <span class="s">" "</span>);
+    Console.WriteLine();            <span class="c">// salto de línea al acabar la fila</span>
+}
+
+<span class="c">// La diagonal de una matriz cuadrada: basta un bucle, porque fila == columna</span>
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; m.GetLength(0); i++) Console.Write(m[i, i] + <span class="s">" "</span>);</pre>
+  <div class="box truco"><b class="t">Sumar la fila F y la columna C sin repetir el cruce</b>Suma toda la fila F + toda la columna C − <code>m[F, C]</code>, porque la casilla del cruce se ha sumado dos veces.</div>
+  <div class="box info"><b>Otra forma:</b> el «array de arrays» <code>int[][] m = new int[3][];</code>, donde cada fila puede tener un tamaño distinto. En clase se usa sobre todo <code>[,]</code>.</div>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Cuántas casillas tiene <code>new int[8, 20]</code>?</summary><div>160 (8 filas × 20 butacas).</div></details>
+    <details><summary>¿Cómo cuentas los números pares de una matriz?</summary><div>Con dos for anidados y <code>if (m[f,c] % 2 == 0) pares++;</code></div></details>
+    <details><summary>En <code>m[2, 0]</code>, ¿el 2 es la fila o la columna?</summary><div>La fila (siempre va primero).</div></details>
+  </div>
+  <p class="fuente">Fuente: tema04 (4.2), MATRICES2026</p>
+</section>
+
+<!-- ============ 7. STRINGS ============ -->
+<section class="tema" id="cadenas" data-unit="T4 · Arrays, matrices y cadenas" data-short="7. Cadenas (string) 🤔">
+  <h2>7. Cadenas de texto (string)</h2>
+  <p class="sub">T3 y T4 · Trabajar con palabras y frases</p>
+  <div class="examen"><span class="ex quiza">🤔 Puede entrar: los repasasteis completos, pero no dijo claramente que vaya a haber un problema de strings</span></div>
+  <div class="box idea"><b class="t">En una frase</b>Un <b>string</b> es un texto, y por dentro funciona como un <b>array de letras</b> (<code>char</code>): cada letra tiene su posición, empezando en 0.</div>
+  <div class="cells">
+    <div>P<small>[0]</small></div><div>r<small>[1]</small></div><div>o<small>[2]</small></div><div>g<small>[3]</small></div><div>r<small>[4]</small></div><div>a<small>[5]</small></div><div>m<small>[6]</small></div><div>a<small>[7]</small></div>
+  </div>
+  <p>Con <code>s = "Programa"</code>: <code>s.Length</code> vale 8 · <code>s[0]</code> es <code>'P'</code> · la última letra es <code>s[s.Length - 1]</code>, es decir, <code>'a'</code>.</p>
+  <h3>Substring: sacar un trozo</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 110" width="600" role="img" aria-label="Substring(3, 4) de Programa devuelve gram">
+      <g font-size="16" text-anchor="middle" font-weight="700" font-family="Consolas,monospace">
+        <g><rect x="20" y="20" width="46" height="40" class="bx"/><rect x="66" y="20" width="46" height="40" class="bx"/><rect x="112" y="20" width="46" height="40" class="bx"/>
+        <rect x="158" y="20" width="46" height="40" style="fill:#fff3bf;stroke:#e0a100" stroke-width="2"/><rect x="204" y="20" width="46" height="40" style="fill:#fff3bf;stroke:#e0a100" stroke-width="2"/><rect x="250" y="20" width="46" height="40" style="fill:#fff3bf;stroke:#e0a100" stroke-width="2"/><rect x="296" y="20" width="46" height="40" style="fill:#fff3bf;stroke:#e0a100" stroke-width="2"/>
+        <rect x="342" y="20" width="46" height="40" class="bx"/></g>
+        <text x="43" y="46">P</text><text x="89" y="46">r</text><text x="135" y="46">o</text><text x="181" y="46" style="fill:#5c4400">g</text><text x="227" y="46" style="fill:#5c4400">r</text><text x="273" y="46" style="fill:#5c4400">a</text><text x="319" y="46" style="fill:#5c4400">m</text><text x="365" y="46">a</text>
+        <g font-size="11" font-weight="400" font-family="Segoe UI,sans-serif" style="fill:var(--muted)"><text x="43" y="76">0</text><text x="89" y="76">1</text><text x="135" y="76">2</text><text x="181" y="76">3</text><text x="227" y="76">4</text><text x="273" y="76">5</text><text x="319" y="76">6</text><text x="365" y="76">7</text></g>
+      </g>
+      <g font-size="13">
+        <text x="410" y="36" font-family="Consolas,monospace" font-weight="700">s.Substring(3, 4)</text>
+        <text x="410" y="56">empieza en la posición 3</text>
+        <text x="410" y="74">y coge 4 letras</text>
+        <text x="410" y="96" font-weight="700" style="fill:#5c4400">→ "gram"</text>
+      </g>
+    </svg>
+  </figure>
+  <h3>Las herramientas de los textos</h3>
+  <div class="tw"><table>
+    <tr><th>Necesito…</th><th>Código</th><th>Resultado con s = "Programa"</th></tr>
+    <tr><td>Saber cuántas letras tiene</td><td><code>s.Length</code></td><td>8</td></tr>
+    <tr><td>Una letra concreta</td><td><code>s[0]</code> · <code>s[s.Length-1]</code></td><td>'P' · 'a'</td></tr>
+    <tr><td>Un trozo</td><td><code>s.Substring(inicio, cuántas)</code></td><td><code>s.Substring(0,3)</code> → "Pro"</td></tr>
+    <tr><td>Buscar dónde está algo</td><td><code>s.IndexOf("a")</code> · <code>s.LastIndexOf("a")</code></td><td>5 · 7 (−1 si no está)</td></tr>
+    <tr><td>Saber si contiene, empieza o termina por algo</td><td><code>s.Contains("gra")</code> · <code>StartsWith</code> · <code>EndsWith</code></td><td>true</td></tr>
+    <tr><td>Pasar a mayúsculas o minúsculas</td><td><code>s.ToUpper()</code> · <code>s.ToLower()</code></td><td>"PROGRAMA"</td></tr>
+    <tr><td>Cambiar unas letras por otras</td><td><code>s.Replace("a", "*")</code></td><td>"Progr*m*"</td></tr>
+    <tr><td>Meter o quitar letras</td><td><code>s.Insert(pos, "x")</code> · <code>s.Remove(pos, n)</code></td><td></td></tr>
+    <tr><td>Quitar espacios del principio y del final</td><td><code>s.Trim()</code></td><td></td></tr>
+    <tr><td>Partir una frase en palabras</td><td><code>string[] p = frase.Split(' ');</code></td><td>un array de palabras</td></tr>
+    <tr><td>Comparar dos textos</td><td><code>a == b</code> · <code>a.CompareTo(b)</code></td><td>&lt;0, 0 o &gt;0 (orden alfabético)</td></tr>
+  </table></div>
+  <div class="box ojo">Los string <b>no se pueden cambiar</b> (son inmutables): <code>s.ToUpper();</code> solo no cambia <code>s</code>, crea un texto nuevo que se pierde. Hay que guardarlo: <code>s = s.ToUpper();</code>. Para cambiar letra a letra usa <code>StringBuilder</code> (<code>sb[i] = 'x'</code>, <code>sb.Append(...)</code>, <code>sb.ToString()</code>).</div>
+
+  <h3>Herramientas para letras sueltas (char)</h3>
+<pre class="code"><span class="k">char</span>.IsUpper(c)   <span class="c">// ¿es mayúscula?</span>     <span class="k">char</span>.IsLower(c)   <span class="c">// ¿es minúscula?</span>
+<span class="k">char</span>.IsDigit(c)   <span class="c">// ¿es un número?</span>     <span class="k">char</span>.IsLetter(c)  <span class="c">// ¿es una letra?</span>
+<span class="k">char</span>.ToUpper(c)   <span class="k">char</span>.ToLower(c)
+(<span class="k">int</span>)<span class="s">'A'</span> → 65      (<span class="k">char</span>)(<span class="s">'a'</span> + 2) → <span class="s">'c'</span>      <span class="c">// cada letra es un número por dentro: útil para el cifrado César</span></pre>
+
+  <h3>Plantilla: recorrer un texto y contar</h3>
+<pre class="code"><span class="k">int</span> mayus = 0, minus = 0;
+<span class="k">foreach</span> (<span class="k">char</span> c <span class="k">in</span> palabra)        <span class="c">// c va tomando cada letra de la palabra</span>
+{
+    <span class="k">if</span> (<span class="k">char</span>.IsUpper(c)) mayus++;
+    <span class="k">else if</span> (<span class="k">char</span>.IsLower(c)) minus++;
+}</pre>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué devuelve <code>"Hola".Substring(1, 2)</code>?</summary><div>"ol" (empieza en la posición 1 y coge 2 letras).</div></details>
+    <details><summary>Robot «RURRRRRU»: ¿cómo calculas X e Y?</summary><div>Recorres la cadena con un switch: R → x++, L → x--, U → y++, D → y--. Resultado: X = 6, Y = 2.</div></details>
+    <details><summary>Cifrado César con desplazamiento n (solo minúsculas)</summary><div><code>(char)('a' + (c - 'a' + n) % 26)</code></div></details>
+    <details><summary>Descomprimir «A1e4»</summary><div>Recorre de 2 en 2: letra = s[i] y veces = s[i+1] − '0' → <code>new string(letra, veces)</code>.</div></details>
+  </div>
+  <p class="fuente">Fuente: tema03 (3.3–3.5), tema04 (4.4–4.5), ACTIVIDADES STRINGS 2026</p>
+</section>
+
+<!-- ============ 8. EXAMEN ============ -->
+<section class="tema" id="examen" data-unit="Examen 1ª evaluación" data-short="8. ⭐ Examen 1ª ev. resuelto">
+  <h2>8. ⭐ Examen de la 1ª evaluación, resuelto</h2>
+  <p class="sub">Intenta cada uno <b>antes</b> de abrir la solución. Hay muchas soluciones válidas: esta es una sencilla.</p>
+  <div class="examen"><span class="ex si">🎯 Problema 1 (dados): es el modelo del problema sin arrays</span><span class="ex si">🎯 Problema 2 (accesos): arrays</span><span class="ex quiza">🤔 Problema 3 (ADN): strings</span><span class="ex no">❌ Problema 4 (butacas): matrices</span></div>
+
+  <details class="card"><summary><b>Problema 1 · Juego de dados</b> (aleatorios + do-while + validación)</summary>
+  <p><b>Idea:</b> un bucle de partida (hasta apostar 0 o quedarse sin crédito) con otro bucle dentro para validar la apuesta.</p>
+<pre class="code">Random r = <span class="k">new</span> Random();
+<span class="k">int</span> credito = 100, apuesta;
+<span class="k">do</span>
+{
+    <span class="k">do</span>   <span class="c">// validar la apuesta</span>
+    {
+        Console.Write(<span class="s">"Tienes {0}. ¿Cuánto quieres apostar? "</span>, credito);
+        apuesta = Convert.ToInt32(Console.ReadLine());
+        <span class="k">if</span> (apuesta &lt; 0 || apuesta &gt; credito)
+            Console.WriteLine(<span class="s">"La cantidad es incorrecta"</span>);
+    } <span class="k">while</span> (apuesta &lt; 0 || apuesta &gt; credito);
+
+    <span class="k">if</span> (apuesta &gt; 0)
+    {
+        <span class="k">int</span> j1 = r.Next(1, 7), j2 = r.Next(1, 7);
+        <span class="k">int</span> m1 = r.Next(1, 7), m2 = r.Next(1, 7);
+        Console.WriteLine(<span class="s">"Turno del jugador:\nHa salido un {0} y un {1}"</span>, j1, j2);
+        Console.WriteLine(<span class="s">"Turno de la máquina:\nHa salido un {0} y un {1}"</span>, m1, m2);
+        <span class="k">if</span> (j1 + j2 &gt; m1 + m2) { credito += apuesta; Console.WriteLine(<span class="s">"¡Has ganado!"</span>); }
+        <span class="k">else if</span> (j1 + j2 &lt; m1 + m2) { credito -= apuesta; Console.WriteLine(<span class="s">"¡¡Ooooh, lo siento, gano yo!!"</span>); }
+        <span class="k">else</span> Console.WriteLine(<span class="s">"Empate: recuperas tu apuesta"</span>);
+    }
+} <span class="k">while</span> (apuesta != 0 &amp;&amp; credito &gt; 0);
+Console.WriteLine(<span class="s">"Fin de la partida. Te quedan {0}. Gracias por jugar"</span>, credito);</pre>
+  <p class="muted">«Recupera la apuesta duplicada» significa que gana +apuesta. El enunciado dice «menor que el crédito»; si tu profesor lo quiere estricto, cambia <code>&gt; credito</code> por <code>&gt;= credito</code>.</p>
+  </details>
+
+  <details class="card"><summary><b>Problema 2 · Acceso al sistema</b> (array de string + búsqueda hacia atrás)</summary>
+<pre class="code">Console.Write(<span class="s">"Introduce número de accesos en el sistema: "</span>);
+<span class="k">int</span> n = Convert.ToInt32(Console.ReadLine());
+<span class="k">string</span>[] accesos = <span class="k">new string</span>[n];
+<span class="k">int</span> unicos = 0;
+
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+{
+    Console.Write(<span class="s">"Acceso {0}: "</span>, i + 1);
+    accesos[i] = Console.ReadLine();
+
+    <span class="k">bool</span> antes = <span class="k">false</span>;                   <span class="c">// ¿aparece en las posiciones anteriores?</span>
+    <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; i; j++)
+        <span class="k">if</span> (accesos[j] == accesos[i]) antes = <span class="k">true</span>;
+
+    <span class="k">if</span> (antes) Console.WriteLine(<span class="s">"Sí que ha accedido antes"</span>);
+    <span class="k">else</span> { Console.WriteLine(<span class="s">"Accede por primera vez ({0})"</span>, accesos[i]); unicos++; }
+}
+Console.WriteLine(<span class="s">"RESUMEN:"</span>);
+Console.WriteLine(<span class="s">"Primer acceso: {0} Último acceso: {1}"</span>, accesos[0], accesos[n - 1]);
+Console.WriteLine(<span class="s">"Usuarios únicos: {0}"</span>, unicos);
+
+<span class="c">// EXTRA: usuario con más accesos</span>
+<span class="k">string</span> top = <span class="s">""</span>; <span class="k">int</span> maxVeces = 0;
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+{
+    <span class="k">int</span> veces = 0;
+    <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; n; j++)
+        <span class="k">if</span> (accesos[j] == accesos[i]) veces++;
+    <span class="k">if</span> (veces &gt; maxVeces) { maxVeces = veces; top = accesos[i]; }
+}
+Console.WriteLine(<span class="s">"Usuario con más accesos: {0} ({1})"</span>, top, maxVeces);</pre>
+  </details>
+
+  <details class="card"><summary><b>Problema 3 · Contenido GC del ADN</b> (cadenas + switch + validar + repetir)</summary>
+<pre class="code"><span class="k">string</span> repetir;
+<span class="k">do</span>
+{
+    Console.Write(<span class="s">"Introduce secuencia de ADN: "</span>);
+    <span class="k">string</span> adn = Console.ReadLine().ToUpper();   <span class="c">// así da igual mayúsculas o minúsculas</span>
+    <span class="k">int</span> a = 0, t = 0, g = 0, c = 0;
+    <span class="k">bool</span> valida = adn.Length &gt; 0;
+
+    <span class="k">foreach</span> (<span class="k">char</span> letra <span class="k">in</span> adn)
+    {
+        <span class="k">switch</span> (letra)
+        {
+            <span class="k">case</span> <span class="s">'A'</span>: a++; <span class="k">break</span>;
+            <span class="k">case</span> <span class="s">'T'</span>: t++; <span class="k">break</span>;
+            <span class="k">case</span> <span class="s">'G'</span>: g++; <span class="k">break</span>;
+            <span class="k">case</span> <span class="s">'C'</span>: c++; <span class="k">break</span>;
+            <span class="k">default</span>: valida = <span class="k">false</span>; <span class="k">break</span>;
+        }
+    }
+    <span class="k">if</span> (valida)
+    {
+        <span class="k">double</span> gc = (g + c) * 100.0 / adn.Length;    <span class="c">// 100.0 → división con decimales</span>
+        Console.WriteLine(<span class="s">"El %GC es: {0:F2}%"</span>, gc);
+        Console.WriteLine(<span class="s">"Frecuencias:\nA: {0}\nT: {1}\nG: {2}\nC: {3}"</span>, a, t, g, c);
+    }
+    <span class="k">else</span> Console.WriteLine(<span class="s">"Secuencia no válida"</span>);
+    Console.WriteLine(<span class="s">"Longitud: {0}"</span>, adn.Length);
+
+    Console.Write(<span class="s">"¿Repetir? "</span>);
+    repetir = Console.ReadLine().ToUpper();
+} <span class="k">while</span> (repetir == <span class="s">"S"</span>);</pre>
+  </details>
+
+  <details class="card"><summary><b>Problema 4 · Butacas</b> (matriz + recaudación + porcentaje)</summary>
+<pre class="code">Console.Write(<span class="s">"Recinto: "</span>);  <span class="k">string</span> recinto = Console.ReadLine();
+Console.Write(<span class="s">"Evento: "</span>);   <span class="k">string</span> evento = Console.ReadLine();
+Console.Write(<span class="s">"Número de filas: "</span>);  <span class="k">int</span> filas = Convert.ToInt32(Console.ReadLine());
+Console.Write(<span class="s">"Butacas por fila: "</span>); <span class="k">int</span> butacas = Convert.ToInt32(Console.ReadLine());
+<span class="k">int</span>[,] sala = <span class="k">new int</span>[filas, butacas];
+
+Console.WriteLine(<span class="s">"Introduce el estado de las butacas (0 libre, 1 front, 2 tribuna, 3 anfiteatro)"</span>);
+<span class="k">for</span> (<span class="k">int</span> f = 0; f &lt; filas; f++)
+{
+    Console.WriteLine(<span class="s">"Fila {0}:"</span>, f + 1);
+    <span class="k">for</span> (<span class="k">int</span> b = 0; b &lt; butacas; b++)
+        sala[f, b] = Convert.ToInt32(Console.ReadLine());
+}
+
+<span class="k">int</span> vendidas = 0, total = 0;
+Console.WriteLine(<span class="s">"Distribución de las butacas:"</span>);
+<span class="k">for</span> (<span class="k">int</span> f = 0; f &lt; filas; f++)
+{
+    <span class="k">for</span> (<span class="k">int</span> b = 0; b &lt; butacas; b++)
+    {
+        Console.Write(sala[f, b] + <span class="s">" "</span>);
+        <span class="k">switch</span> (sala[f, b])
+        {
+            <span class="k">case</span> 1: total += 100; vendidas++; <span class="k">break</span>;
+            <span class="k">case</span> 2: total += 50;  vendidas++; <span class="k">break</span>;
+            <span class="k">case</span> 3: total += 25;  vendidas++; <span class="k">break</span>;
+        }
+    }
+    Console.WriteLine();
+}
+<span class="k">double</span> ocupacion = vendidas * 100.0 / (filas * butacas);
+Console.WriteLine(<span class="s">"Entradas vendidas {0} ({1}): {2}"</span>, evento, recinto, vendidas);
+Console.WriteLine(<span class="s">"Recaudación total: {0} €"</span>, total);
+Console.WriteLine(<span class="s">"Porcentaje de ocupación: {0:F2} %"</span>, ocupacion);</pre>
+  <p class="muted">Comprobación con el ejemplo: 8 vendidas, 500 €, 8/12 = 66,67 %. ✔</p>
+  </details>
+
+  <div class="box truco"><b class="t">Estrategia para el examen</b>
+    1. Lee el ejemplo de ejecución: te dice exactamente qué pedir y qué mostrar.<br>
+    2. Identifica la estructura: ¿se repite? (do-while) · ¿validar? (do-while) · ¿muchos datos? (array) · ¿filas y columnas? (matriz).<br>
+    3. Escribe primero lo mínimo que funcione y después añade validaciones y extras.<br>
+    4. Prueba con los datos del enunciado.</div>
+  <p class="fuente">Fuente: examen-evaluacion1.pdf (11 de diciembre de 2025)</p>
+</section>
+
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen examen 1</title>
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+/* ---- plan de estudio (portada) ---- */
+.plan { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 26px 26px; margin: 0 0 30px; border-top: 5px solid var(--accent); }
+.plan > h2 { margin: 0 0 4px; }
+.plan > .sub { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; }
+.plan h3 { margin: 28px 0 12px; font-size: 18px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+.cal { display: grid; gap: 10px; grid-template-columns: repeat(4, 1fr); margin: 16px 0; }
+.cal a { display: block; text-decoration: none; color: var(--text); border-radius: 10px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-top: 5px solid var(--c); }
+.cal a:hover { background: var(--accent-soft); }
+.cal .d { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.cal .n { font-size: 17px; font-weight: 700; margin: 2px 0; }
+.cal .q { font-size: 13.5px; color: var(--muted); }
+.dia { border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 10px; padding: 12px 16px 12px 18px; margin: 14px 0; background: var(--bg); }
+.dia h4 { margin: 0 0 6px; font-size: 16px; }
+.dia ol, .dia ul { margin: 6px 0 0; padding-left: 22px; font-size: 14.5px; }
+.dia li { margin: 4px 0; }
+.dia .extra { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.pend { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--analog); border: 1px solid var(--analog-b); font-weight: 600; }
+@media (max-width: 860px) { .cal { grid-template-columns: repeat(2, 1fr); } .plan { padding: 18px 16px 20px; } }
+</style>
+</head>
+<body>
+<div class="home-wrap">
+  <div class="hero" style="--subj:#3b5bdb">
+    <h1>📚 Resumen para el examen · 1ª evaluación DAW</h1>
+    <p>Todo el contenido de «Para estudiar 1º evaluación» resumido con esquemas, ejemplos y preguntas de autoevaluación. Elige una asignatura: el índice de la izquierda te lleva a cada tema.</p>
+    <div class="chips"><span>5 asignaturas</span><span>41 temas</span><span>Funciona sin Internet</span><span>Modo claro / oscuro 🌓</span></div>
+  </div>
+
+  <section class="plan" id="plan">
+    <h2>📅 Plan de estudio · semana del 30/11 al 3/12</h2>
+    <p class="sub">Un examen cada día. La idea: cada tarde preparas el examen del día siguiente y dejas un rato corto para adelantar el que más práctica necesita.</p>
+
+    <div class="cal">
+      <a href="Programacion/index.html#examen-lunes" style="--c:var(--c-pr)"><div class="d">Lunes 30</div><div class="n">☕ Programación</div><div class="q">Test + problema sin arrays + problema de arrays</div></a>
+      <a href="Sistemas Informaticos/index.html#test-u1" style="--c:var(--c-si)"><div class="d">Martes 1</div><div class="n">🖥️ Sistemas</div><div class="q">Tests de los 3 temas listos (130 preguntas)</div></a>
+      <a href="Bases de Datos/index.html#er" style="--c:var(--c-bd)"><div class="d">Miércoles 2</div><div class="n">🗄️ Bases de Datos</div><div class="q">Enunciado → E/R (6 p) · E/R → tablas (4 p)</div></a>
+      <a href="Lenguaje de Marcas/index.html" style="--c:var(--c-lm)"><div class="d">Jueves 3</div><div class="n">🏷️ Lenguaje de Marcas</div><div class="q">Práctica a ordenador · estudiar = práctica de posicionamiento + proyecto final</div></a>
+    </div>
+
+    <h3>🎯 Qué sabemos de cada examen</h3>
+    <div class="tw"><table>
+      <tr><th>Examen</th><th>Qué entra</th><th>Qué NO entra</th><th>¿Seguro?</th></tr>
+      <tr><td>☕ Programación</td><td>Test (solo si no lo hiciste) · problema sin arrays como el de los <a href="Programacion/index.html#examen">dados</a> · problema de arrays como el del <a href="Programacion/index.html#tren">tren</a> · validar con do-while · strings, quizá</td><td>Matrices</td><td>🎯 Lo dijo la profesora el 25/11</td></tr>
+      <tr><td>🖥️ Sistemas</td><td>Los 3 temas: <a href="Sistemas Informaticos/index.html#cpu">U1 Arquitectura</a>, <a href="Sistemas Informaticos/index.html#redes">U2 Redes</a>, <a href="Sistemas Informaticos/index.html#so">U3 Sistemas operativos</a></td><td>—</td><td>Los cuestionarios de los temas <a href="Sistemas Informaticos/index.html#test-u1">1</a>, <a href="Sistemas Informaticos/index.html#test-u2">2</a> y <a href="Sistemas Informaticos/index.html#test-u3">3</a> son <b>teoría tipo test</b> con mucho detalle; los cálculos de IP y rutas hay que practicarlos aparte</td></tr>
+      <tr><td>🗄️ Bases de Datos</td><td><b>Ejercicio 1 (6 p):</b> de un enunciado a diagrama <a href="Bases de Datos/index.html#er">E/R</a> y <a href="Bases de Datos/index.html#eer">EER</a> (Bloque 2)<br><b>Ejercicio 2 (4 p):</b> de E/R a <a href="Bases de Datos/index.html#paso">tablas</a> (Bloque 3)</td><td>No hay preguntas de teoría: el Tema 1 (ficheros, SGBD, ACID) no tiene ejercicio</td><td>🎯 Lo dijo el profesor</td></tr>
+      <tr><td>🏷️ Lenguaje de Marcas</td><td>Parte práctica a ordenador (HTML y CSS). Puedes consultar los apuntes en Aules, descargados o impresos. Para estudiar: la <b>práctica de posicionamiento</b> (grid, flex y capas, tema 11, páginas 106, 107 y 127) y el <b>proyecto final</b></td><td>No lo ha dicho</td><td>🎯 Lo dijo el profesor</td></tr>
+    </table></div>
+
+    <div class="box ojo"><b class="t">Lenguaje de Marcas: prepáralo ANTES del jueves</b>
+      • Desactiva el <b>autocompletado y Copilot</b> en VS Code (o usa Notepad++) siguiendo la guía de Aules, apartado «Semana: 30 Noviembre al 2 Diciembre». Si no, <b>suspenso</b>.<br>
+      • <b>Practica sin autocompletado</b>: sin él tienes que escribir tú cada <code>&lt;/etiqueta&gt;</code>, cada <code>;</code> y cada <code>}</code>. Es más lento de lo que parece.<br>
+      • <b>Descarga los apuntes</b> por si falla el wifi. El wifi del centro entra con tu usuario y contraseña de Web Familia: compruébalo antes.</div>
+
+    <h3>🗓️ Día a día</h3>
+
+    <div class="dia" style="--c:var(--c-pr)">
+      <h4>Domingo 29 · ☕ Programación</h4>
+      <ol>
+        <li><b>De memoria, en papel</b>: <code>using System;</code>, <code>class</code>, <code>static void Main()</code> y las llaves. Repítelo hasta que salga solo (<a href="Programacion/index.html#llaves">¿punto y coma o llaves?</a>).</li>
+        <li><b>Validar con do-while</b>: escribe sin mirar «pide un número entre 1 y 8 hasta que sea correcto».</li>
+        <li><b>El tren sin mirar</b>: haz el <a href="Programacion/index.html#tren">ejercicio del tren</a> entero en papel y luego compáralo. En cada apartado pregúntate: ¿recorrer? · ¿posición o contenido?</li>
+        <li><b>Problema sin arrays</b>: repite el de los <a href="Programacion/index.html#examen">dados</a> (Random, if, switch, bucles).</li>
+        <li><b>Strings</b>, si te queda tiempo: recorrer un texto y contar letras (<a href="Programacion/index.html#cadenas">Cadenas</a>).</li>
+      </ol>
+      <div class="extra">🌙 Por la noche: haz los 3 cuestionarios de Sistemas y pásame lo que salga para concretar el martes.</div>
+    </div>
+
+    <div class="dia" style="--c:var(--c-si)">
+      <h4>Lunes 30 (tarde) · 🖥️ Sistemas</h4>
+      <ol>
+        <li><b>Tests de los temas <a href="Sistemas Informaticos/index.html#test-u1">1</a>, <a href="Sistemas Informaticos/index.html#test-u2">2</a> y <a href="Sistemas Informaticos/index.html#test-u3">3</a></b>: hazlos de una pasada, lee el «Por qué» de las que falles y repite las falladas hasta acertarlas todas.</li>
+        <li><b>Direcciones IP</b>: red, broadcast, número de hosts (2ⁿ−2) y subredes. Haz ejercicios en papel con la <a href="Sistemas Informaticos/index.html#practica-ip">práctica de IP y subredes</a>, que te los corrige, y con los PDF de soluciones del profesor.</li>
+        <li><b>Tablas de encaminamiento</b> con la receta del profesor y NAT (<a href="Sistemas Informaticos/index.html#rutas">Encaminamiento</a>).</li>
+        <li><b>Hardware</b>: <a href="Sistemas Informaticos/index.html#cpu">CPU</a>, <a href="Sistemas Informaticos/index.html#placa">placa base</a> y <a href="Sistemas Informaticos/index.html#memoria">memoria y discos</a> (fórmulas de ancho de banda y latencia).</li>
+        <li><b>Redes y SO</b>: cables y T568A/B, capas TCP/IP, IPv6 y los comandos Windows vs Linux (<a href="Sistemas Informaticos/index.html#so">Sistemas operativos</a>).</li>
+      </ol>
+      <div class="extra">➕ 30 min de Bases de Datos: lee la <a href="Bases de Datos/index.html#paso">chuleta del paso a tablas</a>.</div>
+    </div>
+
+    <div class="dia" style="--c:var(--c-bd)">
+      <h4>Martes 1 (tarde) · 🗄️ Bases de Datos</h4>
+      <ol>
+        <li><b>E/R (6 puntos, lo más importante)</b>: repasa entidades fuertes y débiles, atributos y el <b>método de las 4 preguntas</b> para la cardinalidad (<a href="Bases de Datos/index.html#er">Modelo E/R</a>).</li>
+        <li><b>EER</b>: generalizaciones (T/P, D/S), agregación y ternarias (<a href="Bases de Datos/index.html#eer">EER</a>).</li>
+        <li><b>Practica con enunciados</b>: dibuja el E/R de 2 o 3 ejercicios de clase sin mirar la solución. Es lo que más nota da.</li>
+        <li><b>Paso a tablas (4 puntos)</b>: pasa a tablas esos mismos diagramas con PK, FK, UK y VNN, y compáralo con el <a href="Bases de Datos/index.html#paso">ejercicio resuelto</a>.</li>
+      </ol>
+      <div class="extra">➕ 20 min de Lenguaje de Marcas: desactiva el autocompletado en VS Code y descarga los apuntes.</div>
+    </div>
+
+    <div class="dia" style="--c:var(--c-lm)">
+      <h4>Miércoles 2 (tarde) · 🏷️ Lenguaje de Marcas</h4>
+      <p class="muted" style="margin:0 0 4px">El profesor dijo que estudiar para este examen es <b>hacer la práctica optativa de posicionamiento y el proyecto final</b>. Todo en VS Code <b>con el autocompletado ya desactivado</b>, como en el examen.</p>
+      <ol>
+        <li><b>Grid</b> (tema 11, página 106): la página <code>ofertas.html</code> con 3 tarjetas y el cartel azul. Rejilla de 3 columnas y 2 filas, <b>usando <code>span</code> una sola vez</b> (repasa <a href="Lenguaje de Marcas/index.html#maquetacion">Maquetación</a>).</li>
+        <li><b>Flex</b> (página 107): la misma página con 3 cajas flex, una dentro de otra. Y contesta por qué con <code>display: table</code> no se puede (no hay <code>rowspan</code> ni <code>colspan</code>).</li>
+        <li><b>Identificar capas</b> (página 127): qué regla CSS es la de cada elemento (<code>float</code>, <code>position: absolute</code>, <code>margin-top</code>).</li>
+        <li><b>Proyecto final</b>: termínalo o repásalo.</li>
+        <li>Si te sobra tiempo: <a href="Lenguaje de Marcas/index.html#formularios">formularios</a> y <a href="Lenguaje de Marcas/index.html#css">selectores</a>.</li>
+      </ol>
+      <div class="extra">🎒 Antes de dormir: portátil cargado, apuntes descargados, autocompletado y Copilot desactivados.</div>
+    </div>
+
+    <div class="box truco"><b class="t">Cómo repartir cada tarde</b>Descansa un rato después del examen. Luego bloques de <b>45 min de estudio + 10 de descanso</b>. Haz primero los ejercicios (sin mirar la solución) y deja la lectura para el final, cuando estés más cansado.</div>
+  </section>
+
+  <div class="subj-grid" id="cards"></div>
+
+  <h2 style="margin-top:34px">🧠 Cómo estudiar con esta web</h2>
+  <div class="grid">
+    <div class="card"><div class="big">1️⃣</div><h4>Lee el tema</h4><p>Empieza por la caja verde <b>💡 En una frase</b> y los esquemas. No hace falta memorizar a la primera.</p></div>
+    <div class="card"><div class="big">2️⃣</div><h4>Tápalo y pregúntate</h4><p>Abre las preguntas <b>❓ Ponte a prueba</b> e intenta responder <b>antes</b> de ver la solución. Recordar activamente es lo que más ayuda a fijar.</p></div>
+    <div class="card"><div class="big">3️⃣</div><h4>Repasa espaciado</h4><p>Vuelve a los temas a los 1, 3 y 7 días. Repasar poco y a menudo funciona mejor que una sola sesión larga.</p></div>
+  </div>
+
+  <h2 style="margin-top:28px">🎨 Qué significa cada caja</h2>
+  <div class="box idea"><b class="t">En una frase</b>La idea clave del tema, para entenderlo de un vistazo.</div>
+  <div class="box analog"><b class="t">Analogía</b>Una comparación con algo cotidiano para que se entienda mejor.</div>
+  <div class="box ojo"><b class="t">Ojo en el examen</b>Errores típicos, trampas y cosas que confunden.</div>
+  <div class="box truco"><b class="t">Truco / método</b>Fórmulas, reglas o pasos para resolver ejercicios.</div>
+  <div class="box info"><b class="t">Ejemplo resuelto</b>Ejercicios de clase resueltos paso a paso.</div>
+
+  <h2 style="margin-top:28px">⭐ Lo que más puntúa en cada asignatura</h2>
+  <div class="tw"><table>
+    <tr><th>Asignatura</th><th>Practica sobre todo…</th></tr>
+    <tr><td>🖥️ Sistemas Informáticos</td><td>Calcular red, broadcast y subredes (hay calculadora para comprobar) · tablas de encaminamiento · identificar los componentes de una placa base</td></tr>
+    <tr><td>🗄️ Bases de Datos</td><td>Diagrama E/R a partir de un enunciado · <b>paso a tablas</b> con PK, FK, UK y VNN</td></tr>
+    <tr><td>☕ Programación</td><td>Los 4 problemas del examen anterior (dados, accesos, ADN y butacas) · arrays, matrices y strings</td></tr>
+    <tr><td>🏷️ Lenguaje de Marcas</td><td>Escribir HTML5 válido · selectores CSS · modelo de caja · flex y grid · formularios</td></tr>
+    <tr><td>🛠️ Entornos de Desarrollo</td><td>Modelos de ciclo de vida · Scrum y Kanban · comandos Git y las 3 áreas · diagramas UML</td></tr>
+  </table></div>
+  <p class="fuente">Creado a partir de tus PDF, documentos .odt y los enlaces de la carpeta «Para estudiar 1º evaluación». Si algo no coincide con lo que explicó tu profesor, manda lo que diga él.</p>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var info = {
+    si: ["#1c7ed6", ["Von Neumann y CPU", "Placa base y refrigeración", "RAM, gráfica, discos", "Redes locales y TCP/IP", "Direcciones IP y subredes", "Encaminamiento y NAT", "IPv6", "Sistemas operativos"]],
+    bd: ["#2f9e44", ["Ficheros y su historia", "SGBD, ACID y arquitectura", "Modelo Entidad-Relación", "EER: generalización y agregación", "Modelo relacional", "⭐ Paso de E/R a tablas"]],
+    pr: ["#e8590c", ["Conceptos y primer programa", "⭐ ¿Punto y coma o llaves?", "Tipos y operadores", "if y switch", "Bucles y plantillas", "Arrays", "Matrices", "Strings", "⭐ Examen resuelto"]],
+    lm: ["#ae3ec9", ["Lenguajes de marcas", "Internet y la Web", "HTML/XHTML", "HTML5 y multimedia", "Formularios", "Selectores CSS", "Fuentes y colores", "Modelo de caja", "Flex y grid"]],
+    ed: ["#0c8599", ["Lenguajes y compiladores", "IDE", "Ciclo de vida", "Metodologías ágiles", "Scrum y Kanban", "Git", "Ramas y GitHub", "Requisitos", "Diagramas UML"]]
+  };
+  document.getElementById("cards").innerHTML = window.RESUMEN_SUBJECTS.map(function (s) {
+    var i = info[s.id];
+    return '<a class="subj-card" style="--c:' + i[0] + '" href="' + encodeURI(s.dir) + '/index.html">' +
+      '<div class="ic">' + s.icon + '</div><h2>' + s.name + '</h2>' +
+      '<ul>' + i[1].map(function (t) { return "<li>" + t + "</li>"; }).join("") + '</ul></a>';
+  }).join("");
+})();
+</script>
+</body>
+</html>

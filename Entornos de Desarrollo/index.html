@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entornos de Desarrollo · Resumen</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  .areas { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0; text-align:center; }
+  .areas > div { border:2px solid var(--c-ed); border-radius:10px; padding:12px 8px; background:var(--accent-soft); font-size:14px; }
+  .areas b { display:block; font-size:15px; }
+  .arrows { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; font-family:Consolas,monospace; font-size:13px; color:var(--c-ed); font-weight:700; }
+  .commits { display:flex; align-items:center; gap:0; flex-wrap:wrap; margin:12px 0; font-family:Consolas,monospace; font-size:13px; }
+  .commits .c { width:38px; height:38px; border-radius:50%; background:var(--c-ed); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .commits .l { width:28px; height:3px; background:var(--muted); }
+  .commits .ptr { margin-left:8px; padding:3px 8px; border-radius:6px; background:#fab005; color:#222; font-weight:700; }
+  .kanban { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0; font-size:13px; }
+  .kanban > div { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px; min-height:120px; }
+  .kanban h5 { margin:0 0 6px; font-size:13px; }
+  .kanban span { display:block; background:var(--panel); border-left:4px solid var(--c-ed); border-radius:6px; padding:5px 7px; margin-bottom:6px; box-shadow:var(--shadow); }
+  @media (max-width:600px){ .areas,.arrows{grid-template-columns:1fr} .kanban{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body data-subj="ed">
+<main>
+
+<div class="hero">
+  <h1>🛠️ Entornos de Desarrollo</h1>
+  <p>Lenguajes y compiladores, IDE, ciclo de vida del software, metodologías (Scrum y Kanban), <b>Git y GitHub</b>, requisitos y <b>diagramas UML</b>. Los apuntes del profesor están en inglés: aquí tienes todo en español y con los términos originales entre paréntesis.</p>
+  <div class="chips"><span>UD01 · Lenguajes y compiladores</span><span>UD02 · IDE</span><span>UD03 · Ciclo de vida y metodologías</span><span>UD04 · Git y GitHub</span><span>UD05 · Requisitos y UML</span></div>
+</div>
+
+<!-- ============ 1. LENGUAJES ============ -->
+<section class="tema" id="lenguajes" data-unit="UD01 · Lenguajes y compiladores" data-short="1. Software, lenguajes y compiladores">
+  <h2>1. Software, lenguajes y procesadores de lenguaje</h2>
+  <p class="sub">UD01 · Sesiones 1, 1B, 1C y 1D</p>
+  <div class="box idea"><b class="t">Software</b>= <b>programas</b> (las instrucciones) + <b>datos</b> (con lo que trabajan) + <b>documentación</b> (cómo se usa y cómo está hecho). No se fabrica en serie como un teclado: cada uno es un proyecto con fases y un equipo. No se «rompe» con el tiempo, aunque puede empeorar con las actualizaciones.</div>
+  <div class="grid">
+    <div class="card"><h4>Software de aplicación</h4><p>Hace algo para el usuario: ofimática, gestión, CAD, navegadores, juegos…</p></div>
+    <div class="card"><h4>Software de sistema</h4><p>Gestiona el ordenador y ayuda a otros programas: sistemas operativos, compiladores.</p></div>
+  </div>
+
+  <h3>De lo que escribes a lo que ejecuta el ordenador</h3>
+  <p>Los programas se escriben en un lenguaje de <b>alto nivel</b>, parecido al inglés (el <b>código fuente</b>). La CPU solo entiende <b>código máquina</b> (ceros y unos), así que alguien tiene que traducir:</p>
+  <div class="tw"><table>
+    <tr><th>Procesador de lenguaje</th><th>Qué hace</th><th>Lenguajes</th></tr>
+    <tr><td><b>Compilador</b> (compiler)</td><td>Traduce todo de una vez y crea un ejecutable (.exe) que funciona solo</td><td>C, C++</td></tr>
+    <tr><td><b>Intérprete</b> (interpreter)</td><td>Traduce «al vuelo», cada vez que se ejecuta. No hay ejecutable: hace falta el código fuente</td><td>Python, PHP</td></tr>
+    <tr><td><b>Máquina virtual</b> (virtual machine)</td><td>Compila a un código intermedio (<i>bytecode</i>) que la máquina virtual ejecuta en cualquier sistema</td><td>Java (JVM), C# (.NET)</td></tr>
+  </table></div>
+  <h4>El caso de Java: escribir una vez, ejecutar en todas partes</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 640 200" width="640" role="img" aria-label="Test.java se compila con javac a Test.class, que la JVM ejecuta en Windows, Linux y Mac">
+      <defs><marker id="e-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="70" width="110" height="56" rx="8" class="bx"/><text x="65" y="94" font-weight="700">📄 Test.java</text><text x="65" y="112" font-size="11">lo que escribes</text>
+        <path class="ln" d="M120 98 H168" marker-end="url(#e-a)"/>
+        <rect x="170" y="74" width="100" height="48" rx="8" style="fill:#0c8599"/><text x="220" y="96" font-weight="700" style="fill:#fff">javac</text><text x="220" y="112" font-size="10.5" style="fill:#fff">el compilador</text>
+        <path class="ln" d="M270 98 H318" marker-end="url(#e-a)"/>
+        <rect x="320" y="70" width="110" height="56" rx="8" class="bx"/><text x="375" y="94" font-weight="700">📦 Test.class</text><text x="375" y="112" font-size="11">bytecode</text>
+        <path class="ln" d="M430 98 L488 40 M430 98 H488 M430 98 L488 156" marker-end="url(#e-a)"/>
+        <rect x="490" y="18" width="140" height="44" rx="8" style="fill:var(--accent-soft);stroke:var(--c-ed)"/><text x="560" y="37">JVM en Windows</text><text x="560" y="53" font-size="11">java Test</text>
+        <rect x="490" y="76" width="140" height="44" rx="8" style="fill:var(--accent-soft);stroke:var(--c-ed)"/><text x="560" y="95">JVM en Linux</text><text x="560" y="111" font-size="11">java Test</text>
+        <rect x="490" y="134" width="140" height="44" rx="8" style="fill:var(--accent-soft);stroke:var(--c-ed)"/><text x="560" y="153">JVM en Mac</text><text x="560" y="169" font-size="11">java Test</text>
+        <text x="220" y="160" style="fill:var(--muted)">un solo .class sirve para todos los sistemas</text>
+      </g>
+    </svg>
+  </figure>
+<pre class="code"><span class="c"># Java: compilar y ejecutar</span>
+javac Test.java        <span class="c"># crea Test.class (bytecode)</span>
+java Test              <span class="c"># la JVM lo ejecuta (se escribe sin ".class")</span>
+
+<span class="c"># C con gcc (en Windows, con MinGW)</span>
+gcc -o test test.c     <span class="c"># -o = el nombre del ejecutable que se creará</span>
+
+<span class="c"># Python</span>
+python test.py         <span class="c"># en Linux, python3</span></pre>
+  <div class="box ojo"><b class="t">Variables de entorno: PATH y JAVA_HOME</b>El <b>PATH</b> es la lista de carpetas donde el sistema busca los programas cuando escribes un comando. Si <code>javac</code> «no se reconoce», es que su carpeta no está en el PATH: añade <code>…\openjdk\bin</code>. <b>JAVA_HOME</b> debe apuntar a la carpeta principal del JDK (sin <code>\bin</code>). En Linux y Mac se configuran con <code>export</code> en <code>.bashrc</code> o <code>.bash_profile</code>.</div>
+  <div class="box analog">El PATH es como la <b>lista de cajones</b> donde miras cuando buscas las tijeras. Si guardas las tijeras en un cajón nuevo y no lo apuntas en la lista, no las encontrarás aunque estén en casa.</div>
+
+  <h3>Los lenguajes del módulo</h3>
+  <div class="grid">
+    <div class="card"><h4>☕ Java</h4><p>Orientado a objetos, de Sun (años 90; después, Oracle). Funciona en cualquier sistema gracias a la JVM. Tiene <b>recolector de basura</b>: libera sola la memoria que ya no se usa. Usamos <b>OpenJDK 21</b> (versiones LTS, con soporte largo: 8, 11, 17 y 21).</p></div>
+    <div class="card"><h4>🅲 C</h4><p>Años 70. La base de casi todos los lenguajes actuales. De alto nivel, pero con <b>punteros</b> para manejar la memoria directamente. Se usa para sistemas operativos y compiladores.</p></div>
+    <div class="card"><h4>➕ C++</h4><p>Finales de los 70. C + clases y objetos (híbrido). Muy usado en videojuegos (Unreal Engine).</p></div>
+    <div class="card"><h4>🐍 Python</h4><p>Interpretado, fácil de aprender y con código corto. Para scripts, webs (Django), inteligencia artificial y juegos (PyGame).</p></div>
+  </div>
+  <p><b>Rankings de popularidad:</b> TIOBE, PYPL, IEEE Spectrum y RedMonk (que mezcla datos de GitHub y StackOverflow).</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Por qué un programa Java funciona igual en Windows y en Linux?</summary><div>Porque se compila a bytecode (.class), que ejecuta la JVM instalada en cada sistema.</div></details>
+    <details><summary>¿Qué genera <code>javac Hola.java</code>?</summary><div>Hola.class.</div></details>
+    <details><summary>Escribes <code>javac</code> y sale «no se reconoce como un comando». ¿Qué pasa?</summary><div>La carpeta bin del JDK no está en el PATH.</div></details>
+  </div>
+  <p class="fuente">Fuente: fperezies.github.io/entornos · Sesiones 1–1D</p>
+</section>
+
+<!-- ============ 2. IDE ============ -->
+<section class="tema" id="ide" data-unit="UD02 · Entornos de desarrollo (IDE)" data-short="2. Entornos de desarrollo (IDE)">
+  <h2>2. Entornos de desarrollo integrados (IDE)</h2>
+  <p class="sub">UD02 · Sesiones 2 a 2F</p>
+  <div class="box idea"><b class="t">En una frase</b>Un <b>IDE</b> es un programa que reúne todo lo necesario para programar en una sola ventana: el editor donde escribes, el traductor (compilador o intérprete), el depurador para buscar errores y más. Nacieron en los años 70 y se popularizaron en los 90 para <b>ahorrar tiempo</b> y cometer menos errores.</div>
+  <div class="box analog">Programar con el Bloc de notas y la terminal es como cocinar con un cuchillo y un hornillo de camping. Un IDE es una <b>cocina completa</b>: todo a mano y pensado para trabajar rápido.</div>
+  <figure class="svg">
+    <svg viewBox="0 0 640 280" width="640" role="img" aria-label="Partes de la ventana de un IDE">
+      <rect x="10" y="10" width="620" height="230" rx="8" style="fill:#1f2433;stroke:#495057" stroke-width="2"/>
+      <rect x="10" y="10" width="620" height="22" rx="8" style="fill:#2b3242"/><circle cx="26" cy="21" r="5" style="fill:#ff6b6b"/><circle cx="42" cy="21" r="5" style="fill:#ffd43b"/><circle cx="58" cy="21" r="5" style="fill:#69db7c"/>
+      <rect x="10" y="32" width="36" height="208" style="fill:#2b3242"/>
+      <g font-size="15" text-anchor="middle"><text x="28" y="58">📁</text><text x="28" y="88">🔍</text><text x="28" y="118">🌿</text><text x="28" y="148">🐞</text><text x="28" y="178">🧩</text></g>
+      <rect x="46" y="32" width="140" height="208" style="fill:#252b3a"/>
+      <g font-size="11.5" style="fill:#c5cbd8" font-family="Consolas,monospace"><text x="56" y="52" style="fill:#c5cbd8">▾ MI-PROYECTO</text><text x="66" y="72" style="fill:#c5cbd8">▸ src</text><text x="76" y="90" style="fill:#8ce99a">Main.java</text><text x="76" y="108" style="fill:#c5cbd8">Util.java</text><text x="66" y="126" style="fill:#c5cbd8">README.md</text></g>
+      <g font-size="12.5" font-family="Consolas,monospace">
+        <text x="200" y="56" style="fill:#7f8aa3">1</text><text x="222" y="56" style="fill:#ff8fab">public class</text><text x="320" y="56" style="fill:#89b4fa">Main</text><text x="360" y="56" style="fill:#e6e9f2">{</text>
+        <text x="200" y="76" style="fill:#7f8aa3">2</text><text x="236" y="76" style="fill:#ff8fab">public static void</text><text x="390" y="76" style="fill:#e6e9f2">main(...) {</text>
+        <circle cx="194" cy="92" r="5" style="fill:#e03131"/><text x="200" y="96" style="fill:#7f8aa3">3</text><text x="250" y="96" style="fill:#e6e9f2">System.out.println(</text><text x="410" y="96" style="fill:#a6e3a1">"Hola"</text><text x="462" y="96" style="fill:#e6e9f2">);</text>
+        <text x="200" y="116" style="fill:#7f8aa3">4</text><text x="236" y="116" style="fill:#e6e9f2">}</text>
+      </g>
+      <rect x="186" y="170" width="444" height="70" style="fill:#151924"/>
+      <text x="196" y="188" font-size="11" font-weight="700" style="fill:#c5cbd8">TERMINAL</text>
+      <text x="196" y="208" font-size="12" font-family="Consolas,monospace" style="fill:#8ce99a">$ java Main</text><text x="196" y="226" font-size="12" font-family="Consolas,monospace" style="fill:#e6e9f2">Hola</text>
+      <g font-size="11.5" font-weight="700" text-anchor="middle">
+        <text x="36" y="258">barra de</text><text x="36" y="272">actividades</text>
+        <text x="116" y="258">explorador de</text><text x="116" y="272">archivos</text>
+        <text x="408" y="150" style="fill:#ffd43b">editor: resaltado de sintaxis, autocompletado…</text>
+        <text x="330" y="258">punto de ruptura (depurador) ●</text>
+        <text x="540" y="258">terminal integrada</text>
+      </g>
+    </svg>
+    <figcaption>Así es, más o menos, la ventana de VS Code o IntelliJ</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><div class="big">✍️</div><h4>Editor de código</h4><p>Colorea el código (resaltado de sintaxis), te sugiere cómo terminar las palabras (autocompletado), pliega bloques y ordena las sangrías.</p></div>
+    <div class="card"><div class="big">⚙️</div><h4>Compilador / intérprete</h4><p>Traduce y ejecuta el código con un botón.</p></div>
+    <div class="card"><div class="big">🐞</div><h4>Depurador</h4><p>Ejecuta paso a paso, se para en los puntos de ruptura (●) y te enseña el valor de cada variable.</p></div>
+    <div class="card"><div class="big">🖼️</div><h4>Constructor de interfaces</h4><p>Colocar botones y menús arrastrando con el ratón.</p></div>
+    <div class="card"><div class="big">🌿</div><h4>Control de versiones</h4><p>Git integrado para guardar versiones y trabajar en equipo.</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>De propósito general</h4><p>Muchos lenguajes, más sencillos: <b>Geany</b>, <b>VS Code</b>, Sublime Text.</p></div>
+    <div class="card"><h4>De propósito específico</h4><p>Uno o pocos lenguajes, con muchas más ayudas: <b>IntelliJ</b>, <b>Visual Studio</b>, NetBeans, <b>Eclipse</b>.</p></div>
+  </div>
+  <h3>Comparativa rápida</h3>
+  <div class="tw"><table>
+    <tr><th>IDE</th><th>Lo más destacable</th><th>Atajos clave</th></tr>
+    <tr><td><b>Geany</b></td><td>Ligero. Resaltado, plegado, autocompletado (a partir de 4 letras), cierra solo las etiquetas HTML, «Clonar documento»</td><td><kbd>Ctrl+D</kbd> duplicar línea · <kbd>Ctrl+K</kbd> borrar línea</td></tr>
+    <tr><td><b>VS Code</b></td><td>Editor ligero que crece con <b>extensiones</b> (Extension Pack for Java, Code Runner). Barra de actividades: explorador, búsqueda, Git, depurador y extensiones</td><td>Paleta de comandos <kbd>Ctrl+Shift+P</kbd></td></tr>
+    <tr><td><b>IntelliJ IDEA</b></td><td>De JetBrains (2001). Refactorización avanzada (reorganizar el código sin romperlo). Licencia gratis para estudiantes. Guarda los proyectos en <code>IdeaProjects</code></td><td><kbd>Shift+F10</kbd> ejecutar · <kbd>Shift+F9</kbd> depurar · <kbd>Ctrl+F8</kbd> punto de ruptura · <kbd>Ctrl+/</kbd> comentar</td></tr>
+    <tr><td><b>Visual Studio</b></td><td>De Microsoft (1997). Para C# y .NET. Ediciones Community (gratis), Professional y Enterprise. Un proyecto nuevo empieza en <code>Program.cs</code></td><td><kbd>F5</kbd> / <kbd>Ctrl+F5</kbd> con / sin depurar · <kbd>F11</kbd> entrar · <kbd>F10</kbd> siguiente</td></tr>
+    <tr><td><b>Eclipse</b></td><td>Libre y de código abierto. Te pide un <b>workspace</b> (la carpeta de tus proyectos). Plugins: JDT (Java), CDT (C/C++), PDT (PHP)</td><td><kbd>Ctrl+Space</kbd> autocompletar · <kbd>Ctrl+Shift+F</kbd> formatear · <kbd>Ctrl+1</kbd> arreglo rápido</td></tr>
+  </table></div>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿VS Code es de propósito general o específico?</summary><div>General: sirve para muchos lenguajes gracias a las extensiones.</div></details>
+    <details><summary>¿Qué parte del IDE te deja ver el valor de las variables mientras se ejecuta?</summary><div>El depurador.</div></details>
+    <details><summary>¿Qué es un punto de ruptura?</summary><div>Una marca en una línea donde el programa se para al depurar, para que puedas mirar qué está pasando.</div></details>
+  </div>
+  <p class="fuente">Fuente: Sesiones 2–2F</p>
+</section>
+
+<!-- ============ 3. CICLO DE VIDA ============ -->
+<section class="tema" id="ciclo" data-unit="UD03 · Ciclo de vida y metodologías" data-short="3. Ciclo de vida y modelos">
+  <h2>3. Ciclo de vida del software y modelos</h2>
+  <p class="sub">UD03 · Parte 1</p>
+  <div class="box idea"><b class="t">En una frase</b>El <b>ciclo de vida</b> es todo el camino de un programa: desde la idea hasta que nadie lo usa. Un <b>modelo</b> de ciclo de vida dice en qué <b>orden</b> se hacen sus etapas.</div>
+  <p>A finales de los años 60 hubo una <b>crisis del software</b>: los proyectos llegaban tarde, costaban mucho más de lo previsto o fracasaban. La solución fue la <b>ingeniería del software</b>: hacer programas con método, por etapas y controlando cada una, como se hacen los puentes.</p>
+  <h3>Las etapas</h3>
+  <div class="flow">
+    <div class="st"><b>Requisitos</b><br>¿qué necesita el cliente?</div><div class="ar">→</div>
+    <div class="st"><b>Diseño</b><br>¿cómo lo vamos a hacer?</div><div class="ar">→</div>
+    <div class="st"><b>Codificación</b><br>programar</div><div class="ar">→</div>
+    <div class="st"><b>Pruebas</b><br>¿funciona bien?</div><div class="ar">→</div>
+    <div class="st"><b>Despliegue</b><br>instalarlo</div><div class="ar">→</div>
+    <div class="st"><b>Mantenimiento</b><br>¡lo más caro! (años)</div>
+  </div>
+  <p>Cada etapa produce <b>entregables</b>: documentos, diagramas, código, informes de pruebas…</p>
+  <div class="grid">
+    <div class="card"><h4>🔧 Mantenimiento correctivo</h4><p>Arreglar errores que encuentran los usuarios.</p></div>
+    <div class="card"><h4>🔄 Adaptativo</h4><p>Adaptarse a algo que cambia fuera: un sistema operativo nuevo, una ley, una versión de la base de datos.</p></div>
+    <div class="card"><h4>✨ Perfectivo</h4><p>Añadir funciones nuevas o mejorar la velocidad.</p></div>
+  </div>
+  <div class="box info"><b class="t">Ejemplo: la app de citas de una peluquería</b>Elegir MySQL con 3 tablas → diseño · «se puede cancelar hasta 24 h antes» → requisitos · un tester reserva dos citas a la vez → pruebas · subirla a un hosting → despliegue · añadir el pago online → mantenimiento perfectivo · un sistema operativo nuevo rompe los emails → mantenimiento adaptativo.</div>
+
+  <h3>Los modelos, dibujados</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 400" width="640" role="img" aria-label="Modelos en cascada, en V, iterativo y en espiral">
+      <defs><marker id="e-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <text x="160" y="16" font-weight="700" font-size="13">🪜 Cascada</text>
+        <g><rect x="20" y="28" width="90" height="26" rx="5" class="bx"/><text x="65" y="45">Requisitos</text>
+        <rect x="70" y="64" width="90" height="26" rx="5" class="bx"/><text x="115" y="81">Diseño</text>
+        <rect x="120" y="100" width="90" height="26" rx="5" class="bx"/><text x="165" y="117">Código</text>
+        <rect x="170" y="136" width="90" height="26" rx="5" class="bx"/><text x="215" y="153">Pruebas</text>
+        <rect x="220" y="172" width="90" height="26" rx="5" class="bx"/><text x="265" y="189">Despliegue</text></g>
+        <path class="ln" d="M110 41 H125 V62 M160 77 H175 V98 M210 113 H225 V134 M260 149 H275 V170" marker-end="url(#e-b)"/>
+
+        <text x="480" y="16" font-weight="700" font-size="13">✔️ En V</text>
+        <g><rect x="340" y="28" width="96" height="26" rx="5" class="bx"/><text x="388" y="45">Requisitos</text>
+        <rect x="360" y="76" width="96" height="26" rx="5" class="bx"/><text x="408" y="93">Diseño</text>
+        <rect x="432" y="124" width="96" height="26" rx="5" style="fill:#0c8599"/><text x="480" y="141" style="fill:#fff">Código</text>
+        <rect x="504" y="76" width="110" height="26" rx="5" style="fill:#d3f9d8;stroke:#2f9e44"/><text x="559" y="93" style="fill:#1b4d2b">Prueba integración</text>
+        <rect x="524" y="28" width="110" height="26" rx="5" style="fill:#d3f9d8;stroke:#2f9e44"/><text x="579" y="45" style="fill:#1b4d2b">Prueba aceptación</text></g>
+        <path d="M436 41 H524 M456 89 H504" style="stroke:#2f9e44" stroke-dasharray="4 3" fill="none"/>
+        <text x="480" y="174" font-size="11" style="fill:var(--muted)">cada etapa planifica su prueba</text>
+
+        <text x="160" y="226" font-weight="700" font-size="13">🔁 Iterativo e incremental</text>
+        <g><circle cx="60" cy="300" r="38" fill="none" style="stroke:var(--c-ed)" stroke-width="2"/><text x="60" y="296" font-weight="700">v1</text><text x="60" y="312" font-size="10.5">login</text>
+        <circle cx="160" cy="300" r="38" fill="none" style="stroke:var(--c-ed)" stroke-width="2"/><text x="160" y="296" font-weight="700">v2</text><text x="160" y="312" font-size="10.5">+ carrito</text>
+        <circle cx="260" cy="300" r="38" fill="none" style="stroke:var(--c-ed)" stroke-width="2"/><text x="260" y="296" font-weight="700">v3</text><text x="260" y="312" font-size="10.5">+ pago</text></g>
+        <path class="ln" d="M98 300 H120 M198 300 H220" marker-end="url(#e-b)"/>
+        <text x="160" y="362" font-size="11" style="fill:var(--muted)">cada vuelta: requisitos → diseño → código → pruebas</text>
+        <text x="160" y="378" font-size="11" style="fill:var(--muted)">y el cliente prueba una versión que ya funciona</text>
+
+        <text x="480" y="226" font-weight="700" font-size="13">🌀 Espiral (con riesgos)</text>
+        <path d="M480 300 m0 -8 a8 8 0 1 1 -8 8 a16 16 0 1 1 16 16 a28 28 0 1 1 -28 -28 a42 42 0 1 1 42 42 a58 58 0 1 1 -58 -58" fill="none" style="stroke:var(--c-ed)" stroke-width="2"/>
+        <path d="M400 300 H560 M480 236 V364" style="stroke:var(--line)" stroke-dasharray="3 3"/>
+        <text x="420" y="252" font-size="10.5">objetivos</text><text x="546" y="252" font-size="10.5">⚠️ riesgos</text><text x="420" y="356" font-size="10.5">planificar</text><text x="546" y="356" font-size="10.5">desarrollar</text>
+        <text x="480" y="390" font-size="11" style="fill:var(--muted)">cada vuelta es más grande (y más cara)</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Modelo</th><th>Idea</th><th>✅ / ❌</th><th>Úsalo cuando…</th></tr>
+    <tr><td><b>Cascada</b> (waterfall)</td><td>Una etapa empieza cuando la anterior termina y se aprueba, como bajar una escalera</td><td>✅ sencillo y bien documentado · ❌ el cliente no ve nada hasta el final y los errores se descubren tarde</td><td>Proyecto pequeño con requisitos claros que no cambiarán</td></tr>
+    <tr><td><b>Sashimi</b></td><td>Cascada, pero las etapas se <b>solapan</b> un poco (como las lonchas del sashimi)</td><td>✅ menos esperas · ❌ cuesta saber cuándo termina una etapa</td><td></td></tr>
+    <tr><td><b>En V</b></td><td>Cada etapa de la izquierda planifica su prueba en la derecha</td><td><b>Verificación:</b> ¿lo construimos <b>bien</b>? · <b>Validación:</b> ¿construimos lo <b>que se pedía</b>?</td><td>Cuando un fallo es grave: coches, aviones, medicina</td></tr>
+    <tr><td><b>Iterativo / incremental</b></td><td>Se repite el ciclo varias veces. Iterativo = mejorar lo que hay; incremental = añadir partes nuevas</td><td>✅ el cliente prueba versiones pronto</td><td>Requisitos poco claros y se quiere ver resultados pronto</td></tr>
+    <tr><td><b>Prototipos</b></td><td>Una versión rápida y simplificada para enseñársela al cliente. De <b>usar y tirar</b> o <b>evolutivo</b> (se va mejorando)</td><td>❌ el cliente puede creer que «ya casi está»</td><td></td></tr>
+    <tr><td><b>Espiral</b> (Boehm, 1986)</td><td>Iteraciones + <b>análisis de riesgos</b> en cada vuelta</td><td>❌ caro</td><td>Proyectos grandes y arriesgados (nunca pequeños)</td></tr>
+  </table></div>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Contabilidad para un cine: el cliente no sabe bien lo que quiere y la tecnología es nueva para el equipo</summary><div>Espiral (el riesgo es alto); el iterativo también valdría. Cascada y V no.</div></details>
+    <details><summary>Un programa para corregir exámenes tipo test: el profesor lo tiene claro y son unas semanas</summary><div>Cascada o V. Nunca espiral: demasiado caro para algo pequeño.</div></details>
+    <details><summary>¿Qué modelo planifica las pruebas desde la primera etapa?</summary><div>El modelo en V.</div></details>
+  </div>
+  <p class="fuente">Fuente: UD03 slides · Software life cycle</p>
+</section>
+
+<!-- ============ 4. METODOLOGÍAS ============ -->
+<section class="tema" id="metodologias" data-unit="UD03 · Ciclo de vida y metodologías" data-short="4. Metodologías: tradicionales y ágiles">
+  <h2>4. Metodologías tradicionales y ágiles</h2>
+  <p class="sub">UD03 · Partes 2 y 3</p>
+  <div class="box idea">Un <b>modelo</b> dice qué etapas hay y en qué orden. Una <b>metodología</b> añade <b>quién</b> hace cada cosa, <b>cómo</b>, con qué <b>herramientas</b> y qué <b>documentos</b> se entregan. Es el «manual de instrucciones» del equipo.</div>
+  <h3>Tradicional frente a ágil, en un dibujo</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 170" width="640" role="img" aria-label="Entrega única al final frente a entregas cada pocas semanas">
+      <g font-size="12">
+        <text x="10" y="22" font-weight="700">Tradicional</text>
+        <rect x="110" y="10" width="440" height="20" rx="4" style="fill:var(--line)"/><text x="330" y="25" text-anchor="middle" style="fill:var(--muted)">meses de análisis, diseño y programación…</text>
+        <rect x="556" y="6" width="70" height="28" rx="6" style="fill:#e8590c"/><text x="591" y="25" text-anchor="middle" font-weight="700" style="fill:#fff">entrega</text>
+        <text x="110" y="52" style="fill:var(--muted)">El cliente lo ve todo al final. Si no era lo que quería… mal asunto.</text>
+        <text x="10" y="100" font-weight="700">Ágil</text>
+        <g><rect x="110" y="88" width="80" height="20" rx="4" class="bx"/><rect x="200" y="88" width="80" height="20" rx="4" class="bx"/><rect x="290" y="88" width="80" height="20" rx="4" class="bx"/><rect x="380" y="88" width="80" height="20" rx="4" class="bx"/><rect x="470" y="88" width="80" height="20" rx="4" class="bx"/></g>
+        <g font-weight="700" text-anchor="middle" style="fill:var(--c-ed)"><text x="150" y="124">📦 v1</text><text x="240" y="124">📦 v2</text><text x="330" y="124">📦 v3</text><text x="420" y="124">📦 v4</text><text x="510" y="124">📦 v5</text></g>
+        <text x="110" y="150" style="fill:var(--muted)">Cada 1–4 semanas, una versión que funciona. El cliente opina y se corrige el rumbo.</text>
+      </g>
+    </svg>
+  </figure>
+  <h3>Tradicionales («pesadas», guiadas por un plan)</h3>
+  <div class="grid">
+    <div class="card"><h4>RUP (Rational Unified Process)</h4><p>Finales de los 90; de IBM desde 2003. Muy ligada a UML. <b>Dirigida por casos de uso</b>, centrada en la arquitectura, iterativa e incremental.<br>Fases: <b>Inicio → Elaboración → Construcción → Transición</b>.</p></div>
+    <div class="card"><h4>MSF (Microsoft Solutions Framework)</h4><p>1994. Fases: Visión → Planificación → Desarrollo → Estabilización → Implantación. Hoy sus ideas siguen en Azure DevOps.</p></div>
+  </div>
+  <p>✅ Se sabe desde el principio cuánto costará y cuándo estará, hay documentación completa y sirven para equipos grandes. ❌ Les cuesta cambiar de planes, hay mucho papeleo y el cliente solo aparece al principio y al final.</p>
+
+  <h3>El Manifiesto Ágil (Utah, 2001): 4 valores</h3>
+  <div class="tw"><table>
+    <tr><th>Valoramos más…</th><th>que…</th></tr>
+    <tr><td><b>Las personas y su comunicación</b></td><td>los procesos y las herramientas</td></tr>
+    <tr><td><b>Software que funciona</b></td><td>documentación muy extensa</td></tr>
+    <tr><td><b>Colaborar con el cliente</b></td><td>negociar contratos</td></tr>
+    <tr><td><b>Responder al cambio</b></td><td>seguir un plan al pie de la letra</td></tr>
+  </table></div>
+  <p class="muted">Ágil no significa «sin documentos ni plan»: significa documentos cortos que se actualizan a menudo. Los 12 principios hablan de entregar pronto y a menudo, aceptar cambios, que el cliente y el equipo hablen cada día, ritmo sostenible (sin echar horas sin fin), calidad técnica, sencillez y mejora continua.</p>
+
+  <h3>Prácticas ágiles</h3>
+  <h4>Historias de usuario</h4>
+  <div class="grid">
+    <div class="card" style="background:#fff9db;border-color:#f08c00;color:#3b2a00"><p style="font-family:'Comic Sans MS',cursive;font-size:15px;margin:0"><b>Como</b> cliente,<br><b>quiero</b> guardar productos en una lista de deseos<br><b>para</b> comprarlos más tarde.</p><hr style="border:0;border-top:1px dashed #f08c00"><p style="margin:0;font-size:13px"><b>Criterios de aceptación:</b><br>✓ hay que haber iniciado sesión<br>✓ un producto no se repite<br>✓ la lista se guarda al cerrar sesión</p></div>
+    <div class="card"><h4>Una buena historia cumple INVEST</h4><p><b>I</b>ndependiente: no depende de otras<br><b>N</b>egociable: los detalles se hablan<br><b>V</b>aliosa: aporta algo al usuario<br><b>E</b>stimable: se puede calcular el esfuerzo<br><b>S</b>mall (pequeña): cabe en una iteración<br><b>T</b>esteable: se puede comprobar que está hecha</p></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>🃏 Story points y planning poker</h4><p>Se estima el tamaño <b>relativo</b> (8 puntos ≈ 4 veces 2). Cada uno vota en secreto con una carta; si hay mucha diferencia, explican el que puso más y el que puso menos, y se vuelve a votar.<br><b>Velocidad</b> = puntos que el equipo termina en cada iteración.</p></div>
+    <div class="card"><h4>👥 Programación en parejas</h4><p>Dos personas, un ordenador. El <b>conductor</b> escribe y el <b>navegante</b> revisa y piensa el diseño. Se cambian cada 20–30 minutos.</p></div>
+    <div class="card"><h4>🔁 Integración continua</h4><p>Juntar el código de todos <b>al menos una vez al día</b>. Un sistema (GitHub Actions, Jenkins) lo compila y pasa las pruebas automáticamente.</p></div>
+  </div>
+  <h4>TDD: primero la prueba, después el código</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 600 190" width="600" role="img" aria-label="Ciclo de TDD: rojo, verde y refactorizar">
+      <defs><marker id="e-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g font-size="12.5" text-anchor="middle">
+        <circle cx="100" cy="95" r="58" style="fill:#ffe3e3;stroke:#e03131" stroke-width="3"/><text x="100" y="86" font-weight="700" font-size="15" style="fill:#c92a2a">1. ROJO</text><text x="100" y="104" style="fill:#7a1a1a">escribe una prueba</text><text x="100" y="120" style="fill:#7a1a1a">→ falla</text>
+        <circle cx="300" cy="95" r="58" style="fill:#d3f9d8;stroke:#2f9e44" stroke-width="3"/><text x="300" y="86" font-weight="700" font-size="15" style="fill:#2b8a3e">2. VERDE</text><text x="300" y="104" style="fill:#1b4d2b">el código mínimo</text><text x="300" y="120" style="fill:#1b4d2b">para que pase</text>
+        <circle cx="500" cy="95" r="58" style="fill:#d0ebff;stroke:#1c7ed6" stroke-width="3"/><text x="500" y="86" font-weight="700" font-size="15" style="fill:#1864ab">3. REFACTOR</text><text x="500" y="104" style="fill:#0b3a66">mejora el código</text><text x="500" y="120" style="fill:#0b3a66">sin cambiar qué hace</text>
+        <path class="ln" d="M160 95 H238 M360 95 H438" marker-end="url(#e-c)"/>
+        <path class="ln" d="M500 155 C500 186 100 186 100 157" marker-end="url(#e-c)"/>
+        <text x="300" y="178" style="fill:var(--muted)">y vuelta a empezar con la siguiente prueba</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="box info"><b>Ejercicio de velocidad:</b> iteraciones de 21, 18 y 24 puntos → media 21. Historias pendientes, por prioridad: 5, 8, 3, 13, 2 y 8. Caben 5 + 8 + 3 = 16; la de 13 no cabe (sumaría 29), así que se salta y se añade la de 2 = 18. Antes de saltarse una historia importante, pregunta al cliente.</div>
+  <h3>XP (Extreme Programming, Kent Beck)</h3>
+  <p>Lleva las buenas prácticas «al extremo»: si revisar el código es bueno, se revisa siempre (parejas); si probar es bueno, se prueba siempre (TDD). <b>Valores:</b> comunicación, simplicidad, retroalimentación, valentía y respeto. <b>Prácticas:</b> planning game, entregas pequeñas, diseño simple, TDD, refactorización, programación en parejas, <b>propiedad colectiva del código</b> (cualquiera puede tocar cualquier parte), integración continua, <b>ritmo sostenible</b>, cliente en el equipo y normas de estilo comunes.</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>«Tres meses escribiendo un documento de 200 páginas antes de programar». ¿Qué valor ágil se incumple?</summary><div>Software que funciona por encima de la documentación extensa.</div></details>
+    <details><summary>«Cada uno es dueño de sus clases y nadie más las toca; trabajamos hasta las 22:00; juntamos el código a final de mes». ¿Qué prácticas XP se rompen?</summary><div>Propiedad colectiva, ritmo sostenible e integración continua.</div></details>
+    <details><summary>En TDD, ¿qué se escribe primero?</summary><div>La prueba, que al principio falla (rojo).</div></details>
+  </div>
+  <p class="fuente">Fuente: UD03 slides · Traditional and agile methodologies</p>
+</section>
+
+<!-- ============ 5. SCRUM KANBAN ============ -->
+<section class="tema" id="scrum" data-unit="UD03 · Ciclo de vida y metodologías" data-short="5. Scrum y Kanban">
+  <h2>5. Scrum y Kanban</h2>
+  <p class="sub">UD03 · Partes 4 y 5 · Las dos formas ágiles de trabajar más usadas</p>
+  <h3>Scrum: trabajar por sprints</h3>
+  <div class="box idea"><b class="t">En una frase</b>En Scrum el trabajo se hace en <b>sprints</b>: periodos fijos de 1 a 4 semanas. Al final de cada sprint hay algo nuevo que <b>funciona</b>, se enseña al cliente y se decide qué hacer después. Lo describe la Scrum Guide de Schwaber y Sutherland (2020).</div>
+  <div class="box analog">El nombre viene del <b>rugby</b>: la «melé» (scrum) es todo el equipo empujando a la vez en la misma dirección.</div>
+  <figure class="svg">
+    <svg viewBox="0 0 640 240" width="640" role="img" aria-label="El ciclo de Scrum: product backlog, sprint planning, sprint con daily scrum, review, retrospective e incremento">
+      <defs><marker id="e-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g font-size="11.5" text-anchor="middle">
+        <g><rect x="10" y="60" width="96" height="110" rx="6" style="fill:var(--panel);stroke:var(--c-ed)" stroke-width="2"/><text x="58" y="80" font-weight="700">Product</text><text x="58" y="94" font-weight="700">Backlog</text>
+        <rect x="20" y="104" width="76" height="12" rx="2" style="fill:#fab005"/><rect x="20" y="120" width="76" height="12" rx="2" style="fill:#fab005"/><rect x="20" y="136" width="76" height="12" rx="2" style="fill:#ffe066"/><rect x="20" y="152" width="76" height="12" rx="2" style="fill:#ffe066"/></g>
+        <text x="58" y="188" font-size="10.5" style="fill:var(--muted)">todo lo que falta,</text><text x="58" y="201" font-size="10.5" style="fill:var(--muted)">ordenado por el PO</text>
+        <path class="ln" d="M106 115 H140" marker-end="url(#e-d)"/>
+        <rect x="142" y="92" width="90" height="46" rx="8" class="bx"/><text x="187" y="111" font-weight="700">Sprint</text><text x="187" y="125" font-weight="700">Planning</text>
+        <path class="ln" d="M232 115 H266" marker-end="url(#e-d)"/>
+        <circle cx="350" cy="115" r="78" fill="none" style="stroke:var(--c-ed)" stroke-width="3"/>
+        <text x="350" y="56" font-weight="700" font-size="13" style="fill:var(--c-ed)">SPRINT</text><text x="350" y="72">1 a 4 semanas</text>
+        <circle cx="350" cy="122" r="26" style="fill:#0c8599"/><text x="350" y="119" font-weight="700" style="fill:#fff">Daily</text><text x="350" y="133" font-size="10" style="fill:#fff">15 min/día</text>
+        <path d="M376 112 a30 30 0 1 1 -4 -18" fill="none" style="stroke:#0c8599" stroke-width="2" marker-end="url(#e-d)"/>
+        <text x="350" y="176">el equipo programa</text>
+        <path class="ln" d="M428 115 H462" marker-end="url(#e-d)"/>
+        <rect x="464" y="70" width="80" height="40" rx="8" class="bx"/><text x="504" y="88" font-weight="700">Review</text><text x="504" y="102" font-size="10.5">enseñarlo</text>
+        <rect x="464" y="122" width="80" height="40" rx="8" class="bx"/><text x="504" y="140" font-weight="700">Retro</text><text x="504" y="154" font-size="10.5">¿cómo mejorar?</text>
+        <path class="ln" d="M544 115 H568" marker-end="url(#e-d)"/>
+        <rect x="570" y="92" width="62" height="46" rx="8" style="fill:#2f9e44"/><text x="601" y="112" font-weight="700" style="fill:#fff">📦</text><text x="601" y="128" font-size="10.5" style="fill:#fff">incremento</text>
+        <path d="M601 138 V215 H58 V206" fill="none" style="stroke:var(--muted)" stroke-dasharray="5 4" marker-end="url(#e-d)"/>
+        <text x="330" y="228" font-size="10.5" style="fill:var(--muted)">y vuelta a empezar con el siguiente sprint</text>
+      </g>
+    </svg>
+  </figure>
+  <h4>Quién hace qué (el equipo Scrum: 10 personas o menos, sin jefes)</h4>
+  <div class="grid">
+    <div class="card"><h4>👑 Product Owner</h4><p>Representa al cliente. <b>Ordena</b> el Product Backlog: decide qué se hace y en qué orden. Es una persona, nunca un comité.</p></div>
+    <div class="card"><h4>🧭 Scrum Master</h4><p>Ayuda al equipo a aplicar Scrum, quita los obstáculos y lo protege de interrupciones. <b>No da órdenes.</b></p></div>
+    <div class="card"><h4>👩‍💻 Developers</h4><p>Programadores, testers, diseñadores. Deciden <b>cómo</b> hacer el trabajo y <b>cuánto</b> cabe en el sprint.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Artefacto (lo que se maneja)</th><th>Qué es</th><th>Su objetivo</th></tr>
+    <tr><td><b>Product Backlog</b></td><td>La lista ordenada de todo lo que podría necesitar el producto</td><td>Product Goal</td></tr>
+    <tr><td><b>Sprint Backlog</b></td><td>Lo elegido para este sprint + el plan (es de los Developers)</td><td>Sprint Goal</td></tr>
+    <tr><td><b>Increment</b></td><td>El trozo nuevo que funciona, sumado a lo anterior</td><td><b>Definition of Done</b>: la lista de condiciones para dar algo por terminado (compila, pasa las pruebas, está revisado, está integrado…)</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Evento (reunión)</th><th>Cuándo y quién</th><th>Duración máxima (sprint de 1 mes)</th></tr>
+    <tr><td><b>Sprint Planning</b></td><td>Al empezar. Todo el equipo: por qué, qué y cómo</td><td>8 h</td></tr>
+    <tr><td><b>Daily Scrum</b></td><td>Cada día, misma hora y sitio. Los Developers se coordinan</td><td>15 min</td></tr>
+    <tr><td><b>Sprint Review</b></td><td>Al final. Equipo + interesados: se enseña lo hecho y se recogen opiniones</td><td>4 h</td></tr>
+    <tr><td><b>Retrospective</b></td><td>Después de la Review. El equipo piensa cómo trabajar mejor</td><td>3 h</td></tr>
+  </table></div>
+  <div class="box ojo"><b class="t">Errores típicos</b>✘ La Daily es un informe para el jefe (es para que el equipo se coordine). ✘ El Scrum Master es el jefe que reparte tareas. ✘ El Product Owner decide cuánto trabajo cabe (lo deciden los Developers).</div>
+  <h4>Burndown: ¿vamos a llegar a tiempo?</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 560 210" width="560" role="img" aria-label="Gráfico burndown con la línea ideal y la real">
+      <g font-size="11.5">
+        <path d="M50 20 V170 H520" fill="none" style="stroke:var(--text)" stroke-width="1.5"/>
+        <text x="20" y="24" style="fill:var(--muted)">40</text><text x="28" y="174" style="fill:var(--muted)">0</text>
+        <text x="285" y="196" text-anchor="middle" style="fill:var(--muted)">días del sprint →</text><text x="14" y="100" style="fill:var(--muted)" transform="rotate(-90 14 100)">trabajo pendiente</text>
+        <path d="M50 20 L520 170" fill="none" style="stroke:var(--muted)" stroke-width="2" stroke-dasharray="7 5"/>
+        <path d="M50 20 L100 26 L150 46 L200 54 L250 92 L300 98 L350 116 L400 140 L450 150 L500 166" fill="none" style="stroke:#e8590c" stroke-width="3"/>
+        <text x="380" y="60" style="fill:var(--muted)" font-weight="700">- - - línea ideal</text>
+        <text x="380" y="78" style="fill:#e8590c" font-weight="700">—— trabajo real</text>
+        <text x="190" y="40" style="fill:#e03131">por encima = vamos retrasados</text>
+        <text x="250" y="150" style="fill:#2f9e44">por debajo = adelantados</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>Kanban: un tablero y trabajo continuo</h3>
+  <div class="box idea"><b class="t">En una frase</b>Kanban («tarjeta visual» en japonés, de las fábricas de Toyota) no usa sprints: el trabajo <b>fluye</b> sin parar por un <b>tablero</b> de columnas, y se <b>limita</b> cuántas tareas puede haber a la vez en cada columna.</div>
+  <div class="kanban">
+    <div><h5>📋 Por hacer</h5><span>Login</span><span>Carrito</span></div>
+    <div><h5>🔨 En curso (WIP 2)</h5><span>API de pago</span></div>
+    <div><h5>👀 Revisión (WIP 2)</h5><span>Buscador</span><span>Perfil</span></div>
+    <div><h5>✅ Hecho</h5><span>Registro</span></div>
+  </div>
+  <p><b>Límite WIP</b> (Work In Progress, trabajo en curso) = máximo de tarjetas en una columna. Aquí «Revisión» está llena (2 de 2): nadie puede mover otra tarjeta ahí; lo que toca es <b>ayudar a revisar</b>. «Deja de empezar, empieza a terminar». <b>Métricas:</b> WIP, throughput (tareas terminadas por semana), <b>cycle time</b> (lo que tarda una tarea de principio a fin) y la edad de cada tarea.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>Scrum</th><th>Kanban</th></tr>
+    <tr><td>Ritmo</td><td>Sprints de duración fija</td><td>Flujo continuo</td></tr>
+    <tr><td>Roles</td><td>PO, SM, Developers</td><td>No obligatorios</td></tr>
+    <tr><td>Cambios</td><td>No, si ponen en peligro el objetivo del sprint</td><td>En cualquier momento</td></tr>
+    <tr><td>Limita el trabajo con…</td><td>Lo elegido para el sprint</td><td>Los límites WIP</td></tr>
+    <tr><td>Métrica principal</td><td>Velocidad</td><td>Cycle time, throughput</td></tr>
+    <tr><td>Ideal para</td><td>Un producto nuevo</td><td>Soporte, mantenimiento, incidencias</td></tr>
+  </table></div>
+  <p><b>Híbridos:</b> Scrumban, Water-Scrum-Fall y SAFe (agilidad a gran escala). <b>Herramientas:</b> GitHub Projects (gratis, unido a los issues), <b>Jira</b> (la más usada en empresas), GitLab, Azure Boards, Trello y Taiga.</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Quién ordena el Product Backlog? ¿Quién decide cuánto entra en el sprint?</summary><div>El Product Owner; los Developers (en el Sprint Planning).</div></details>
+    <details><summary>Tres personas mantienen apps internas con incidencias cada día. ¿Scrum o Kanban?</summary><div>Kanban: el trabajo llega sin parar y sin avisar.</div></details>
+    <details><summary>En el burndown, la línea real va por encima de la ideal. ¿Qué significa?</summary><div>Que vamos retrasados: queda más trabajo del previsto.</div></details>
+  </div>
+  <p class="fuente">Fuente: UD03 slides · Scrum and Kanban, Agile tools</p>
+</section>
+
+<!-- ============ 6. GIT ============ -->
+<section class="tema" id="git" data-unit="UD04 · Git y GitHub" data-short="6. Control de versiones y Git">
+  <h2>6. Control de versiones y Git básico</h2>
+  <p class="sub">UD04 · Páginas 1 y 2</p>
+  <div class="box idea"><b class="t">En una frase</b>Un <b>control de versiones</b> guarda «fotos» de tu proyecto cada vez que se lo pides, con quién hizo cada cambio, cuándo y por qué. Así puedes volver atrás, ver qué cambió y trabajar en equipo sin pisaros. <b>Git</b> es el más usado del mundo.</div>
+  <div class="box analog">¿Tienes carpetas como <code>trabajo_final.zip</code>, <code>trabajo_final_v2.zip</code> y <code>trabajo_final_REAL.zip</code>? Eso es un control de versiones «casero». Git hace lo mismo, pero bien: sin copias duplicadas y sabiendo exactamente qué cambió en cada versión.</div>
+  <div class="tw"><table>
+    <tr><th></th><th>Local</th><th>Centralizado</th><th>Distribuido ⭐</th></tr>
+    <tr><td>¿Dónde está el historial?</td><td>En tu PC</td><td>En un servidor</td><td>En el servidor <b>y en cada PC</b></td></tr>
+    <tr><td>¿Se puede colaborar?</td><td>❌</td><td>✅</td><td>✅</td></tr>
+    <tr><td>¿Se puede trabajar sin Internet?</td><td>✅</td><td>❌</td><td>✅</td></tr>
+    <tr><td>Si se rompe…</td><td>tu disco, lo pierdes todo</td><td>el servidor, nadie trabaja</td><td>nada grave: cualquier copia lo restaura</td></tr>
+    <tr><td>Ejemplos</td><td>RCS</td><td>CVS, Subversion</td><td><b>Git</b>, Mercurial</td></tr>
+  </table></div>
+  <div class="grid">
+    <div class="card"><h4>Git</h4><p>Lo creó Linus Torvalds en 2005 para el núcleo de Linux. Es un <b>programa</b> que instalas en tu ordenador.</p></div>
+    <div class="card"><h4>GitHub</h4><p>Una <b>web</b> (de Microsoft) que guarda repositorios Git en Internet y añade issues, pull requests, Pages y Actions. Alternativas: GitLab, Bitbucket. Git ≠ GitHub.</p></div>
+  </div>
+  <p><b>Cómo funciona Git por dentro:</b> cada <b>commit</b> es una <b>foto completa</b> del proyecto · casi todo se hace en tu ordenador, sin Internet · cada commit tiene un código único (<b>hash SHA-1</b>, como <code>24b9da6…</code>) que impide cambiar el historial a escondidas · casi nunca borra nada, así que es difícil perder trabajo.</p>
+
+  <h3>Las 3 zonas de Git (lo más importante)</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 210" width="640" role="img" aria-label="Directorio de trabajo, staging area y repositorio con los comandos add, commit y restore">
+      <defs><marker id="e-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-ed)"/></marker><marker id="e-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:#e8590c"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="40" width="170" height="90" rx="10" class="bx"/><text x="95" y="66" font-weight="700" font-size="13">📁 Directorio de trabajo</text><text x="95" y="86">los archivos que ves</text><text x="95" y="102">y editas</text>
+        <rect x="235" y="40" width="170" height="90" rx="10" class="bx"/><text x="320" y="66" font-weight="700" font-size="13">📸 Staging area</text><text x="320" y="86">lo que irá en la</text><text x="320" y="102">próxima foto (index)</text>
+        <rect x="460" y="40" width="170" height="90" rx="10" style="fill:#0c8599"/><text x="545" y="66" font-weight="700" font-size="13" style="fill:#fff">🗄️ Repositorio (.git)</text><text x="545" y="86" style="fill:#fff">todas las fotos</text><text x="545" y="102" style="fill:#fff">(commits)</text>
+        <path d="M180 70 H233" style="stroke:var(--c-ed)" stroke-width="2.5" marker-end="url(#e-e)"/><text x="207" y="62" font-weight="700" font-family="Consolas,monospace" style="fill:var(--c-ed)">add</text>
+        <path d="M405 70 H458" style="stroke:var(--c-ed)" stroke-width="2.5" marker-end="url(#e-e)"/><text x="432" y="62" font-weight="700" font-family="Consolas,monospace" style="fill:var(--c-ed)">commit</text>
+        <path d="M235 112 H182" style="stroke:#e8590c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#e-f)"/><text x="208" y="146" font-family="Consolas,monospace" font-size="10.5" style="fill:#e8590c">restore</text><text x="208" y="158" font-family="Consolas,monospace" font-size="10.5" style="fill:#e8590c">--staged</text>
+        <path d="M545 130 V176 H95 V132" fill="none" style="stroke:#e8590c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#e-f)"/><text x="320" y="194" font-size="11" style="fill:#e8590c">git restore archivo: vuelve a la versión del último commit (¡pierdes los cambios!)</text>
+        <text x="320" y="20" style="fill:var(--muted)">modificas → eliges qué guardar (add) → haces la foto (commit)</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="box analog"><b>Un estudio de fotos:</b> vas metiendo en el estudio a la gente que quieres en la foto (<code>add</code>); si alguien sobra, lo sacas (<code>restore --staged</code>). Cuando están todos, haces la foto (<code>commit</code>) y va al álbum (el repositorio) para siempre.</div>
+  <h4>Los estados de un archivo</h4>
+  <div class="flow">
+    <div class="st"><b>Untracked</b><br>nuevo: Git no lo conoce</div><div class="ar">— add →</div>
+    <div class="st"><b>Staged</b><br>preparado para la foto</div><div class="ar">— commit →</div>
+    <div class="st"><b>Unmodified</b><br>igual que en la última foto</div><div class="ar">— lo editas →</div>
+    <div class="st"><b>Modified</b><br>cambiado, sin añadir (otra vez <code>add</code>)</div>
+  </div>
+
+  <h3>Comandos básicos</h3>
+<pre class="code">git config --global user.name <span class="s">"Tu Nombre"</span>     <span class="c"># la 1ª vez: quién eres</span>
+git config --global user.email <span class="s">"tu@correo"</span>
+git init                         <span class="c"># convierte la carpeta en repositorio (crea .git)</span>
+git status                       <span class="c"># ¿en qué estado está cada archivo? (úsalo mucho)</span>
+git add index.html               <span class="c"># prepara un archivo   ·   git add .  (todos)</span>
+git commit -m <span class="s">"Add home page"</span>      <span class="c"># haz la foto con un mensaje</span>
+git log --oneline                <span class="c"># historial de fotos, una por línea</span>
+git diff                         <span class="c"># qué has cambiado y aún no has añadido   ·   git show &lt;hash&gt;</span>
+git rm archivo  ·  git mv viejo nuevo    <span class="c"># borrar o renombrar avisando a Git</span></pre>
+  <div class="tw"><table>
+    <tr><th>Quiero deshacer…</th><th>Comando</th></tr>
+    <tr><td>Los cambios de un archivo que aún no he añadido</td><td><code>git restore archivo</code> (¡se pierden!)</td></tr>
+    <tr><td>Sacar un archivo del staging</td><td><code>git restore --staged archivo</code></td></tr>
+    <tr><td>Arreglar el último commit (el mensaje o un archivo olvidado)</td><td><code>git commit --amend</code></td></tr>
+    <tr><td>Un commit que <b>ya compartí</b></td><td><code>git revert &lt;hash&gt;</code>: crea un commit nuevo que lo anula (seguro)</td></tr>
+    <tr><td>Volver atrás borrando historia</td><td><code>git reset</code> (--soft / --mixed / --hard). ⚠️ Solo con commits que no hayas subido</td></tr>
+  </table></div>
+  <p><b>.gitignore</b>: la lista de archivos que Git debe ignorar (<code>*.class</code>, <code>bin/</code>, <code>.env</code>, <code>node_modules/</code>). <b>Buenos mensajes de commit:</b> cortos, en imperativo y que digan <i>qué</i> y <i>por qué</i> («Add login validation», no «cambios»).</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Creas a.html y b.css, haces <code>git add a.html</code> y <code>git commit</code>. ¿Qué hay en el commit? ¿Cómo está b.css?</summary><div>Solo a.html. b.css sigue untracked (Git no lo conoce).</div></details>
+    <details><summary>«El servidor se rompió y recuperamos todo el historial del portátil de un compañero». ¿Qué tipo de control de versiones es?</summary><div>Distribuido.</div></details>
+    <details><summary>¿revert o reset para deshacer un commit que ya subiste a GitHub?</summary><div>revert: no borra historia que otros ya tienen.</div></details>
+  </div>
+  <p class="fuente">Fuente: UD04 · 1. Version control, 2. Git basics</p>
+</section>
+
+<!-- ============ 7. RAMAS Y GITHUB ============ -->
+<section class="tema" id="ramas" data-unit="UD04 · Git y GitHub" data-short="7. Ramas, remotos y GitHub">
+  <h2>7. Ramas, repositorios remotos y GitHub</h2>
+  <p class="sub">UD04 · Páginas 3 a 6</p>
+  <div class="box idea"><b class="t">En una frase</b>Una <b>rama</b> es una línea de trabajo paralela: puedes probar una función nueva sin tocar la versión buena (<code>main</code>). Cuando funciona, la <b>fusionas</b> (merge) con main.</div>
+  <div class="box analog">Es como hacer una <b>fotocopia del trabajo</b> para probar ideas: si salen bien, pasas los cambios al original; si salen mal, tiras la fotocopia y el original sigue intacto.</div>
+  <figure class="svg">
+    <svg viewBox="0 0 640 170" width="640" role="img" aria-label="La rama feature sale de main, avanza en paralelo y se fusiona con un commit de merge">
+      <g font-size="12" text-anchor="middle">
+        <path d="M40 60 H600" style="stroke:var(--c-ed)" stroke-width="4"/>
+        <path d="M160 60 C190 60 200 120 240 120 H400 C440 120 450 60 480 60" fill="none" style="stroke:#e8590c" stroke-width="4"/>
+        <g style="fill:var(--c-ed)"><circle cx="60" cy="60" r="13"/><circle cx="160" cy="60" r="13"/><circle cx="320" cy="60" r="13"/><circle cx="480" cy="60" r="15"/></g>
+        <g style="fill:#e8590c"><circle cx="250" cy="120" r="13"/><circle cx="330" cy="120" r="13"/><circle cx="400" cy="120" r="13"/></g>
+        <g font-weight="700" style="fill:#fff"><text x="60" y="64">A</text><text x="160" y="64">B</text><text x="320" y="64">E</text><text x="480" y="64">M</text><text x="250" y="124">C</text><text x="330" y="124">D</text><text x="400" y="124">F</text></g>
+        <rect x="560" y="36" width="56" height="20" rx="5" style="fill:#fab005"/><text x="588" y="50" font-weight="700" style="fill:#212529">main</text>
+        <text x="40" y="30" text-anchor="start" font-weight="700" style="fill:var(--c-ed)">main (la versión buena)</text>
+        <text x="320" y="152" font-weight="700" style="fill:#e8590c">feature/login (la prueba)</text>
+        <text x="480" y="96" font-size="11">merge</text>
+      </g>
+    </svg>
+    <figcaption>Cada círculo es un commit. M es el commit de fusión (merge): junta las dos líneas</figcaption>
+  </figure>
+<pre class="code">git branch                    <span class="c"># ver las ramas (la actual lleva *)</span>
+git switch -c feature/login   <span class="c"># crear una rama nueva y cambiarse a ella</span>
+git switch main               <span class="c"># volver a main</span>
+git merge feature/login       <span class="c"># traer a la rama actual los cambios de la otra</span>
+git branch -d feature/login   <span class="c"># borrar la rama cuando ya está fusionada</span>
+git tag v1.0                  <span class="c"># ponerle una etiqueta a una versión</span></pre>
+  <div class="grid">
+    <div class="card"><h4>Fusión fast-forward («avance rápido»)</h4><p>main no había cambiado desde que creaste la rama: Git solo <b>mueve la etiqueta</b> main hacia delante. No crea ningún commit nuevo.</p></div>
+    <div class="card"><h4>Fusión de tres vías (three-way)</h4><p>Las dos ramas han avanzado (el dibujo de arriba): Git crea un <b>commit de fusión</b> (M) con dos «padres».</p></div>
+  </div>
+  <h3>Conflictos: cuando Git no sabe qué elegir</h3>
+  <p>Pasa cuando las dos ramas cambian <b>las mismas líneas</b> de un archivo. Git no adivina cuál es la buena y te lo marca así:</p>
+<pre class="code"><span class="k">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</span>
+&lt;h1&gt;Bienvenido&lt;/h1&gt;          <span class="c">← tu versión (la rama en la que estás)</span>
+<span class="k">=======</span>
+&lt;h1&gt;Hola&lt;/h1&gt;                <span class="c">← la versión que llega de la otra rama</span>
+<span class="k">&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature</span></pre>
+  <div class="flow">
+    <div class="st"><b>1</b>Abre el archivo y deja el texto correcto</div><div class="ar">→</div>
+    <div class="st"><b>2</b>Borra las marcas <code>&lt;&lt;&lt;</code> <code>===</code> <code>&gt;&gt;&gt;</code></div><div class="ar">→</div>
+    <div class="st"><b>3</b><code>git add archivo</code></div><div class="ar">→</div>
+    <div class="st"><b>4</b><code>git commit</code></div>
+  </div>
+  <p>Para evitarlos: ramas cortas, juntar el trabajo a menudo y repartir bien quién toca cada archivo.</p>
+
+  <h3>Repositorios remotos: tu ordenador y GitHub</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 170" width="600" role="img" aria-label="push sube commits a GitHub, pull y fetch los bajan">
+      <defs><marker id="e-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-ed)"/></marker></defs>
+      <g font-size="12" text-anchor="middle">
+        <rect x="20" y="40" width="170" height="80" rx="10" class="bx"/><text x="105" y="70" font-weight="700" font-size="13">💻 Tu repositorio</text><text x="105" y="90">(local)</text>
+        <rect x="410" y="40" width="170" height="80" rx="10" style="fill:#343a40"/><text x="495" y="70" font-weight="700" font-size="13" style="fill:#fff">☁️ GitHub</text><text x="495" y="90" style="fill:#fff">(remoto: origin)</text>
+        <path d="M190 62 H408" style="stroke:var(--c-ed)" stroke-width="2.5" marker-end="url(#e-g)"/><text x="300" y="54" font-weight="700" font-family="Consolas,monospace" style="fill:var(--c-ed)">git push ⬆ sube</text>
+        <path d="M410 98 H192" style="stroke:var(--c-ed)" stroke-width="2.5" marker-end="url(#e-g)"/><text x="300" y="116" font-weight="700" font-family="Consolas,monospace" style="fill:var(--c-ed)">git pull ⬇ baja y fusiona</text>
+        <text x="300" y="148" style="fill:var(--muted)">git fetch baja sin fusionar · git clone hace la primera copia completa</text>
+      </g>
+    </svg>
+  </figure>
+<pre class="code">git clone https://github.com/usuario/repo.git      <span class="c"># copiar un repositorio entero</span>
+git remote add origin https://github.com/...       <span class="c"># conectar uno que ya tienes</span>
+git push -u origin main      <span class="c"># subir commits (-u solo la primera vez)</span>
+git fetch                    <span class="c"># bajar novedades sin mezclarlas</span>
+git pull                     <span class="c"># = fetch + merge</span>
+git push origin v1.0         <span class="c"># subir una etiqueta</span></pre>
+  <div class="box truco"><b class="t">Tu rutina diaria</b><code>git pull</code> → trabajar → <code>git add</code> → <code>git commit</code> → <code>git pull</code> (por si alguien subió algo) → <code>git push</code>. Si el push se rechaza, es que hay commits nuevos en GitHub: haz pull primero.</div>
+  <div class="box ojo"><b>No reescribas historia que ya has subido</b> (nada de <code>reset</code>, <code>--amend</code> ni <code>push --force</code> sobre commits compartidos). Para entrar en GitHub desde Git se usa un token personal, SSH o Git Credential Manager, no tu contraseña.</div>
+
+  <h3>Colaborar en GitHub</h3>
+  <div class="grid">
+    <div class="card"><h4>👥 Colaboradores</h4><p>Personas con permiso para subir cambios (push).</p></div>
+    <div class="card"><h4>🐛 Issues</h4><p>Tareas, errores e ideas apuntadas. Si escribes «Closes #12» en un commit o PR, se cierra la issue 12.</p></div>
+    <div class="card"><h4>🔀 Pull requests (PR)</h4><p>«Por favor, fusionad mi rama». Los compañeros <b>revisan</b> el código, comentan y, si está bien, se fusiona.</p></div>
+    <div class="card"><h4>🌐 GitHub Pages</h4><p>Publicar gratis una web estática desde el repositorio.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Forma de trabajar</th><th>Cómo funciona</th></tr>
+    <tr><td><b>GitHub flow</b> (ramas de funcionalidad)</td><td><code>main</code> siempre funciona. Cada tarea en su rama corta (<code>feature/login</code>) → PR → revisión → merge</td></tr>
+    <tr><td><b>Git Flow</b> (ramas largas)</td><td><code>main</code> (producción) + <code>develop</code> + ramas feature, release y hotfix. Para proyectos con versiones planificadas</td></tr>
+  </table></div>
+  <p><b>En el IDE:</b> VS Code (panel Source Control: preparar con +, commit, Sync y un editor para conflictos) e IntelliJ (menú Git; commit con <kbd>Ctrl+K</kbd> y push con <kbd>Ctrl+Shift+K</kbd>). Otras herramientas gráficas: GitHub Desktop, GitKraken y Sourcetree.</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué diferencia hay entre fetch y pull?</summary><div>fetch baja los commits sin tocar tu rama; pull los baja y los fusiona (fetch + merge).</div></details>
+    <details><summary>¿Cuándo es un merge fast-forward?</summary><div>Cuando la rama de destino no tiene commits nuevos: solo se adelanta la etiqueta.</div></details>
+    <details><summary>¿Qué haces después de arreglar un archivo con conflicto?</summary><div>git add del archivo y git commit.</div></details>
+  </div>
+  <p class="fuente">Fuente: UD04 · 3. Remote repositories, 4. Branches, 5. Collaborating, 6. Git in the IDE</p>
+</section>
+
+<!-- ============ 8. REQUISITOS ============ -->
+<section class="tema" id="requisitos" data-unit="UD05 · Requisitos y UML" data-short="8. Requisitos e introducción a UML">
+  <h2>8. Requisitos e introducción a UML</h2>
+  <p class="sub">UD05 · Páginas 1 y 2</p>
+  <div class="box idea"><b class="t">En una frase</b>Un <b>requisito</b> es algo que el programa <b>tiene que hacer o cumplir</b>. Antes de diseñar o programar hay que averiguarlos bien, porque la mayoría de proyectos fracasan no por el código, sino por construir algo que el cliente <b>no necesitaba</b>.</div>
+  <div class="box analog">La viñeta clásica del <b>columpio en el árbol</b>: el cliente pide un columpio y cada uno entiende una cosa distinta (un neumático, tres tablas, un árbol cortado…). Hacer bien los requisitos es asegurarse de que todos imaginan el mismo columpio.</div>
+  <p><b>Stakeholders</b> (interesados): el cliente (quien paga), los usuarios (quienes lo usan; no siempre son los mismos), el equipo de desarrollo y otros (administradores de sistemas, el departamento legal…). El <b>jefe de proyecto</b> se encarga de los riesgos, el presupuesto, el calendario y la comunicación (en Scrum no existe: lo cubren el PO y el SM).</p>
+  <h3>Cómo se averiguan los requisitos</h3>
+  <div class="tw"><table>
+    <tr><th>Técnica</th><th>En qué consiste</th><th>Útil cuando…</th></tr>
+    <tr><td><b>Entrevistas</b> ⭐</td><td>Conversaciones preparadas con el cliente y los usuarios</td><td>Casi siempre (la más usada)</td></tr>
+    <tr><td><b>JAD</b></td><td>Talleres de varios días con cliente y desarrolladores juntos</td><td>Proyectos grandes con varios departamentos</td></tr>
+    <tr><td>Observación</td><td>Mirar cómo trabaja la gente de verdad</td><td>Para ver lo que no te cuentan</td></tr>
+    <tr><td>Estudio de documentos</td><td>Leer formularios, informes y normativa</td><td>Para conocer datos y leyes</td></tr>
+    <tr><td>Cuestionarios</td><td>Preguntas por escrito a mucha gente</td><td>Muchos usuarios o en sitios distintos</td></tr>
+    <tr><td>Tormenta de ideas</td><td>Proponer ideas libremente, sin juzgarlas</td><td>Producto nuevo y requisitos poco claros</td></tr>
+    <tr><td>Prototipos</td><td>Bocetos de las pantallas (Figma, Penpot o papel)</td><td>Para validar ideas antes de programar</td></tr>
+  </table></div>
+  <h4>La entrevista, en forma de embudo</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 600 170" width="600" role="img" aria-label="Embudo de la entrevista: de preguntas abiertas a cerradas">
+      <g font-size="12" text-anchor="middle">
+        <path d="M60 20 H540 L400 150 H200 Z" style="fill:var(--accent-soft);stroke:var(--c-ed)" stroke-width="2"/>
+        <text x="300" y="46" font-weight="700">Preguntas abiertas: «¿Cómo gestionáis ahora los pedidos?»</text>
+        <path d="M120 70 H480" style="stroke:var(--line)" stroke-dasharray="4 4"/>
+        <text x="300" y="94">Preguntas más concretas</text>
+        <path d="M180 112 H420" style="stroke:var(--line)" stroke-dasharray="4 4"/>
+        <text x="300" y="136" font-weight="700">Cerradas: «¿Cuántos pedidos al día?»</text>
+        <text x="40" y="100" text-anchor="start" font-size="11" style="fill:var(--muted)">general</text><text x="560" y="100" text-anchor="end" font-size="11" style="fill:var(--muted)">→ concreto</text>
+      </g>
+    </svg>
+  </figure>
+  <p><b>Fases:</b> preparación (estudiar la empresa, elegir a quién entrevistar, preparar las preguntas) → entrevista (presentarse, preguntar en embudo, repetir las respuestas con tus palabras para comprobar que lo has entendido, cerrar) → análisis (un informe que confirma la persona entrevistada).</p>
+  <h3>Tipos de requisitos</h3>
+  <div class="grid">
+    <div class="card"><h4>Funcionales</h4><p><b>Qué</b> hace el sistema. «El usuario inicia sesión con email y contraseña».</p></div>
+    <div class="card"><h4>No funcionales</h4><p><b>Cómo de bien</b> lo hace: rendimiento, seguridad, usabilidad, disponibilidad, portabilidad, mantenibilidad o leyes (RGPD). «La búsqueda responde en menos de 2 segundos».</p></div>
+    <div class="card"><h4>De sistema</h4><p>El hardware, software e instalaciones necesarios. «Un servidor MySQL 8».</p></div>
+  </div>
+  <p>Un buen requisito es <b>claro</b> (solo se entiende de una manera) y <b>verificable</b> (se puede comprobar). ❌ «Tiene que ser rápido» → ✅ «tarda menos de 2 segundos».</p>
+  <h3>¿Qué es UML?</h3>
+  <p><b>UML</b> (Unified Modeling Language) es un <b>idioma de dibujos estándar</b> para describir un programa: así cualquier informático del mundo entiende tus diagramas. No es un método de trabajo ni un lenguaje de programación.</p>
+  <div class="grid">
+    <div class="card"><h4>Diagramas de estructura</h4><p>Cómo <b>está hecho</b> el sistema: <b>clases</b>, objetos, componentes, despliegue y paquetes.</p></div>
+    <div class="card"><h4>Diagramas de comportamiento</h4><p>Qué <b>hace</b> el sistema: <b>casos de uso</b>, <b>actividad</b>, <b>estados</b> y de interacción (<b>secuencia</b>, comunicación…).</p></div>
+  </div>
+  <p>Herramientas: <b>draw.io</b> (dibujar con el ratón) y <b>PlantUML</b> (escribir el diagrama como texto y que se dibuje solo).</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>«El servidor de base de datos debe estar en otro ordenador». ¿Qué tipo de requisito es?</summary><div>De sistema.</div></details>
+    <details><summary>«El tiempo de respuesta no superará los 10 ms»</summary><div>No funcional (rendimiento).</div></details>
+    <details><summary>«El sistema comprobará el DNI introducido»</summary><div>Funcional.</div></details>
+    <details><summary>¿Por qué «la aplicación debe ser fácil de usar» es un mal requisito?</summary><div>Porque no es verificable: no se puede comprobar. Mejor: «un usuario nuevo hace un pedido sin ayuda en menos de 3 minutos».</div></details>
+  </div>
+  <p class="fuente">Fuente: UD05 · 1. Requirements, 2. Introduction to UML</p>
+</section>
+
+<!-- ============ 9. DIAGRAMAS ============ -->
+<section class="tema" id="uml" data-unit="UD05 · Requisitos y UML" data-short="9. Diagramas UML">
+  <h2>9. Diagramas UML</h2>
+  <p class="sub">UD05 · Páginas 3 a 7 · Casos de uso, actividad, estados, clases y secuencia</p>
+  <div class="box idea"><b class="t">En una frase</b>Cada diagrama UML responde a <b>una pregunta distinta</b> sobre el programa. No hace falta dibujarlos todos: se elige el que ayuda a explicar lo que necesitas.</div>
+  <div class="tw"><table>
+    <tr><th>Diagrama</th><th>Responde a…</th><th>Se parece a…</th></tr>
+    <tr><td>🧍 Casos de uso</td><td>¿<b>Quién</b> usa el sistema y <b>para qué</b>?</td><td>El menú de opciones de cada usuario</td></tr>
+    <tr><td>🔀 Actividad</td><td>¿Qué <b>pasos</b> sigue un proceso?</td><td>Una receta o un diagrama de flujo</td></tr>
+    <tr><td>🚦 Estados</td><td>¿Por qué <b>situaciones</b> pasa un objeto?</td><td>El seguimiento de un paquete</td></tr>
+    <tr><td>🧱 Clases</td><td>¿Qué <b>datos y piezas</b> tiene el programa y cómo se relacionan?</td><td>El plano de una casa</td></tr>
+    <tr><td>⏱️ Secuencia</td><td>¿Quién <b>habla con quién</b> y en qué orden?</td><td>El guion de una conversación</td></tr>
+  </table></div>
+
+  <h3>🧍 Casos de uso: ¿qué puede hacer cada usuario?</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 230" width="640" role="img" aria-label="Diagrama de casos de uso">
+      <rect x="150" y="10" width="470" height="210" rx="6" fill="none" stroke="var(--muted)" stroke-width="2"/>
+      <text x="610" y="30" text-anchor="end" font-size="13" font-weight="700">Biblioteca</text>
+      <g transform="translate(55 70)"><circle cx="0" cy="0" r="10" fill="none" stroke="currentColor" style="color:var(--text)" stroke-width="2"/><path d="M0 10 V40 M-16 20 H16 M0 40 L-12 60 M0 40 L12 60" stroke="currentColor" style="color:var(--text)" stroke-width="2" fill="none"/><text x="0" y="80" text-anchor="middle" font-size="13">Socio</text></g>
+      <ellipse class="bx" cx="270" cy="70" rx="80" ry="24"/><text x="270" y="75" text-anchor="middle" font-size="13">Prestar libro</text>
+      <ellipse class="bx" cx="500" cy="70" rx="85" ry="24"/><text x="500" y="75" text-anchor="middle" font-size="13">Identificarse</text>
+      <ellipse class="bx" cx="270" cy="170" rx="80" ry="24"/><text x="270" y="175" text-anchor="middle" font-size="13">Pagar multa</text>
+      <path class="ln" d="M75 90 L190 72"/>
+      <path d="M350 70 H410" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/><text x="380" y="60" text-anchor="middle" font-size="12">«include»</text>
+      <path d="M270 146 V96" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/><text x="330" y="125" font-size="12">«extend»</text>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="none" stroke="var(--muted)" stroke-width="2"/></marker></defs>
+    </svg>
+    <figcaption>Siempre que se presta hay que identificarse (include). Solo a veces hay multa (extend)</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Elemento</th><th>Significado</th></tr>
+    <tr><td><b>Actor</b> (monigote)</td><td>Un <b>rol</b> externo: persona u otro sistema</td></tr>
+    <tr><td><b>Caso de uso</b> (elipse)</td><td>Algo que el sistema hace para el actor. Verbo + objeto: «Prestar libro»</td></tr>
+    <tr><td><b>Sistema</b> (rectángulo)</td><td>El límite: los casos van dentro y los actores fuera</td></tr>
+    <tr><td><b>«include»</b></td><td>Se ejecuta <b>siempre</b>. La flecha va de la base al incluido</td></tr>
+    <tr><td><b>«extend»</b></td><td><b>Opcional</b>, solo en ciertas condiciones. La flecha va de la extensión a la base</td></tr>
+    <tr><td><b>Generalización</b> (flecha con triángulo)</td><td>Herencia entre actores o casos («Bibliotecario» es un «Usuario»)</td></tr>
+  </table></div>
+  <p>Cada caso de uso se describe con una <b>ficha</b>: nombre, actores, precondiciones, flujo principal, flujos alternativos y postcondiciones.</p>
+
+  <h3>🔀 Diagrama de actividad: el flujo de un proceso</h3>
+  <div class="tw"><table>
+    <tr><th>Símbolo</th><th>Significado</th></tr>
+    <tr><td>● círculo negro</td><td>Inicio</td></tr>
+    <tr><td>◉ círculo con borde</td><td>Fin</td></tr>
+    <tr><td>▭ rectángulo redondeado</td><td>Acción</td></tr>
+    <tr><td>◇ rombo</td><td>Decisión (con guardas <code>[sí]</code> / <code>[no]</code>) o fusión de caminos</td></tr>
+    <tr><td>▬ barra gruesa</td><td><b>Fork</b> (abre tareas en paralelo) / <b>join</b> (espera a que terminen todas)</td></tr>
+    <tr><td>Calles (swimlanes)</td><td>Columnas que indican <b>quién</b> hace cada acción</td></tr>
+  </table></div>
+  <figure class="svg">
+    <svg viewBox="0 0 540 500" width="540" role="img" aria-label="Diagrama de actividad: validar usuario">
+      <defs><marker id="ua1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <circle cx="260" cy="25" r="10" style="fill:var(--text)"/>
+      <path class="ln" d="M260 35 V48" marker-end="url(#ua1)"/>
+      <rect class="bx" x="155" y="50" width="210" height="40" rx="14"/><text x="260" y="75" text-anchor="middle" font-size="13">Pedir usuario y contraseña</text>
+      <path class="ln" d="M260 90 V108" marker-end="url(#ua1)"/>
+      <polygon class="bx" points="260,110 335,140 260,170 185,140"/><text x="260" y="145" text-anchor="middle" font-size="13">¿Correctos?</text>
+      <path class="ln" d="M335 140 H378" marker-end="url(#ua1)"/><text x="356" y="132" text-anchor="middle" font-size="12">[sí]</text>
+      <rect class="bx" x="380" y="120" width="140" height="40" rx="14"/><text x="450" y="145" text-anchor="middle" font-size="13">Mostrar menú</text>
+      <path class="ln" d="M260 170 V198" marker-end="url(#ua1)"/><text x="272" y="190" font-size="12">[no]</text>
+      <rect class="bx" x="185" y="200" width="150" height="36" rx="14"/><text x="260" y="223" text-anchor="middle" font-size="13">intentos++</text>
+      <path class="ln" d="M260 236 V258" marker-end="url(#ua1)"/>
+      <polygon class="bx" points="260,260 345,290 260,320 175,290"/><text x="260" y="295" text-anchor="middle" font-size="12">¿intentos &lt; 3?</text>
+      <path class="ln" d="M175 290 H70 V70 H153" marker-end="url(#ua1)"/><text x="122" y="282" text-anchor="middle" font-size="12">[sí]</text>
+      <text x="56" y="180" text-anchor="middle" font-size="11" transform="rotate(-90 56 180)" style="fill:var(--muted)">vuelve a pedir</text>
+      <path class="ln" d="M260 320 V348" marker-end="url(#ua1)"/><text x="272" y="340" font-size="12">[no]</text>
+      <rect class="bx" x="175" y="350" width="170" height="36" rx="14"/><text x="260" y="373" text-anchor="middle" font-size="13">Bloquear cuenta</text>
+      <path class="ln" d="M260 386 V453" marker-end="url(#ua1)"/>
+      <path class="ln" d="M450 160 V467 H274" marker-end="url(#ua1)"/>
+      <circle cx="260" cy="467" r="12" fill="none" style="stroke:var(--text)" stroke-width="2"/><circle cx="260" cy="467" r="7" style="fill:var(--text)"/>
+    </svg>
+    <figcaption>Validar usuario: decisión (rombo), un bucle de reintentos y un único final</figcaption>
+  </figure>
+  <figure class="svg">
+    <svg viewBox="0 0 600 450" width="600" role="img" aria-label="Diagrama de actividad con calles y tareas en paralelo">
+      <defs><marker id="ua2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <rect x="1" y="1" width="598" height="448" fill="none" style="stroke:var(--line)" stroke-width="2"/>
+      <path d="M200 1 V449 M400 1 V449 M1 40 H599" style="stroke:var(--line)" stroke-width="2"/>
+      <text x="100" y="26" text-anchor="middle" font-weight="700" font-size="14">Cliente</text>
+      <text x="300" y="26" text-anchor="middle" font-weight="700" font-size="14">Tienda</text>
+      <text x="500" y="26" text-anchor="middle" font-weight="700" font-size="14">Almacén</text>
+      <circle cx="100" cy="65" r="10" style="fill:var(--text)"/>
+      <path class="ln" d="M100 75 V88" marker-end="url(#ua2)"/>
+      <rect class="bx" x="35" y="90" width="130" height="36" rx="14"/><text x="100" y="113" text-anchor="middle" font-size="13">Hacer pedido</text>
+      <path class="ln" d="M100 126 V165 H233" marker-end="url(#ua2)"/>
+      <rect class="bx" x="235" y="147" width="130" height="36" rx="14"/><text x="300" y="170" text-anchor="middle" font-size="13">Cobrar</text>
+      <path class="ln" d="M300 183 V210" marker-end="url(#ua2)"/>
+      <rect x="230" y="212" width="340" height="7" style="fill:var(--text)"/>
+      <text x="580" y="208" text-anchor="end" font-size="11" style="fill:var(--muted)">fork</text>
+      <path class="ln" d="M300 219 V246" marker-end="url(#ua2)"/><path class="ln" d="M500 219 V246" marker-end="url(#ua2)"/>
+      <rect class="bx" x="235" y="248" width="130" height="36" rx="14"/><text x="300" y="271" text-anchor="middle" font-size="13">Enviar factura</text>
+      <rect class="bx" x="430" y="248" width="140" height="36" rx="14"/><text x="500" y="271" text-anchor="middle" font-size="13">Preparar paquete</text>
+      <path class="ln" d="M300 284 V311" marker-end="url(#ua2)"/><path class="ln" d="M500 284 V311" marker-end="url(#ua2)"/>
+      <rect x="230" y="313" width="340" height="7" style="fill:var(--text)"/>
+      <text x="580" y="336" text-anchor="end" font-size="11" style="fill:var(--muted)">join</text>
+      <path class="ln" d="M500 320 V346" marker-end="url(#ua2)"/>
+      <rect class="bx" x="430" y="348" width="140" height="36" rx="14"/><text x="500" y="371" text-anchor="middle" font-size="13">Enviar paquete</text>
+      <path class="ln" d="M500 384 V406" marker-end="url(#ua2)"/>
+      <circle cx="500" cy="420" r="12" fill="none" style="stroke:var(--text)" stroke-width="2"/><circle cx="500" cy="420" r="7" style="fill:var(--text)"/>
+    </svg>
+    <figcaption>Procesar un pedido: cada columna (calle) es quién lo hace. Tras el fork, la factura y el paquete se hacen a la vez; el join espera a los dos</figcaption>
+  </figure>
+  <p>Se traduce casi directamente a código: el rombo es un <code>if</code> o un <code>while</code>, y el fork/join, tareas que se hacen a la vez.</p>
+
+  <h3>🚦 Diagrama de estados: la vida de un objeto</h3>
+  <p>Piensa en el seguimiento de un paquete de Amazon: «pedido», «enviado», «en reparto», «entregado». Cada recuadro es un <b>estado</b> (cómo está el objeto en ese momento) y cada flecha, una <b>transición</b>: el suceso que lo hace cambiar.</p>
+  <figure class="svg">
+    <svg viewBox="0 0 640 300" width="640" role="img" aria-label="Diagrama de estados de un pedido">
+      <defs><marker id="ue1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10" fill="none" style="stroke:var(--muted)" stroke-width="2"/></marker></defs>
+      <circle cx="30" cy="80" r="9" style="fill:var(--text)"/>
+      <path class="ln" d="M39 80 H68" marker-end="url(#ue1)"/>
+      <rect class="bx" x="70" y="60" width="120" height="40" rx="16"/><text x="130" y="85" text-anchor="middle" font-size="14" font-weight="700">Creado</text>
+      <path class="ln" d="M110 60 C105 22 155 22 150 58" marker-end="url(#ue1)"/><text x="130" y="20" text-anchor="middle" font-size="12">modificar</text>
+      <path class="ln" d="M190 80 H278" marker-end="url(#ue1)"/><text x="234" y="72" text-anchor="middle" font-size="12">pagar</text>
+      <rect class="bx" x="280" y="60" width="120" height="40" rx="16"/><text x="340" y="85" text-anchor="middle" font-size="14" font-weight="700">Pagado</text>
+      <path class="ln" d="M400 80 H488" marker-end="url(#ue1)"/><text x="444" y="72" text-anchor="middle" font-size="12">enviar</text>
+      <rect class="bx" x="490" y="60" width="120" height="40" rx="16"/><text x="550" y="85" text-anchor="middle" font-size="14" font-weight="700">Enviado</text>
+      <path class="ln" d="M550 100 V188" marker-end="url(#ue1)"/><text x="558" y="150" font-size="12">entregar</text>
+      <rect class="bx" x="490" y="190" width="120" height="40" rx="16"/><text x="550" y="215" text-anchor="middle" font-size="14" font-weight="700">Entregado</text>
+      <path class="ln" d="M130 100 V210 H248" marker-end="url(#ue1)"/><text x="138" y="160" font-size="12">cancelar</text>
+      <path class="ln" d="M340 100 V188" marker-end="url(#ue1)"/><text x="348" y="140" font-size="12">cancelar</text><text x="348" y="155" font-size="12">[no enviado]</text><text x="348" y="170" font-size="12">/ devolver dinero</text>
+      <rect class="bx" x="250" y="190" width="140" height="40" rx="16"/><text x="320" y="215" text-anchor="middle" font-size="14" font-weight="700">Cancelado</text>
+      <path class="ln" d="M320 230 V263" marker-end="url(#ue1)"/>
+      <circle cx="320" cy="277" r="12" fill="none" style="stroke:var(--text)" stroke-width="2"/><circle cx="320" cy="277" r="7" style="fill:var(--text)"/>
+      <path class="ln" d="M550 230 V263" marker-end="url(#ue1)"/>
+      <circle cx="550" cy="277" r="12" fill="none" style="stroke:var(--text)" stroke-width="2"/><circle cx="550" cy="277" r="7" style="fill:var(--text)"/>
+    </svg>
+    <figcaption>La vida de un pedido. Las flechas son transiciones: evento [guarda] / acción. «modificar» vuelve al mismo estado</figcaption>
+  </figure>
+  <p>Las transiciones se etiquetan como <code>evento [guarda] / acción</code>. Ejemplo: <code>cancelar [no enviado] / devolver dinero</code>. Puede haber estados compuestos (con subestados) y puntos de decisión.</p>
+
+  <h3>🧱 Diagrama de clases</h3>
+  <div class="box analog">Una <b>clase</b> es un <b>molde</b> (como un molde de galletas) y los <b>objetos</b> son las galletas que salen de él. La clase Alumno dice que todo alumno tiene nombre y nota; «Ana, con un 8» es un objeto concreto. El diagrama de clases dibuja los moldes y cómo se relacionan.</div>
+<pre class="code">┌──────────────────────────┐
+│        <span class="t">Alumno</span>            │  ← nombre
+├──────────────────────────┤
+│ - nombre: String         │  ← atributos
+│ - nota: double           │
+├──────────────────────────┤
+│ + getNota(): double      │  ← métodos
+│ + aprobar(): boolean     │
+└──────────────────────────┘</pre>
+  <p><b>Visibilidad:</b> <code>+</code> public · <code>-</code> private · <code>#</code> protected · <code>~</code> package.</p>
+  <figure class="svg">
+    <svg viewBox="0 0 600 270" width="600" role="img" aria-label="Los seis tipos de relación entre clases">
+      <defs>
+        <marker id="ur-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 7L1 13z" style="fill:var(--panel);stroke:var(--muted)" stroke-width="1.6"/></marker>
+        <marker id="ur-dh" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 6L10 1L19 6L10 11z" style="fill:var(--panel);stroke:var(--muted)" stroke-width="1.6"/></marker>
+        <marker id="ur-df" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 6L10 1L19 6L10 11z" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1.6"/></marker>
+        <marker id="ur-ao" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" style="stroke:var(--muted)" stroke-width="1.6"/></marker>
+      </defs>
+      <g font-size="13">
+        <rect class="bx" x="10" y="12" width="90" height="28"/><text x="55" y="31" text-anchor="middle">Profesor</text>
+        <path class="ln" d="M100 26 H230"/><text x="108" y="20" font-size="11">1</text><text x="218" y="20" font-size="11">*</text>
+        <rect class="bx" x="230" y="12" width="100" height="28"/><text x="280" y="31" text-anchor="middle">Asignatura</text>
+        <text x="350" y="24" font-weight="700">Asociación</text><text x="350" y="39" font-size="12">«se relaciona con» (con multiplicidad)</text>
+
+        <rect class="bx" x="10" y="54" width="90" height="28"/><text x="55" y="73" text-anchor="middle">Equipo</text>
+        <path class="ln" d="M100 68 H230" marker-start="url(#ur-dh)"/>
+        <rect class="bx" x="230" y="54" width="100" height="28"/><text x="280" y="73" text-anchor="middle">Jugador</text>
+        <text x="350" y="66" font-weight="700">Agregación ◇</text><text x="350" y="81" font-size="12">«tiene»; el jugador existe sin el equipo</text>
+
+        <rect class="bx" x="10" y="96" width="90" height="28"/><text x="55" y="115" text-anchor="middle">Casa</text>
+        <path class="ln" d="M100 110 H230" marker-start="url(#ur-df)"/>
+        <rect class="bx" x="230" y="96" width="100" height="28"/><text x="280" y="115" text-anchor="middle">Habitación</text>
+        <text x="350" y="108" font-weight="700">Composición ◆</text><text x="350" y="123" font-size="12">la habitación muere con la casa</text>
+
+        <rect class="bx" x="10" y="138" width="90" height="28"/><text x="55" y="157" text-anchor="middle">Perro</text>
+        <path class="ln" d="M100 152 H230" marker-end="url(#ur-tri)"/>
+        <rect class="bx" x="230" y="138" width="100" height="28"/><text x="280" y="157" text-anchor="middle">Animal</text>
+        <text x="350" y="150" font-weight="700">Generalización ▷</text><text x="350" y="165" font-size="12">herencia: el perro «es un» animal</text>
+
+        <rect class="bx" x="10" y="180" width="90" height="28"/><text x="55" y="199" text-anchor="middle">Pedido</text>
+        <path class="ln" d="M100 194 H230" stroke-dasharray="7 5" marker-end="url(#ur-ao)"/>
+        <rect class="bx" x="230" y="180" width="100" height="28"/><text x="280" y="199" text-anchor="middle">Impresora</text>
+        <text x="350" y="192" font-weight="700">Dependencia - - &gt;</text><text x="350" y="207" font-size="12">«usa» de forma temporal</text>
+
+        <rect class="bx" x="10" y="222" width="90" height="28"/><text x="55" y="241" text-anchor="middle">Círculo</text>
+        <path class="ln" d="M100 236 H230" stroke-dasharray="7 5" marker-end="url(#ur-tri)"/>
+        <rect class="bx" x="230" y="222" width="100" height="28"/><text x="280" y="241" text-anchor="middle">«Dibujable»</text>
+        <text x="350" y="234" font-weight="700">Realización - - ▷</text><text x="350" y="249" font-size="12">implementa una interfaz</text>
+      </g>
+    </svg>
+    <figcaption>Fíjate en el extremo de cada línea: el rombo va en el «todo» y el triángulo apunta al padre o a la interfaz</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Relación</th><th>Dibujo</th><th>Significa</th><th>Ejemplo</th></tr>
+    <tr><td><b>Asociación</b></td><td>───── (con multiplicidad 1, 0..1, *, 1..*)</td><td>«Se relaciona con»</td><td>Profesor 1 —— * Asignatura</td></tr>
+    <tr><td><b>Agregación</b></td><td>◇───── rombo <b>vacío</b></td><td>«Tiene», pero la parte puede vivir sola</td><td>Equipo ◇— Jugador</td></tr>
+    <tr><td><b>Composición</b></td><td>◆───── rombo <b>lleno</b></td><td>La parte <b>muere con el todo</b></td><td>Casa ◆— Habitación</td></tr>
+    <tr><td><b>Generalización</b></td><td>───▷ triángulo vacío</td><td>Herencia: «es un»</td><td>Perro ▷ Animal</td></tr>
+    <tr><td><b>Dependencia</b></td><td>- - - -&gt; discontinua</td><td>«Usa» temporalmente</td><td>Pedido - -&gt; Impresora</td></tr>
+    <tr><td><b>Realización</b></td><td>- - - ▷ discontinua con triángulo</td><td>Implementa una interfaz</td><td>Circulo - -▷ «interface» Dibujable</td></tr>
+  </table></div>
+  <div class="box truco"><b class="t">Del texto al diagrama</b>Los <b>sustantivos</b> son clases o atributos, los <b>verbos</b> son métodos o relaciones, y «tiene / está formado por» indica agregación o composición. Pista para distinguirlas: si borras el todo, ¿la parte tiene sentido? No → composición.</div>
+  <h4>Ejemplo completo: una biblioteca</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 720 400" width="720" role="img" aria-label="Diagrama de clases de una biblioteca">
+      <defs>
+        <marker id="uc-tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 7L1 13z" style="fill:var(--panel);stroke:var(--muted)" stroke-width="1.6"/></marker>
+        <marker id="uc-df" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 6L10 1L19 6L10 11z" style="fill:var(--muted);stroke:var(--muted)" stroke-width="1.6"/></marker>
+      </defs>
+      <g font-size="12">
+        <!-- Persona (abstracta) -->
+        <rect class="bx" x="100" y="15" width="190" height="90"/><path class="ln" d="M100 41 H290 M100 82 H290"/>
+        <text x="195" y="33" text-anchor="middle" font-weight="700" font-style="italic" font-size="13">Persona</text>
+        <text x="108" y="58"># nombre: String</text><text x="108" y="74"># dni: String</text><text x="108" y="98">+ getNombre(): String</text>
+        <!-- Bibliotecario -->
+        <rect class="bx" x="10" y="170" width="160" height="70"/><path class="ln" d="M10 196 H170 M10 221 H170"/>
+        <text x="90" y="188" text-anchor="middle" font-weight="700" font-size="13">Bibliotecario</text>
+        <text x="18" y="213">- turno: String</text><text x="18" y="235">+ registrar(): void</text>
+        <!-- Socio -->
+        <rect class="bx" x="200" y="170" width="190" height="70"/><path class="ln" d="M200 196 H390 M200 221 H390"/>
+        <text x="295" y="188" text-anchor="middle" font-weight="700" font-size="13">Socio</text>
+        <text x="208" y="213">- numSocio: int</text><text x="208" y="235">+ pedirLibro(): void</text>
+        <!-- herencia -->
+        <path class="ln" d="M90 170 V138 H295 V170"/><path class="ln" d="M195 138 V105" marker-end="url(#uc-tri)"/>
+        <!-- Notificable -->
+        <rect class="bx" x="10" y="300" width="160" height="62"/><path class="ln" d="M10 340 H170"/>
+        <text x="90" y="316" text-anchor="middle" font-size="11">«interface»</text><text x="90" y="332" text-anchor="middle" font-weight="700" font-size="13">Notificable</text>
+        <text x="18" y="356">+ avisar(msg: String)</text>
+        <path class="ln" d="M260 240 V272 H90 V300" stroke-dasharray="7 5" marker-end="url(#uc-tri)"/>
+        <!-- Préstamo -->
+        <rect class="bx" x="520" y="170" width="190" height="86"/><path class="ln" d="M520 196 H710 M520 237 H710"/>
+        <text x="615" y="188" text-anchor="middle" font-weight="700" font-size="13">Préstamo</text>
+        <text x="528" y="213">- fechaInicio: Date</text><text x="528" y="229">- fechaFin: Date</text><text x="528" y="252">+ estaVencido(): bool</text>
+        <path class="ln" d="M390 205 H520"/><text x="398" y="198">1</text><text x="490" y="198">0..*</text><text x="455" y="222" text-anchor="middle" style="fill:var(--muted)">realiza ▸</text>
+        <!-- Ejemplar -->
+        <rect class="bx" x="520" y="320" width="190" height="70"/><path class="ln" d="M520 346 H710 M520 371 H710"/>
+        <text x="615" y="338" text-anchor="middle" font-weight="700" font-size="13">Ejemplar</text>
+        <text x="528" y="363">- código: int</text><text x="528" y="385">+ estaLibre(): bool</text>
+        <path class="ln" d="M615 256 V320"/><text x="622" y="272">0..*</text><text x="622" y="315">1</text>
+        <!-- Libro -->
+        <rect class="bx" x="230" y="320" width="190" height="70"/><path class="ln" d="M230 346 H420"/>
+        <text x="325" y="338" text-anchor="middle" font-weight="700" font-size="13">Libro</text>
+        <text x="238" y="363">- isbn: String</text><text x="238" y="380">- título: String</text>
+        <path class="ln" d="M420 355 H520" marker-start="url(#uc-df)"/><text x="444" y="348">1</text><text x="492" y="348">1..*</text>
+      </g>
+    </svg>
+    <figcaption>Una biblioteca. Persona es abstracta (cursiva). Socio y Bibliotecario heredan de ella. Socio implementa Notificable. Un socio realiza 0 o muchos préstamos, cada uno de un ejemplar. Un libro se compone de 1 o más ejemplares</figcaption>
+  </figure>
+
+  <h3>⏱️ Diagrama de secuencia: mensajes en el tiempo</h3>
+  <p>Es como el <b>guion de una conversación</b>: cada participante tiene su columna (línea de vida) y las flechas son lo que se dicen, de arriba abajo en el orden en que ocurre.</p>
+<figure class="svg">
+    <svg viewBox="0 0 620 420" width="620" role="img" aria-label="Diagrama de secuencia de un inicio de sesión">
+      <defs>
+        <marker id="us-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker>
+        <marker id="us-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10" fill="none" style="stroke:var(--text)" stroke-width="1.5"/></marker>
+      </defs>
+      <g font-size="12">
+        <!-- cabeceras -->
+        <g transform="translate(70 6)" style="stroke:var(--text)" stroke-width="2" fill="none"><circle cx="0" cy="8" r="7"/><path d="M0 15 V32 M-11 21 H11 M0 32 L-9 44 M0 32 L9 44"/></g>
+        <text x="70" y="62" text-anchor="middle" font-weight="700">Usuario</text>
+        <rect class="bx" x="165" y="22" width="110" height="34"/><text x="220" y="44" text-anchor="middle" font-weight="700">:Formulario</text>
+        <rect class="bx" x="330" y="22" width="100" height="34"/><text x="380" y="44" text-anchor="middle" font-weight="700">:Servidor</text>
+        <rect class="bx" x="490" y="22" width="100" height="34"/><text x="540" y="44" text-anchor="middle" font-weight="700">:BaseDatos</text>
+        <!-- líneas de vida -->
+        <path d="M70 68 V405 M220 56 V405 M380 56 V405 M540 56 V405" style="stroke:var(--muted)" stroke-dasharray="5 5" fill="none"/>
+        <!-- activaciones -->
+        <rect x="214" y="88" width="12" height="270" style="fill:var(--panel);stroke:var(--text)"/>
+        <rect x="374" y="122" width="12" height="216" style="fill:var(--panel);stroke:var(--text)"/>
+        <rect x="534" y="156" width="12" height="40" style="fill:var(--panel);stroke:var(--text)"/>
+        <!-- mensajes -->
+        <path d="M70 90 H212" style="stroke:var(--text)" stroke-width="1.5" marker-end="url(#us-f)"/><text x="141" y="84" text-anchor="middle">1: login(usuario, clave)</text>
+        <path d="M226 124 H372" style="stroke:var(--text)" stroke-width="1.5" marker-end="url(#us-f)"/><text x="300" y="118" text-anchor="middle">2: validar(usuario, clave)</text>
+        <path d="M386 158 H532" style="stroke:var(--text)" stroke-width="1.5" marker-end="url(#us-f)"/><text x="460" y="152" text-anchor="middle">3: buscar(usuario)</text>
+        <path d="M534 194 H388" style="stroke:var(--text)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#us-o)"/><text x="460" y="188" text-anchor="middle">4: datos</text>
+        <!-- fragmento alt -->
+        <rect x="40" y="212" width="400" height="160" fill="none" style="stroke:var(--c-ed)" stroke-width="2"/>
+        <path d="M40 212 H82 V226 L74 234 H40" style="fill:var(--accent-soft);stroke:var(--c-ed)" stroke-width="2"/><text x="52" y="228" font-weight="700">alt</text>
+        <text x="92" y="228" style="fill:var(--c-ed)">[clave correcta]</text>
+        <path d="M374 256 H228" style="stroke:var(--text)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#us-o)"/><text x="300" y="250" text-anchor="middle">5: ok</text>
+        <path d="M214 280 H72" style="stroke:var(--text)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#us-o)"/><text x="141" y="274" text-anchor="middle">6: muestra el menú</text>
+        <path d="M40 294 H440" style="stroke:var(--c-ed)" stroke-dasharray="8 5"/>
+        <text x="92" y="310" style="fill:var(--c-ed)">[si no]</text>
+        <path d="M374 330 H228" style="stroke:var(--text)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#us-o)"/><text x="300" y="324" text-anchor="middle">7: error</text>
+        <path d="M214 354 H72" style="stroke:var(--text)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#us-o)"/><text x="141" y="348" text-anchor="middle">8: «clave incorrecta»</text>
+      </g>
+    </svg>
+    <figcaption>Inicio de sesión. Las flechas llenas son llamadas y las discontinuas, respuestas. Los rectángulos sobre las líneas de vida indican cuándo trabaja cada objeto. El fragmento «alt» es un if/else</figcaption>
+  </figure>
+  <ul>
+    <li><b>Mensaje síncrono:</b> flecha con punta llena (espera respuesta). <b>Asíncrono:</b> punta abierta. <b>Respuesta:</b> línea discontinua.</li>
+    <li><b>Barra de activación:</b> el rectángulo sobre la línea de vida mientras el objeto trabaja.</li>
+    <li><b>Fragmentos combinados:</b> <code>alt</code> (if/else), <code>opt</code> (if sin else), <code>loop</code> (bucle).</li>
+    <li>El <b>diagrama de comunicación</b> muestra los mismos mensajes, numerados, sin el eje del tiempo.</li>
+  </ul>
+  <h3>Ejemplo en PlantUML</h3>
+<pre class="code">@startuml
+actor Socio
+Socio -&gt; (Prestar libro)
+(Prestar libro) .&gt; (Identificarse) : include
+(Pagar multa) .&gt; (Prestar libro) : extend
+@enduml</pre>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Un Pedido está formado por Líneas que no existen sin el pedido. ¿Qué relación es?</summary><div>Composición (rombo lleno en el lado de Pedido).</div></details>
+    <details><summary>¿Qué fragmento usarías en un diagrama de secuencia para «repetir 3 intentos»?</summary><div>loop.</div></details>
+    <details><summary>¿Qué símbolo de un diagrama de actividad abre tareas en paralelo?</summary><div>La barra de fork.</div></details>
+    <details><summary>«Imprimir ticket» se hace solo si el cliente lo pide al pagar. ¿include o extend?</summary><div>extend (es opcional).</div></details>
+  </div>
+  <p class="fuente">Fuente: UD05 · 3. Use case, 4. Activity, 5. State machine, 6. Class, 7. Sequence diagrams</p>
+</section>
+
+</main>
+<script src="../assets/app.js"></script>
+</body>
+</html>

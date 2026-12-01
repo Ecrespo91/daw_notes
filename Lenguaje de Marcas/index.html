@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenguaje de Marcas · Resumen</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  .box3d { margin:16px auto; max-width:460px; text-align:center; font-size:13px; }
+  .box3d .m { background:#fff3bf; border:2px dashed #e0a100; padding:16px; color:#5c4400; }
+  .box3d .b { background:#495057; padding:10px; color:#fff; }
+  .box3d .p { background:#d0ebff; padding:16px; color:#1864ab; }
+  .box3d .c { background:#fff; border:2px solid #1c7ed6; padding:14px; color:#1d2330; font-weight:700; }
+  .layout5 { display:grid; grid-template-columns: 1fr 3fr 1fr; grid-template-areas: "h h h" "n n n" "a m s" "f f f"; gap:6px; max-width:520px; margin:12px 0; font-size:13px; font-family:Consolas,monospace; }
+  .layout5 div { background:var(--accent-soft); border:2px solid var(--c-lm); border-radius:6px; padding:10px 6px; text-align:center; }
+  .pg { border:2px solid var(--c-lm); border-radius:10px; padding:10px; min-height:120px; display:flex; gap:8px; background:var(--bg); transition:all .2s; }
+  .pg div { background:var(--c-lm); color:#fff; border-radius:6px; padding:10px 14px; font-weight:700; }
+  .pgctl { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .pgctl button { border:1px solid var(--line); background:var(--panel); color:var(--text); border-radius:8px; padding:5px 10px; cursor:pointer; font-size:13px; }
+  .pgctl button.on { background:var(--c-lm); color:#fff; border-color:var(--c-lm); }
+  /* Anatomía de un elemento: las llaves miden lo mismo que su texto */
+  .anat { margin:18px 0; text-align:center; overflow-x:auto; }
+  .anat-box { display:inline-block; padding-top:36px; }
+  .anat-el { display:flex; font:20px Consolas,"Cascadia Code",monospace; white-space:pre; padding-bottom:24px; }
+  .anat .seg { display:flex; flex-direction:column; align-items:center; position:relative; }
+  .anat .seg small { position:absolute; top:100%; left:50%; transform:translateX(-50%); }
+  .anat .br { align-self:stretch; display:block; height:10px; margin:6px 3px 0; border:2px solid var(--muted); border-top:0; border-radius:0 0 5px 5px; }
+  .anat small { font:13px "Segoe UI",system-ui,sans-serif; margin-top:5px; color:var(--text); white-space:nowrap; }
+  .anat-all .br { margin-top:12px; }
+  .anat .top { position:relative; }
+  .anat .top::after { content:""; position:absolute; left:1px; right:1px; bottom:100%; height:8px; margin-bottom:3px; border:2px solid currentColor; border-bottom:0; border-radius:5px 5px 0 0; }
+  .anat .top::before { content:attr(data-l); position:absolute; left:50%; transform:translateX(-50%); bottom:calc(100% + 15px); font:12px "Segoe UI",system-ui,sans-serif; white-space:nowrap; }
+  .anat .at { color:#e8590c; } .anat .va { color:#2f9e44; }
+  @media (max-width:600px) {
+    .anat-el { font-size:15px; padding-bottom:34px; } .anat small { font-size:11px; }
+    .anat .seg:last-child small { left:auto; right:0; transform:none; white-space:normal; width:58px; text-align:right; line-height:1.25; }
+  }
+  .url { font-family:Consolas,monospace; font-size:15px; display:flex; flex-wrap:wrap; gap:2px; margin:12px 0; }
+  .url span { padding:6px 6px 18px; border-radius:6px; position:relative; }
+  .url span::after { content:attr(data-l); position:absolute; left:4px; bottom:2px; font-size:10px; font-family:"Segoe UI",sans-serif; color:var(--muted); white-space:nowrap; }
+  /* ---- Demos para principiantes: código y cómo se ve ---- */
+  .demo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin:20px 0; align-items:stretch; }
+  .demo > div { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel); }
+  .demo .lbl { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:6px 12px; background:var(--bg); color:var(--muted); border-bottom:1px solid var(--line); }
+  .demo pre.code { margin:0; border-radius:0; height:100%; }
+  .demo .vista { padding:12px 14px; font-family: "Times New Roman", serif; color:#111; background:#fff; }
+  .demo .vista * { font-family:inherit; }
+  .demo .vista input, .demo .vista select, .demo .vista textarea, .demo .vista button { font-family:"Segoe UI",sans-serif; font-size:13px; margin:3px 0; }
+  .bloq { border:2px solid #1c7ed6; background:#e7f5ff; color:#0b3a66; padding:6px 10px; margin:6px 0; border-radius:4px; font-size:13.5px; }
+  .linea { border:2px solid #e8590c; background:#fff4e6; color:#7a3300; padding:1px 6px; border-radius:4px; font-size:13.5px; }
+  @media (max-width:700px) { .demo { grid-template-columns:1fr; } }
+</style>
+</head>
+<body data-subj="lm">
+<main>
+
+<div class="hero">
+  <h1>🏷️ Lenguaje de Marcas</h1>
+  <p>Qué es un lenguaje de marcas, cómo funciona la Web, <b>HTML5</b> (estructura, texto, tablas, multimedia y formularios) y <b>CSS</b> (selectores, fuentes, colores, modelo de caja, media queries, flex y grid).</p>
+  <div class="chips"><span>1 · Intro y WWW</span><span>2–5 · HTML/XHTML y medios</span><span>3.6 · HTML5</span><span>7–9 · CSS y caja</span><span>10–11 · Maquetación</span><span>Formularios y tablas</span></div>
+</div>
+
+<!-- ============ 1. INTRO ============ -->
+<section class="tema" id="intro" data-unit="Tema 1 · Lenguajes de marcas y WWW" data-short="1. ¿Qué es un lenguaje de marcas?">
+  <h2>1. Codificación y lenguajes de marcas</h2>
+  <p class="sub">Tema 1 · Del texto en binario a XML</p>
+
+  <h3>¿Cómo guarda letras un ordenador si solo entiende ceros y unos?</h3>
+  <p>Se hace una <b>tabla</b> que asigna un número a cada letra, y ese número se guarda en binario. A esa tabla se le llama <b>codificación</b>.</p>
+  <figure class="svg">
+    <svg viewBox="0 0 600 110" width="600" role="img" aria-label="La letra A es el número 65, que en binario es 01000001">
+      <defs><marker id="l-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <g text-anchor="middle">
+        <rect x="20" y="20" width="110" height="60" rx="10" class="bx"/><text x="75" y="62" font-size="34" font-weight="700">A</text>
+        <path class="ln" d="M130 50 H198" marker-end="url(#l-a)"/><text x="165" y="40" font-size="11" style="fill:var(--muted)">tabla ASCII</text>
+        <rect x="200" y="20" width="110" height="60" rx="10" class="bx"/><text x="255" y="62" font-size="30" font-weight="700">65</text>
+        <path class="ln" d="M310 50 H378" marker-end="url(#l-a)"/><text x="345" y="40" font-size="11" style="fill:var(--muted)">en binario</text>
+        <rect x="380" y="20" width="200" height="60" rx="10" style="fill:#343a40"/><text x="480" y="60" font-size="24" font-weight="700" font-family="Consolas,monospace" style="fill:#8ce99a">01000001</text>
+        <text x="300" y="104" font-size="12" style="fill:var(--muted)">la letra → su número en la tabla → lo que se guarda de verdad (8 bits = 1 byte)</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="flow">
+    <div class="st"><b>ASCII</b> (1967)<br>7 bits = 128 símbolos. Solo inglés: ¡sin ñ!</div><div class="ar">→</div>
+    <div class="st"><b>ASCII extendido</b><br>8 bits = 256. Cada zona, su tabla (ISO-8859-1 = Europa occidental, con ñ)</div><div class="ar">→</div>
+    <div class="st"><b>Unicode</b><br>todos los idiomas del mundo. Los 128 primeros son los de ASCII</div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Forma de guardar Unicode</th><th>Bytes por carácter</th><th>Nota</th></tr>
+    <tr><td><b>UTF-8</b> ⭐</td><td>De 1 a 4 (1 para las letras inglesas, 2 para la ñ y las tildes, 3 para el chino…)</td><td>La más usada. La recomienda el W3C para la Web</td></tr>
+    <tr><td>UTF-16</td><td>2 o 4</td><td></td></tr>
+    <tr><td>UTF-32</td><td>siempre 4</td><td>La más sencilla, pero no se usa</td></tr>
+  </table></div>
+  <div class="box ojo">¿Has visto alguna vez «AdiÃ³s» en vez de «Adiós»? Pasa cuando un texto se guarda con una codificación y se lee con otra. Por eso las páginas web llevan <code>&lt;meta charset="UTF-8"&gt;</code>.</div>
+  <div class="grid">
+    <div class="card"><h4>Ficheros binarios</h4><p>Ocupan menos y el ordenador los maneja más rápido, pero no se entienden sin el programa adecuado (JPG, MP3, PDF).</p></div>
+    <div class="card"><h4>Ficheros de texto</h4><p>Los lee cualquier aparato, se editan con el Bloc de notas y viajan bien por la red. <b>Por eso los lenguajes de marcas son texto.</b></p></div>
+  </div>
+
+  <h3>¿Qué es un lenguaje de marcas?</h3>
+  <div class="box idea"><b class="t">En una frase</b>Es <b>texto normal</b> con unas <b>marcas</b> (etiquetas) que añaden información sobre ese texto: cómo se ve, cómo está organizado o qué significa. <b>No es un lenguaje de programación</b>: no hace cálculos ni toma decisiones.</div>
+  <div class="demo">
+    <div><div class="lbl">Texto con marcas (lo que escribes)</div>
+<pre class="code">&lt;h1&gt;Receta de tortilla&lt;/h1&gt;
+&lt;p&gt;Necesitas &lt;strong&gt;4 huevos&lt;/strong&gt;
+y patatas.&lt;/p&gt;</pre></div>
+    <div><div class="lbl">Cómo se ve en el navegador</div>
+      <div class="vista"><h1 style="font-size:24px;margin:0 0 8px">Receta de tortilla</h1><p style="margin:0">Necesitas <strong>4 huevos</strong> y patatas.</p></div></div>
+  </div>
+  <div class="box analog">El nombre viene de cuando los correctores <b>marcaban</b> los textos con lápiz de colores antes de imprimirlos: «esto, en negrita», «esto es un título». Las etiquetas hacen lo mismo.</div>
+  <div class="flow">
+    <div class="st"><b>Goldfarb</b> (IBM)<br>GML</div><div class="ar">→</div>
+    <div class="st"><b>SGML</b><br>norma ISO, 1986</div><div class="ar">→</div>
+    <div class="st"><b>HTML</b><br>Tim Berners-Lee, 1989–91</div>
+    <div class="st"><b>XML</b><br>W3C, 1998 (una versión simplificada de SGML)</div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Tipo</th><th>Las marcas dicen…</th><th>Ejemplos</th></tr>
+    <tr><td><b>De presentación</b></td><td>cómo se ve (formato)</td><td>RTF, procesadores de texto</td></tr>
+    <tr><td><b>Descriptivos</b></td><td>qué significa cada dato, no cómo se ve: <code>&lt;precio&gt;9.99&lt;/precio&gt;</code></td><td>XML, SGML, JSON</td></tr>
+    <tr><td><b>De procedimientos</b></td><td>órdenes que se hacen sobre el texto</td><td>LaTeX, PostScript</td></tr>
+  </table></div>
+  <p><b>Organismos:</b> <b>ISO</b> (normas voluntarias; publicó SGML en 1986) · <b>W3C</b> (fundado en 1994 por Tim Berners-Lee; normalizó HTML y creó XML) · <b>WHATWG</b> (Apple, Mozilla y Opera, 2004; impulsó HTML5).</p>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Cuántos símbolos tiene ASCII y cuántos bits usa?</summary><div>128 símbolos con 7 bits.</div></details>
+    <details><summary>¿XML es de presentación o descriptivo?</summary><div>Descriptivo: da significado a los datos, pero no dice cómo mostrarlos.</div></details>
+    <details><summary>¿Cuántos bytes ocupa la «ñ» en UTF-8?</summary><div>2.</div></details>
+    <details><summary>¿HTML es un lenguaje de programación?</summary><div>No: es un lenguaje de marcas. Describe contenido, no hace cálculos ni toma decisiones.</div></details>
+  </div>
+  <p class="fuente">Fuente: Introducción a los lenguajes de marcas (diapositivas y PDF)</p>
+</section>
+
+<!-- ============ 2. WWW ============ -->
+<section class="tema" id="www" data-unit="Tema 1 · Lenguajes de marcas y WWW" data-short="2. Internet y la Web">
+  <h2>2. Internet y la World Wide Web</h2>
+  <p class="sub">Tema 1 · Qué pasa desde que escribes una dirección hasta que ves la página</p>
+  <div class="grid">
+    <div class="card"><h4>🌐 Internet</h4><p>La red mundial de ordenadores conectados, que se entienden con el protocolo <b>TCP/IP</b>. Son las «carreteras».</p></div>
+    <div class="card"><h4>🕸️ Web (WWW)</h4><p><b>Uno</b> de los servicios que viajan por Internet: las páginas. Hay otros, como el correo o FTP. Web e Internet <b>no</b> son lo mismo.</p></div>
+    <div class="card"><h4>📜 Protocolo</h4><p>Las reglas para comunicarse: cómo empezar, el formato de los mensajes, qué hacer con los errores y cómo terminar.</p></div>
+  </div>
+  <div class="flow">
+    <div class="st"><b>1969–72</b><br>ARPANET (defensa de EE. UU.)</div><div class="ar">→</div>
+    <div class="st"><b>1983</b><br>Protocolo TCP/IP</div><div class="ar">→</div>
+    <div class="st"><b>1989</b><br>HTML y la Web, en el CERN (Tim Berners-Lee)</div><div class="ar">→</div>
+    <div class="st"><b>1994</b><br>Nace el W3C</div>
+  </div>
+
+  <h3>Qué pasa cuando escribes una dirección</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 220" width="640" role="img" aria-label="El navegador pregunta al DNS la IP y después pide la página al servidor web">
+      <defs><marker id="l-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>
+      <g font-size="12">
+        <rect x="10" y="80" width="130" height="60" rx="10" class="bx"/><text x="75" y="106" text-anchor="middle" font-weight="700">🧑‍💻 Navegador</text><text x="75" y="124" text-anchor="middle" font-size="11">(el cliente)</text>
+        <rect x="250" y="10" width="140" height="50" rx="10" style="fill:var(--info);stroke:var(--info-b)"/><text x="320" y="32" text-anchor="middle" font-weight="700">📒 Servidor DNS</text><text x="320" y="49" text-anchor="middle" font-size="11">la agenda de Internet</text>
+        <rect x="490" y="80" width="140" height="60" rx="10" style="fill:#d3f9d8;stroke:#2f9e44"/><text x="560" y="106" text-anchor="middle" font-weight="700" style="fill:#1b4d2b">🖥️ Servidor web</text><text x="560" y="124" text-anchor="middle" font-size="11" style="fill:#1b4d2b">Apache, Nginx…</text>
+        <path d="M120 80 L250 42" style="stroke:var(--text)" stroke-width="1.5" marker-end="url(#l-b)"/><text x="150" y="48" font-weight="700">① ¿IP de google.es?</text>
+        <path d="M262 60 L136 92" style="stroke:var(--text)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#l-b)"/><text x="196" y="96" text-anchor="middle">② 142.250.…</text>
+        <path d="M140 116 H488" style="stroke:var(--text)" stroke-width="1.5" marker-end="url(#l-b)"/><text x="314" y="110" text-anchor="middle" font-weight="700">③ petición HTTP: «dame la página»</text>
+        <path d="M490 132 H142" style="stroke:#2f9e44" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#l-b)"/><text x="314" y="152" text-anchor="middle" style="fill:#2f9e44" font-weight="700">④ respuesta: el código HTML</text>
+        <text x="75" y="170" text-anchor="middle" font-weight="700">⑤ lo interpreta</text><text x="75" y="186" text-anchor="middle">y dibuja la página</text>
+        <text x="320" y="210" text-anchor="middle" style="fill:var(--muted)">Arquitectura cliente/servidor: el cliente pide y el servidor responde</text>
+      </g>
+    </svg>
+  </figure>
+  <ul>
+    <li><b>Dirección IP:</b> el número que identifica a cada ordenador en Internet (4 números de 0 a 255). Comando útil: <code>nslookup www.google.es</code> te dice la IP.</li>
+    <li><b>DNS:</b> como recordar números es difícil, el DNS traduce nombres (google.es) a IP. Es una base de datos repartida por todo el mundo.</li>
+    <li><b>HTTP:</b> el protocolo con el que el navegador y el servidor web se piden y envían las páginas. <b>HTTPS</b> = lo mismo, pero cifrado (con candado 🔒).</li>
+  </ul>
+
+  <h3>Las partes de una URL (la dirección de una página)</h3>
+  <div class="url">
+    <span data-l="esquema" style="background:#ffe3e3;color:#212529">https</span><span>://</span>
+    <span data-l="anfitrión" style="background:#e7f5ff;color:#212529">www.ejemplo.com</span>
+    <span data-l="puerto" style="background:#fff3bf;color:#212529">:443</span>
+    <span data-l="ruta" style="background:#ebfbee;color:#212529">/docs/pag.html</span>
+    <span data-l="parámetros" style="background:#f3f0ff;color:#212529">?id=5</span>
+    <span data-l="ancla" style="background:#fff0f6;color:#212529">#seccion2</span>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Parte</th><th>Qué indica</th></tr>
+    <tr><td><b>Esquema</b></td><td>El protocolo: <code>http</code>, <code>https</code> (HTTP seguro), <code>ftp</code>, <code>mailto</code> (correo)</td></tr>
+    <tr><td><b>Anfitrión</b></td><td>El nombre del servidor</td></tr>
+    <tr><td><b>Puerto</b></td><td>La «puerta» del servidor (normalmente no se escribe: 80 para http, 443 para https)</td></tr>
+    <tr><td><b>Ruta</b></td><td>Dónde está el archivo dentro del servidor</td></tr>
+    <tr><td><b>Parámetros</b></td><td>Datos extra que se envían, después de <code>?</code></td></tr>
+    <tr><td><b>Ancla</b></td><td>Un punto concreto dentro de la página, después de <code>#</code></td></tr>
+  </table></div>
+
+  <h3>Buscar en Google como un profesional</h3>
+  <div class="tw"><table>
+    <tr><th>Operador</th><th>Ejemplo</th></tr>
+    <tr><td><code>"frase exacta"</code></td><td><code>"los * años"</code> (el * sustituye a una palabra)</td></tr>
+    <tr><td><code>-palabra</code> (excluir)</td><td><code>estadio -futbol</code></td></tr>
+    <tr><td><code>site:</code> (solo en una web)</td><td><code>diseño web site:ua.es</code></td></tr>
+    <tr><td><code>filetype:</code> (tipo de archivo)</td><td><code>filetype:pdf diseño web</code></td></tr>
+    <tr><td><code>allintitle:</code> · <code>allinurl:</code> · <code>define:</code></td><td>en el título · en la URL · definición de una palabra</td></tr>
+  </table></div>
+  <p class="muted">Google no distingue mayúsculas ni tildes («Martín» = «Martin»).</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Internet y la Web son lo mismo?</summary><div>No: la Web es uno de los servicios que funcionan sobre Internet.</div></details>
+    <details><summary>¿Qué hace el DNS?</summary><div>Traduce nombres de dominio (google.es) a direcciones IP.</div></details>
+    <details><summary>En <code>https://web.com/a.html?x=1#fin</code>, ¿qué es <code>#fin</code>?</summary><div>El ancla: un punto concreto dentro de la página.</div></details>
+  </div>
+  <p class="fuente">Fuente: 1 La World Wide Web.pdf</p>
+</section>
+
+<!-- ============ 3. HTML ============ -->
+<section class="tema" id="html" data-unit="Temas 2–5 y 3.6 · HTML" data-short="3. HTML y XHTML básico">
+  <h2>3. HTML / XHTML: estructura y texto</h2>
+  <p class="sub">Temas 2–4 · El esqueleto de cualquier página web</p>
+  <div class="box idea"><b class="t">En una frase</b><b>HTML</b> (HyperText Markup Language) es el lenguaje de marcas de las páginas web. Con <b>etiquetas</b> dices qué es cada cosa: esto es un título, esto un párrafo, esto una imagen, esto un enlace.</div>
+
+  <h3>Versiones</h3>
+  <div class="flow">
+    <div class="st"><b>HTML 2.0</b><br>1995</div><div class="ar">→</div>
+    <div class="st"><b>3.2</b><br>1997 (ya del W3C)</div><div class="ar">→</div>
+    <div class="st"><b>4.0 / 4.01</b><br>1998–99: CSS y scripts</div><div class="ar">→</div>
+    <div class="st"><b>XHTML</b><br>HTML con las reglas estrictas de XML</div><div class="ar">→</div>
+    <div class="st"><b>HTML5</b><br>WHATWG + W3C: etiquetas con significado, vídeo y audio</div>
+  </div>
+
+  <h3>Anatomía de un elemento</h3>
+  <figure class="anat" role="img" aria-label="Partes de un elemento HTML: etiqueta de apertura con atributo y valor, contenido y etiqueta de cierre">
+    <div class="anat-box">
+      <div class="anat-el">
+        <span class="seg"><span class="code">&lt;a <span class="top at" data-l="atributo">href</span>=<span class="top va" data-l="valor">"pag.html"</span>&gt;</span><span class="br"></span><small>etiqueta de apertura</small></span>
+        <span class="seg"><span class="code">Ir a la página</span><span class="br"></span><small>contenido</small></span>
+        <span class="seg"><span class="code">&lt;/a&gt;</span><span class="br"></span><small>etiqueta de cierre</small></span>
+      </div>
+      <div class="anat-all"><span class="br"></span><small>todo junto = un <b>ELEMENTO</b></small></div>
+    </div>
+  </figure>
+  <ul>
+    <li>La <b>etiqueta de apertura</b> va entre <code>&lt; &gt;</code>; la de <b>cierre</b> lleva además una barra: <code>&lt;/ &gt;</code>.</li>
+    <li>Los <b>atributos</b> dan información extra y van en la de apertura: <code>nombre="valor"</code>.</li>
+    <li>Algunas etiquetas no tienen contenido ni cierre, como <code>&lt;br&gt;</code> (salto de línea) o <code>&lt;img&gt;</code>. En XHTML se escriben con barra: <code>&lt;br /&gt;</code>.</li>
+  </ul>
+
+  <h3>La plantilla de toda página HTML5</h3>
+  <div class="demo">
+    <div><div class="lbl">Código</div>
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport"
+   content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/estilos.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Hola mundo&lt;/p&gt;
+  &lt;script src="js/scripts.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+    <div><div class="lbl">Qué es cada parte</div>
+      <div style="padding:12px 14px;font-size:14px">
+        <p style="margin:0 0 8px"><b>&lt;!DOCTYPE html&gt;</b>: «esto es HTML5». Siempre la primera línea.</p>
+        <p style="margin:0 0 8px"><b>&lt;html lang="es"&gt;</b>: la etiqueta que lo envuelve todo (la raíz), con el idioma.</p>
+        <p style="margin:0 0 8px"><b>&lt;head&gt;</b> (cabeza): información <b>sobre</b> la página que no se ve: codificación, título de la pestaña, enlace al CSS… Lo único obligatorio es <b>&lt;title&gt;</b>.</p>
+        <p style="margin:0"><b>&lt;body&gt;</b> (cuerpo): <b>todo lo que se ve</b>: textos, imágenes, enlaces…</p>
+      </div></div>
+  </div>
+  <figure class="svg">
+    <svg viewBox="0 0 520 170" width="520" role="img" aria-label="Árbol del documento: html contiene head y body">
+      <g font-size="13" font-family="Consolas,monospace" text-anchor="middle">
+        <rect x="200" y="10" width="120" height="32" rx="6" style="fill:var(--c-lm)"/><text x="260" y="31" style="fill:#fff" font-weight="700">html</text>
+        <path class="ln" d="M260 42 V58 M130 58 H390 M130 58 V72 M390 58 V72"/>
+        <rect x="70" y="72" width="120" height="32" rx="6" class="bx"/><text x="130" y="93" font-weight="700">head</text>
+        <rect x="330" y="72" width="120" height="32" rx="6" class="bx"/><text x="390" y="93" font-weight="700">body</text>
+        <path class="ln" d="M130 104 V118 M80 118 H180 M80 118 V130 M180 118 V130 M390 104 V118 M340 118 H440 M340 118 V130 M440 118 V130"/>
+        <rect x="40" y="130" width="80" height="28" rx="6" class="bx"/><text x="80" y="149">meta</text>
+        <rect x="140" y="130" width="80" height="28" rx="6" class="bx"/><text x="180" y="149">title</text>
+        <rect x="300" y="130" width="80" height="28" rx="6" class="bx"/><text x="340" y="149">h1</text>
+        <rect x="400" y="130" width="80" height="28" rx="6" class="bx"/><text x="440" y="149">p</text>
+      </g>
+    </svg>
+    <figcaption>Las etiquetas se meten unas dentro de otras como cajas: la página es un árbol</figcaption>
+  </figure>
+  <div class="box ojo"><b class="t">Reglas de XHTML (para pasar el validador)</b>
+    ✔ DOCTYPE · ✔ etiquetas, atributos y valores en <b>minúsculas</b> · ✔ <code>&lt;html lang&gt;</code> · ✔ <b>cerrar todo</b> · ✔ valores entre <b>comillas</b> · ✔ las que no tienen cierre, con barra: <code>&lt;br /&gt;</code>, <code>&lt;img /&gt;</code> · ✔ bien <b>anidadas</b> (como muñecas rusas: la última que abres es la primera que cierras): <code>&lt;p&gt;&lt;em&gt;…&lt;/em&gt;&lt;/p&gt;</code> ✔, <code>&lt;p&gt;&lt;em&gt;…&lt;/p&gt;&lt;/em&gt;</code> ✘.<br>
+    Validador oficial: <b>validator.w3.org</b> (por URL, subiendo el archivo o pegando el código).</div>
+  <p>El DOCTYPE antiguo (XHTML 1.0 Strict) era una línea larguísima con una DTD. En HTML5 basta <code>&lt;!DOCTYPE html&gt;</code>. Otra meta útil: <code>&lt;meta http-equiv="refresh" content="5;url=..."&gt;</code> (te lleva a otra página a los 5 segundos).</p>
+
+  <h3>En bloque o en línea</h3>
+  <div class="demo">
+    <div><div class="lbl">🧱 En bloque: ocupan todo el ancho</div>
+      <div style="padding:10px 12px"><div class="bloq">&lt;h1&gt; un título</div><div class="bloq">&lt;p&gt; un párrafo</div><div class="bloq">&lt;ul&gt; una lista</div>
+      <p style="margin:6px 0 0;font-size:13px">Cada uno empieza en una línea nueva. Pueden contener elementos en línea. Ejemplos: <code>p h1–h6 div ul ol li blockquote pre table form</code></p></div></div>
+    <div><div class="lbl">➡️ En línea: siguen el texto</div>
+      <div style="padding:10px 12px;font-size:14px;line-height:2">Esto es un párrafo con un <span class="linea">&lt;a&gt; enlace</span>, una palabra en <span class="linea">&lt;strong&gt;</span> y una <span class="linea">&lt;img&gt;</span> sin saltar de línea.
+      <p style="margin:6px 0 0;font-size:13px;line-height:1.5">Solo contienen otros en línea y <b>siempre van dentro de un bloque</b>. Ejemplos: <code>a em strong span img q small sub sup</code></p></div></div>
+  </div>
+
+  <h3>Etiquetas de texto</h3>
+  <div class="tw"><table>
+    <tr><th>Etiqueta</th><th>Para qué</th></tr>
+    <tr><td><code>h1 … h6</code></td><td>Títulos, de más importante (h1) a menos (h6). No se usan para hacer la letra grande</td></tr>
+    <tr><td><code>p</code> · <code>br /</code> · <code>hr /</code></td><td>Párrafo · salto de línea (no para separar párrafos) · línea horizontal</td></tr>
+    <tr><td><code>em</code> · <code>strong</code></td><td>Énfasis (cursiva) · importante (negrita)</td></tr>
+    <tr><td><code>small</code> · <code>sub</code> · <code>sup</code></td><td>Letra pequeña · subíndice (H₂O) · superíndice (m²)</td></tr>
+    <tr><td><code>q</code></td><td>Cita corta dentro de un párrafo (el navegador pone las comillas)</td></tr>
+    <tr><td><code>blockquote cite="url"</code></td><td>Cita larga, en su propio bloque</td></tr>
+    <tr><td><code>pre</code></td><td>Respeta los espacios y saltos de línea tal como los escribes</td></tr>
+    <tr><td><code>&lt;!-- --&gt;</code></td><td>Comentario: el navegador no lo muestra</td></tr>
+  </table></div>
+  <p><b>Caracteres especiales (entidades):</b> como <code>&lt;</code> se usa para las etiquetas, para escribirlo como texto se pone <code>&amp;lt;</code>. Otras: <code>&amp;gt;</code> &gt; · <code>&amp;amp;</code> &amp; · <code>&amp;nbsp;</code> espacio que no se parte · <code>&amp;copy;</code> © · <code>&amp;quot;</code> ".</p>
+
+  <h3>Listas, enlaces e imágenes</h3>
+  <div class="demo">
+    <div><div class="lbl">Código</div>
+<pre class="code">&lt;ul&gt;
+  &lt;li&gt;Pan&lt;/li&gt;
+  &lt;li&gt;Leche&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+  &lt;li&gt;Abrir&lt;/li&gt;
+  &lt;li&gt;Cerrar&lt;/li&gt;
+&lt;/ol&gt;
+&lt;a href="https://w3.org"&gt;Ir al W3C&lt;/a&gt;</pre></div>
+    <div><div class="lbl">Cómo se ve</div>
+      <div class="vista"><ul style="margin:0 0 6px"><li>Pan</li><li>Leche</li></ul><ol style="margin:0 0 6px"><li>Abrir</li><li>Cerrar</li></ol><a href="#html" style="color:#0645ad;text-decoration:underline">Ir al W3C</a></div></div>
+  </div>
+<pre class="code">&lt;dl&gt; &lt;dt&gt;Término&lt;/dt&gt; &lt;dd&gt;Definición&lt;/dd&gt; &lt;/dl&gt;       <span class="c">&lt;!-- lista de definiciones --&gt;</span>
+
+&lt;a href="contacto.html"&gt;Ruta relativa&lt;/a&gt;              <span class="c">&lt;!-- un archivo de mi web --&gt;</span>
+&lt;a href="https://w3.org" target="_blank"&gt;Otra web&lt;/a&gt;   <span class="c">&lt;!-- se abre en otra pestaña --&gt;</span>
+&lt;a href="#arriba"&gt;Volver arriba&lt;/a&gt;   ...   &lt;h1 id="arriba"&gt;   <span class="c">&lt;!-- ancla en la misma página --&gt;</span>
+&lt;a href="mailto:yo@mail.com"&gt;Escríbeme&lt;/a&gt;           <span class="c">&lt;!-- abre el correo --&gt;</span>
+
+&lt;img src="img/foto.jpg" alt="Perro en la playa" width="300"&gt;</pre>
+  <div class="box ojo">El atributo <code>alt</code> es obligatorio: se muestra si la imagen no carga y lo leen en voz alta los lectores de pantalla para personas ciegas. Formatos: <b>JPG</b> (fotos), <b>PNG</b> (transparencias y nitidez), <b>GIF</b> (animaciones, 256 colores) y <b>SVG</b> (dibujos que no pierden calidad al ampliar).</div>
+
+  <h3>Tablas</h3>
+  <div class="demo">
+    <div><div class="lbl">Código</div>
+<pre class="code">&lt;table border="1"&gt;
+  &lt;caption&gt;Notas&lt;/caption&gt;
+  &lt;tr&gt; &lt;th&gt;Nombre&lt;/th&gt; &lt;th&gt;Nota&lt;/th&gt; &lt;/tr&gt;
+  &lt;tr&gt; &lt;td&gt;Ana&lt;/td&gt;  &lt;td&gt;9&lt;/td&gt; &lt;/tr&gt;
+  &lt;tr&gt; &lt;td colspan="2"&gt;Media: 9&lt;/td&gt; &lt;/tr&gt;
+&lt;/table&gt;</pre></div>
+    <div><div class="lbl">Cómo se ve</div>
+      <div class="vista"><table border="1" style="border-collapse:collapse;width:auto;font-size:15px;color:#111"><caption style="font-weight:700">Notas</caption><tr><th style="background:#eee;color:#111;padding:4px 10px">Nombre</th><th style="background:#eee;color:#111;padding:4px 10px">Nota</th></tr><tr><td style="padding:4px 10px">Ana</td><td style="padding:4px 10px">9</td></tr><tr><td colspan="2" style="padding:4px 10px;text-align:center">Media: 9</td></tr></table></div></div>
+  </div>
+  <p><code>tr</code> = fila (table row) · <code>th</code> = celda de cabecera (en negrita) · <code>td</code> = celda normal · <code>colspan</code> une columnas · <code>rowspan</code> une filas · <code>thead</code>, <code>tbody</code> y <code>tfoot</code> agrupan la cabecera, el cuerpo y el pie.</p>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué es lo único obligatorio dentro de head?</summary><div>&lt;title&gt;.</div></details>
+    <details><summary>¿Por qué no es válido <code>&lt;body&gt;&lt;a href="x"&gt;hola&lt;/a&gt;&lt;/body&gt;</code> en XHTML estricto?</summary><div>Porque un elemento en línea (a) no puede ir suelto en body: tiene que estar dentro de un bloque (p, div…).</div></details>
+    <details><summary>¿Cómo escribes «5 &lt; 7» para que se vea en la página?</summary><div>5 &amp;lt; 7</div></details>
+    <details><summary>¿Qué falla en <code>&lt;p&gt;&lt;strong&gt;Hola&lt;/p&gt;&lt;/strong&gt;</code>?</summary><div>Están mal anidadas: hay que cerrar primero strong y después p.</div></details>
+  </div>
+  <p class="fuente">Fuente: 2. XHTML, 2. Conociendo los HT de HTML, 3. Construcción de páginas web, 4. Un viaje a la villa web, 5. Conociendo los medios, Etiquetas básicas, TABLAS HTML, Resumen HTML (incluido HTML5)</p>
+</section>
+
+<!-- ============ 4. HTML5 ============ -->
+<section class="tema" id="html5" data-unit="Temas 2–5 y 3.6 · HTML" data-short="4. HTML5 semántico y multimedia">
+  <h2>4. HTML5: etiquetas con significado y multimedia</h2>
+  <p class="sub">Tema 3.6 · Cambiar los div por etiquetas que dicen qué es cada parte</p>
+  <div class="box idea"><b class="t">En una frase</b>HTML5 trae etiquetas <b>semánticas</b> (que tienen significado): en vez de <code>&lt;div id="footer"&gt;</code>, que no dice nada, se escribe <code>&lt;footer&gt;</code>, y el navegador, Google y los lectores de pantalla saben que es el pie de página.</div>
+  <div class="layout5">
+    <div style="grid-area:h">&lt;header&gt;</div>
+    <div style="grid-area:n">&lt;nav&gt; (menú)</div>
+    <div style="grid-area:a">&lt;aside&gt;</div>
+    <div style="grid-area:m">&lt;main&gt;<br>&lt;section&gt; → &lt;article&gt; &lt;article&gt;</div>
+    <div style="grid-area:s">&lt;aside&gt;</div>
+    <div style="grid-area:f">&lt;footer&gt;</div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Etiqueta</th><th>Para qué</th></tr>
+    <tr><td><code>header</code> / <code>footer</code></td><td>Cabecera y pie (de la página o de un artículo)</td></tr>
+    <tr><td><code>nav</code></td><td>El menú de navegación (normalmente una lista <code>ul</code> de enlaces)</td></tr>
+    <tr><td><code>main</code></td><td>El contenido principal (uno por página)</td></tr>
+    <tr><td><code>section</code></td><td>Agrupa contenido <b>relacionado</b>: un capítulo, una sección</td></tr>
+    <tr><td><code>article</code></td><td>Contenido que <b>tiene sentido por sí solo</b>: una noticia, una entrada de blog</td></tr>
+    <tr><td><code>aside</code></td><td>Contenido secundario o barra lateral</td></tr>
+    <tr><td><code>figure</code> + <code>figcaption</code></td><td>Un contenido con su pie de foto (sirve para imágenes, código, citas…)</td></tr>
+    <tr><td><code>div</code> / <code>span</code></td><td>Contenedores <b>sin significado</b> (en bloque / en línea), solo para agrupar y dar estilo</td></tr>
+  </table></div>
+  <div class="box truco"><b class="t">¿section o article?</b>Pregúntate: si lo copio y lo pego en otra web, ¿se entiende solo? Sí → <code>article</code> (una noticia). No, es parte de algo más grande → <code>section</code>.</div>
+
+  <h3>Vídeo, audio e iframe</h3>
+<pre class="code">&lt;video controls width="480" poster="portada.jpg" preload="metadata" loop muted&gt;
+    &lt;source src="video.mp4"  type="video/mp4"&gt;     <span class="c">&lt;!-- el navegador usa el primero que entienda --&gt;</span>
+    &lt;source src="video.webm" type="video/webm"&gt;
+    Tu navegador no puede reproducir vídeo.          <span class="c">&lt;!-- solo se ve si nada funciona --&gt;</span>
+&lt;/video&gt;
+
+&lt;audio controls&gt; &lt;source src="cancion.mp3" type="audio/mpeg"&gt; &lt;/audio&gt;
+
+&lt;iframe src="https://www.youtube.com/embed/..." width="560" height="315"&gt;&lt;/iframe&gt;   <span class="c">&lt;!-- una web dentro de tu web --&gt;</span></pre>
+  <div class="tw"><table>
+    <tr><th>Atributo</th><th>Qué hace</th></tr>
+    <tr><td><code>controls</code></td><td>Muestra los botones de play, volumen…</td></tr>
+    <tr><td><code>autoplay</code> · <code>loop</code> · <code>muted</code></td><td>Empieza solo · se repite · sin sonido</td></tr>
+    <tr><td><code>poster</code></td><td>La imagen que se ve antes de darle al play (solo vídeo, y sin autoplay)</td></tr>
+    <tr><td><code>preload</code></td><td><code>none</code> (no descarga nada) · <code>metadata</code> (solo la información) · <code>auto</code> (decide el navegador)</td></tr>
+  </table></div>
+  <p class="muted">El audio funciona igual que el vídeo, pero sin los atributos visuales (width, height, poster). Los iframe de YouTube o Google Maps se copian desde su botón «Compartir → Insertar».</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué etiqueta usarías para el menú de una web?</summary><div>&lt;nav&gt;.</div></details>
+    <details><summary>¿Una entrada de un blog es section o article?</summary><div>article: tiene sentido por sí sola.</div></details>
+    <details><summary>¿Para qué sirve poner varios &lt;source&gt; en un vídeo?</summary><div>Para dar el vídeo en varios formatos: cada navegador usa el primero que sepa reproducir.</div></details>
+  </div>
+  <p class="fuente">Fuente: 3.6 HTML 5 y CSS de estructuras.pdf</p>
+</section>
+
+<!-- ============ 5. FORMULARIOS ============ -->
+<section class="tema" id="formularios" data-unit="Temas 2–5 y 3.6 · HTML" data-short="5. Formularios">
+  <h2>5. Formularios</h2>
+  <p class="sub">Recoger datos del usuario y enviarlos al servidor</p>
+  <div class="box idea"><b class="t">En una frase</b>Un <b>formulario</b> (<code>&lt;form&gt;</code>) es el conjunto de cajas, casillas y botones donde el usuario escribe datos (registrarse, buscar, comprar…). Al pulsar «Enviar», los datos viajan al servidor.</div>
+  <div class="demo">
+    <div><div class="lbl">Código</div>
+<pre class="code">&lt;form action="registro.php" method="post"&gt;
+ &lt;label for="nom"&gt;Nombre:&lt;/label&gt;
+ &lt;input type="text" id="nom" name="nombre"
+        placeholder="Tu nombre" required&gt;
+
+ &lt;label&gt;&lt;input type="radio" name="turno"
+        value="m" checked&gt; Mañana&lt;/label&gt;
+ &lt;label&gt;&lt;input type="radio" name="turno"
+        value="t"&gt; Tarde&lt;/label&gt;
+
+ &lt;label&gt;&lt;input type="checkbox" name="news"&gt;
+        Recibir noticias&lt;/label&gt;
+
+ &lt;select name="ciudad"&gt;
+   &lt;option&gt;San Vicente&lt;/option&gt;
+   &lt;option&gt;Alicante&lt;/option&gt;
+ &lt;/select&gt;
+
+ &lt;textarea name="comentario"&gt;&lt;/textarea&gt;
+ &lt;input type="submit" value="Enviar"&gt;
+&lt;/form&gt;</pre></div>
+    <div><div class="lbl">Cómo se ve (prueba a usarlo)</div>
+      <div class="vista" style="font-family:'Segoe UI',sans-serif;font-size:14px">
+        <form onsubmit="return false" style="margin:0">
+          <label for="demo-nom">Nombre:</label><br><input type="text" id="demo-nom" placeholder="Tu nombre"><br><br>
+          <label><input type="radio" name="demo-turno" checked> Mañana</label>
+          <label><input type="radio" name="demo-turno"> Tarde</label><br><br>
+          <label><input type="checkbox"> Recibir noticias</label><br><br>
+          <select><option>San Vicente</option><option>Alicante</option></select><br><br>
+          <textarea rows="2" cols="22"></textarea><br>
+          <input type="submit" value="Enviar">
+        </form>
+        <p style="margin:10px 0 0;font-size:12px;color:#555">Fíjate: en los radio solo puedes marcar uno porque comparten <code>name</code>. Y al pulsar el texto «Nombre:» se activa la caja, gracias a <code>label for</code>.</p>
+      </div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>GET 📬</h4><p>Los datos viajan <b>en la dirección</b>, a la vista: <code>buscar.php?q=gatos</code>. Para búsquedas. Nunca para contraseñas.</p></div>
+    <div class="card"><h4>POST ✉️</h4><p>Los datos van <b>ocultos</b> dentro de la petición, como una carta en un sobre. Para registros y datos privados. Para subir archivos: <code>enctype="multipart/form-data"</code>.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>type=</th><th>Control</th><th>type=</th><th>Control</th></tr>
+    <tr><td><code>text</code></td><td>una línea de texto</td><td><code>password</code></td><td>oculta lo que escribes (•••)</td></tr>
+    <tr><td><code>email</code></td><td>comprueba que sea un email</td><td><code>tel</code> · <code>url</code></td><td>teléfono · dirección web</td></tr>
+    <tr><td><code>number</code></td><td>número (con min, max y step)</td><td><code>range</code></td><td>barra deslizante</td></tr>
+    <tr><td><code>date</code> · <code>datetime-local</code></td><td>calendario</td><td><code>color</code></td><td>selector de color</td></tr>
+    <tr><td><code>checkbox</code></td><td>casillas: puedes marcar varias</td><td><code>radio</code></td><td>opciones: solo una del mismo <code>name</code></td></tr>
+    <tr><td><code>file</code></td><td>subir un archivo</td><td><code>search</code></td><td>caja de búsqueda</td></tr>
+    <tr><td><code>hidden</code></td><td>dato oculto</td><td><code>submit</code> · <code>reset</code> · <code>button</code></td><td>botones: enviar, borrar todo, genérico</td></tr>
+  </table></div>
+  <p><b>Atributos importantes:</b> <code>name</code> (con este nombre llega el dato al servidor: ¡sin name no se envía!) · <code>value</code> (valor) · <code>required</code> (obligatorio) · <code>placeholder</code> (texto de ayuda gris) · <code>maxlength</code> · <code>min</code>/<code>max</code> · <code>pattern</code> (formato) · <code>checked</code> y <code>selected</code> (marcado de inicio) · <code>disabled</code> · <code>readonly</code> · <code>multiple</code>.</p>
+  <p><b>Para agrupar:</b> <code>&lt;fieldset&gt;</code> dibuja un recuadro alrededor de un grupo de campos y <code>&lt;legend&gt;</code> le pone título. <code>&lt;optgroup label="…"&gt;</code> agrupa opciones de un select. <b>datalist</b> = sugerencias mientras escribes: <code>&lt;input list="l"&gt;&lt;datalist id="l"&gt;&lt;option value="Rojo"&gt;&lt;/datalist&gt;</code>.</p>
+  <div class="box ojo">Los <code>radio</code> de un mismo grupo <b>tienen que</b> compartir <code>name</code>, o se podrán marcar todos. Y <code>label for="x"</code> debe coincidir con el <code>id="x"</code> de su campo.</div>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿GET o POST para un formulario de login?</summary><div>POST: con GET la contraseña se vería en la dirección.</div></details>
+    <details><summary>Quieres que el usuario elija varios idiomas. ¿radio o checkbox?</summary><div>checkbox (radio solo deja elegir uno).</div></details>
+    <details><summary>Un campo no llega al servidor. ¿Qué atributo le falta seguramente?</summary><div>name.</div></details>
+  </div>
+  <p class="fuente">Fuente: FORMULARIOS.pdf, 3.6 (CSS formularios)</p>
+</section>
+
+<!-- ============ 6. CSS ============ -->
+<section class="tema" id="css" data-unit="Temas 7–11 · CSS" data-short="6. CSS: selectores y cascada">
+  <h2>6. CSS: reglas, selectores y cascada</h2>
+  <p class="sub">Tema 7 · HTML dice QUÉ hay; CSS dice CÓMO se ve</p>
+  <div class="box idea"><b class="t">En una frase</b><b>CSS</b> (hojas de estilo en cascada) es el lenguaje que decide el <b>aspecto</b>: colores, letras, tamaños, márgenes y dónde va cada cosa. HTML es el esqueleto; CSS, la ropa y el maquillaje.</div>
+  <div class="demo">
+    <div><div class="lbl">Solo HTML</div><div class="vista"><h1 style="font-size:24px;margin:0 0 6px">Mi blog</h1><p style="margin:0">Un párrafo de texto normal.</p></div></div>
+    <div><div class="lbl">El mismo HTML + CSS</div><div class="vista" style="background:#1a1f2b;font-family:'Segoe UI',sans-serif"><h1 style="font-size:24px;margin:0 0 6px;color:#ff922b;font-family:'Segoe UI',sans-serif;letter-spacing:.05em">MI BLOG</h1><p style="margin:0;color:#dee2e6;font-family:'Segoe UI',sans-serif;border-left:4px solid #ae3ec9;padding-left:10px">Un párrafo de texto normal.</p></div></div>
+  </div>
+
+  <h3>Cómo se escribe una regla</h3>
+  <pre class="code" style="font-size:17px"><b style="color:#ff8fab">h1</b> {  <b style="color:#74c0fc">color</b>: <b style="color:#8ce99a">orange</b>;  <b style="color:#74c0fc">font-size</b>: <b style="color:#8ce99a">24px</b>;  }</pre>
+  <div class="grid">
+    <div class="card" style="border-top:4px solid #e64980"><h4 style="color:#e64980">Selector: <code>h1</code></h4><p><b>A quién</b> se aplica: a todos los h1.</p></div>
+    <div class="card" style="border-top:4px solid #1c7ed6"><h4 style="color:#1c7ed6">Propiedad: <code>color</code></h4><p><b>Qué</b> cambias: el color, el tamaño…</p></div>
+    <div class="card" style="border-top:4px solid #2f9e44"><h4 style="color:#2f9e44">Valor: <code>orange</code></h4><p><b>Cómo</b> lo dejas. Cada par «propiedad: valor;» es una <b>declaración</b> y termina en <code>;</code>.</p></div>
+  </div>
+
+  <h3>3 formas de poner CSS</h3>
+  <div class="tw"><table>
+    <tr><th>Forma</th><th>Código</th><th>Cuándo</th></tr>
+    <tr><td><b>Externa</b> ⭐ (la buena)</td><td><code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code> en el head</td><td>Una sola hoja para todo el sitio: cambias un archivo y cambian todas las páginas</td></tr>
+    <tr><td>Interna</td><td><code>&lt;style&gt; p { … } &lt;/style&gt;</code> en el head</td><td>Solo para esa página</td></tr>
+    <tr><td>En línea</td><td><code>&lt;p style="color:red"&gt;</code></td><td>Un solo elemento (evítalo: mezcla contenido y estilo)</td></tr>
+  </table></div>
+  <p>También se puede traer una hoja desde otra con <code>@import url("otra.css");</code>.</p>
+
+  <h3>Selectores: elegir a quién aplicar el estilo</h3>
+  <div class="tw"><table>
+    <tr><th>Selector</th><th>Selecciona</th><th>En el HTML</th></tr>
+    <tr><td><code>p</code></td><td>todos los párrafos</td><td><code>&lt;p&gt;</code></td></tr>
+    <tr><td><code>.aviso</code></td><td>los que tienen esa <b>clase</b> (puede haber muchos)</td><td><code>&lt;p class="aviso"&gt;</code></td></tr>
+    <tr><td><code>p.aviso</code></td><td>solo los párrafos con esa clase</td><td></td></tr>
+    <tr><td><code>#footer</code></td><td>el que tiene ese <b>id</b> (solo puede haber <b>uno</b>)</td><td><code>&lt;div id="footer"&gt;</code></td></tr>
+    <tr><td><code>h1, h2</code></td><td>los dos a la vez (agrupar)</td><td></td></tr>
+    <tr><td><code>input[type="text"]</code></td><td>por atributo</td><td><code>&lt;input type="text"&gt;</code></td></tr>
+    <tr><td><code>*</code></td><td>todo</td><td></td></tr>
+  </table></div>
+  <h4>Descendiente (espacio) frente a hijo directo (&gt;)</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 600 190" width="600" role="img" aria-label="Diferencia entre #elixirs h2 y #elixirs > h2">
+      <g font-size="12.5" font-family="Consolas,monospace" text-anchor="middle">
+        <text x="150" y="16" font-weight="700" font-size="13">#elixirs h2</text>
+        <rect x="90" y="28" width="120" height="30" rx="6" style="fill:var(--c-lm)"/><text x="150" y="48" style="fill:#fff">div#elixirs</text>
+        <path class="ln" d="M150 58 V72 M80 72 H220 M80 72 V86 M220 72 V86"/>
+        <rect x="35" y="86" width="90" height="30" rx="6" style="fill:#d3f9d8;stroke:#2f9e44" stroke-width="2"/><text x="80" y="106" style="fill:#1b4d2b">h2 ✔</text>
+        <rect x="175" y="86" width="90" height="30" rx="6" class="bx"/><text x="220" y="106">div</text>
+        <path class="ln" d="M220 116 V132"/>
+        <rect x="175" y="132" width="90" height="30" rx="6" style="fill:#d3f9d8;stroke:#2f9e44" stroke-width="2"/><text x="220" y="152" style="fill:#1b4d2b">h2 ✔</text>
+        <text x="150" y="182" font-family="Segoe UI,sans-serif" font-size="12">todos los h2 de dentro, a cualquier profundidad</text>
+
+        <text x="450" y="16" font-weight="700" font-size="13">#elixirs &gt; h2</text>
+        <rect x="390" y="28" width="120" height="30" rx="6" style="fill:var(--c-lm)"/><text x="450" y="48" style="fill:#fff">div#elixirs</text>
+        <path class="ln" d="M450 58 V72 M380 72 H520 M380 72 V86 M520 72 V86"/>
+        <rect x="335" y="86" width="90" height="30" rx="6" style="fill:#d3f9d8;stroke:#2f9e44" stroke-width="2"/><text x="380" y="106" style="fill:#1b4d2b">h2 ✔</text>
+        <rect x="475" y="86" width="90" height="30" rx="6" class="bx"/><text x="520" y="106">div</text>
+        <path class="ln" d="M520 116 V132"/>
+        <rect x="475" y="132" width="90" height="30" rx="6" style="fill:#ffe3e3;stroke:#e03131" stroke-width="2"/><text x="520" y="152" style="fill:#7a1a1a">h2 ✘</text>
+        <text x="450" y="182" font-family="Segoe UI,sans-serif" font-size="12">solo los h2 que son hijos directos</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>Pseudoclases: estilos según el estado</h3>
+  <div class="tw"><table>
+    <tr><th>Pseudoclase</th><th>Cuándo se aplica</th></tr>
+    <tr><td><code>a:link</code> · <code>a:visited</code></td><td>enlace sin visitar · ya visitado</td></tr>
+    <tr><td><code>:hover</code></td><td>cuando pasas el ratón por encima</td></tr>
+    <tr><td><code>:focus</code></td><td>cuando está seleccionado (con el tabulador o al hacer clic en un campo)</td></tr>
+    <tr><td><code>:active</code></td><td>mientras mantienes pulsado el botón del ratón</td></tr>
+    <tr><td><code>tr:nth-child(odd)</code> / <code>(even)</code> / <code>(3n)</code></td><td>filas impares / pares / una de cada 3 (para tablas a rayas)</td></tr>
+    <tr><td><code>:required</code> · <code>:valid</code> · <code>:invalid</code></td><td>según el estado de un campo de formulario</td></tr>
+  </table></div>
+  <div class="box truco"><b class="t">El orden de los enlaces: «LoVe HAte»</b><code>:link</code> → <code>:visited</code> → <code>:hover</code> → <code>:focus</code> → <code>:active</code> (active siempre después de focus).</div>
+
+  <h3>Cuando dos reglas chocan: herencia, especificidad y cascada</h3>
+  <div class="grid">
+    <div class="card"><h4>🔽 Herencia</h4><p>Los hijos copian del padre muchas propiedades de texto (color, fuente, text-align). Si pones la fuente en <code>body</code>, la hereda toda la página. Las de caja (margin, border…) <b>no</b> se heredan.</p></div>
+    <div class="card"><h4>🎯 Especificidad</h4><p>Gana la regla <b>más concreta</b> (mira la escala de abajo).</p></div>
+    <div class="card"><h4>🌊 Cascada</h4><p>Si son igual de concretas, gana la <b>última</b> que se escribió. Con varias hojas de estilo, la que se enlaza la última.</p></div>
+  </div>
+  <figure class="svg">
+    <svg viewBox="0 0 600 110" width="600" role="img" aria-label="Escala de especificidad: etiqueta, clase, id y en línea">
+      <g font-size="12.5" text-anchor="middle">
+        <rect x="20" y="30" width="130" height="44" rx="8" style="fill:#e7f5ff;stroke:#1c7ed6"/><text x="85" y="50" font-weight="700" style="fill:#0b3a66">etiqueta</text><text x="85" y="66" font-family="Consolas,monospace" style="fill:#0b3a66">p</text>
+        <rect x="160" y="30" width="130" height="44" rx="8" style="fill:#d0ebff;stroke:#1c7ed6"/><text x="225" y="50" font-weight="700" style="fill:#0b3a66">clase o pseudoclase</text><text x="225" y="66" font-family="Consolas,monospace" style="fill:#0b3a66">.aviso  :hover</text>
+        <rect x="300" y="30" width="130" height="44" rx="8" style="fill:#74c0fc;stroke:#1c7ed6"/><text x="365" y="50" font-weight="700" style="fill:#0b3a66">id</text><text x="365" y="66" font-family="Consolas,monospace" style="fill:#0b3a66">#footer</text>
+        <rect x="440" y="30" width="140" height="44" rx="8" style="fill:#1c7ed6"/><text x="510" y="50" font-weight="700" style="fill:#fff">en línea</text><text x="510" y="66" font-family="Consolas,monospace" style="fill:#fff">style="…"</text>
+        <text x="20" y="20" text-anchor="start" style="fill:var(--muted)">menos fuerte</text><text x="580" y="20" text-anchor="end" style="fill:var(--muted)">más fuerte</text>
+        <text x="300" y="100" style="fill:var(--muted)">Ejemplo: p { color: blue } y .aviso { color: red } → &lt;p class="aviso"&gt; sale ROJO</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Clase o id para dar el mismo estilo a 5 párrafos?</summary><div>Clase: un id solo puede usarse una vez por página.</div></details>
+    <details><summary><code>p { color: blue }</code> y <code>.aviso { color: red }</code>. ¿De qué color sale <code>&lt;p class="aviso"&gt;</code>?</summary><div>Rojo: la clase es más concreta que la etiqueta.</div></details>
+    <details><summary>¿Qué selecciona <code>nav a</code>?</summary><div>Todos los enlaces que están dentro de un nav, a cualquier profundidad.</div></details>
+  </div>
+  <p class="fuente">Fuente: 7. Añadiendo estilo con CSS, 10. Construcción web avanzada</p>
+</section>
+
+<!-- ============ 7. FUENTES COLORES ============ -->
+<section class="tema" id="fuentes" data-unit="Temas 7–11 · CSS" data-short="7. Fuentes, colores y fondos">
+  <h2>7. Fuentes, colores, fondos, listas y tablas</h2>
+  <p class="sub">Tema 8 y 3.6 · El aspecto del texto</p>
+  <h3>Las letras</h3>
+<pre class="code"><span class="t">body</span> {
+  <span class="n">font-family</span>: Verdana, Helvetica, Arial, <span class="s">sans-serif</span>;  <span class="c">/* si no tiene la 1ª, prueba la 2ª... la última es genérica */</span>
+  <span class="n">font-size</span>: 16px;             <span class="c">/* tamaño: px · em · % · rem · small/medium/large */</span>
+  <span class="n">font-weight</span>: bold;           <span class="c">/* grosor: normal | bold | de 100 a 900 */</span>
+  <span class="n">font-style</span>: italic;          <span class="c">/* cursiva */</span>
+  <span class="n">line-height</span>: 1.6;            <span class="c">/* espacio entre líneas (1.6 = 1,6 veces el tamaño de la letra) */</span>
+  <span class="n">text-align</span>: center;         <span class="c">/* se hereda; no funciona en elementos en línea */</span>
+  <span class="n">text-decoration</span>: none;       <span class="c">/* quita el subrayado de los enlaces (o underline, line-through) */</span>
+  <span class="n">text-shadow</span>: 2px 2px 4px gray; <span class="c">/* sombra: x  y  desenfoque  color (x e y obligatorios) */</span>
+}</pre>
+  <div class="grid">
+    <div class="card"><h4 style="font-family:Georgia,'Times New Roman',serif;font-size:20px">Serif</h4><p>Con «remates» en las puntas de las letras: Times, Georgia. Clásica, de periódico.</p></div>
+    <div class="card"><h4 style="font-family:Arial,Verdana,sans-serif;font-size:20px">Sans-serif</h4><p>Sin remates: Arial, Verdana. Limpia y moderna; la más usada en pantallas.</p></div>
+    <div class="card"><h4 style="font-family:Consolas,'Courier New',monospace;font-size:20px">Monospace</h4><p>Todas las letras ocupan lo mismo: Courier. Para código.</p></div>
+    <div class="card"><h4 style="font-family:'Comic Sans MS',cursive;font-size:20px">Cursive / Fantasy</h4><p>Decorativas. Úsalas poco.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Unidad</th><th>Qué significa</th><th>Ejemplo</th></tr>
+    <tr><td><b>px</b></td><td>Píxeles: tamaño fijo</td><td><code>16px</code></td></tr>
+    <tr><td><b>em</b></td><td>Relativo al tamaño de letra del <b>padre</b>: 1.5em = una vez y media</td><td>si el padre mide 16px, <code>1.5em</code> = 24px</td></tr>
+    <tr><td><b>%</b></td><td>Porcentaje del padre</td><td><code>150%</code> = 1.5em</td></tr>
+    <tr><td><b>rem</b></td><td>Relativo al tamaño de la raíz (<code>html</code>), no del padre</td><td><code>2rem</code> = 32px si html mide 16px</td></tr>
+  </table></div>
+  <p><b>Fuentes propias:</b> <code>@font-face { font-family:"Mía"; src:url(mia.woff); }</code> o Google Fonts con un <code>&lt;link&gt;</code> o <code>@import</code>.</p>
+  <p><b>Sombra en vivo:</b> <span style="font-size:22px;font-weight:700;text-shadow:3px 3px 4px rgba(174,62,201,.6)">Texto con text-shadow</span> → <code>text-shadow: 3px 3px 4px</code> + un color.</p>
+
+  <h3>Los colores</h3>
+  <div class="tw"><table>
+    <tr><th>Forma</th><th>Ejemplo</th><th>Muestra</th></tr>
+    <tr><td>Por su nombre</td><td><code>maroon</code></td><td><span style="background:maroon;padding:2px 22px;border-radius:4px"></span></td></tr>
+    <tr><td>Hexadecimal #RRGGBB (rojo, verde, azul de 00 a FF)</td><td><code>#007e7e</code> · <code>#f00</code> (abreviado)</td><td><span style="background:#007e7e;padding:2px 22px;border-radius:4px"></span></td></tr>
+    <tr><td>rgb (cada color de 0 a 255)</td><td><code>rgb(255, 165, 0)</code></td><td><span style="background:rgb(255,165,0);padding:2px 22px;border-radius:4px"></span></td></tr>
+    <tr><td>rgba (+ transparencia de 0 a 1)</td><td><code>rgba(255, 255, 0, 0.5)</code></td><td><span style="background:rgba(255,255,0,.5);padding:2px 22px;border-radius:4px"></span></td></tr>
+    <tr><td>hsl (tono 0–360, saturación, luz)</td><td><code>hsl(280, 60%, 50%)</code></td><td><span style="background:hsl(280,60%,50%);padding:2px 22px;border-radius:4px"></span></td></tr>
+  </table></div>
+  <div class="box truco"><b class="t">Cómo leer un color en hexadecimal</b><code>#FF0000</code> = rojo a tope, verde 0, azul 0 → <b>rojo</b>. <code>#000000</code> = todo apagado → <b>negro</b>. <code>#FFFFFF</code> = todo encendido → <b>blanco</b>. Mezclar luces: rojo + verde = amarillo (<code>#FFFF00</code>).</div>
+  <p><code>opacity: 0.5</code> hace transparente <b>todo</b> el elemento (también el texto). Con <code>rgba</code> solo es transparente ese color.</p>
+
+  <h3>Fondos</h3>
+<pre class="code"><span class="n">background-image</span>: url("fondo.gif");   <span class="c">/* una imagen de fondo */</span>
+<span class="n">background-repeat</span>: no-repeat;       <span class="c">/* que no se repita (repeat | repeat-x | repeat-y) */</span>
+<span class="n">background-position</span>: top left;     <span class="c">/* dónde: palabras, % o px (x y) */</span>
+<span class="n">background-size</span>: cover;            <span class="c">/* que cubra todo el elemento */</span>
+<span class="n">background</span>: #fff url(f.gif) no-repeat top left;   <span class="c">/* todo junto (el orden da igual) */</span></pre>
+
+  <h3>Listas y tablas con CSS</h3>
+  <div class="grid">
+    <div class="card"><h4>Listas</h4><p><code>list-style-type</code>: none (sin viñeta), disc, square, decimal, upper-alpha (A, B, C), lower-roman (i, ii, iii)…<br><code>list-style-image: url(...)</code> → tu propia viñeta.<br><code>list-style-position</code>: inside / outside.</p></div>
+    <div class="card"><h4>Tablas</h4><p><code>border-collapse: collapse</code> → un solo borde entre celdas (ignora border-spacing).<br><code>border-spacing: 10px 30px</code> → separación entre celdas (las celdas no tienen margin).<br><code>caption-side: bottom</code> · <code>vertical-align</code>.</p></div>
+  </div>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué color es <code>#00FF00</code>?</summary><div>Verde puro (rojo 0, verde al máximo, azul 0).</div></details>
+    <details><summary>El padre tiene font-size 20px. ¿Cuánto mide <code>2em</code> en el hijo?</summary><div>40px.</div></details>
+    <details><summary>¿Por qué se pone una familia genérica al final de font-family?</summary><div>Por si el ordenador no tiene ninguna de las fuentes anteriores: usará una de ese tipo.</div></details>
+  </div>
+  <p class="fuente">Fuente: 8. Estilos con fuentes y colores, 3.6 HTML 5 y CSS de estructuras</p>
+</section>
+
+<!-- ============ 8. CAJA ============ -->
+<section class="tema" id="caja" data-unit="Temas 7–11 · CSS" data-short="8. Modelo de caja y media queries">
+  <h2>8. El modelo de caja, display y media queries</h2>
+  <p class="sub">Temas 9 y 10 · Para CSS, todo elemento es una caja</p>
+  <div class="box idea"><b class="t">En una frase</b>CSS trata cada elemento (un párrafo, un título, una imagen…) como una <b>caja</b> con 4 capas: el <b>contenido</b>, el <b>relleno</b> (padding), el <b>borde</b> (border) y el <b>margen</b> (margin).</div>
+  <div class="box analog">Piensa en un <b>cuadro colgado en la pared</b>: el dibujo es el contenido, el paspartú blanco es el padding, el marco de madera es el border y el espacio hasta el siguiente cuadro es el margin.</div>
+  <div class="box3d">
+    <div class="m">margin (transparente, separa de otros elementos)
+      <div class="b">border (borde: grosor, estilo, color)
+        <div class="p">padding (relleno; se ve el color de fondo)
+          <div class="c">contenido (width × height)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>¿Cuánto ocupa de ancho en total?</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 620 130" width="620" role="img" aria-label="Ancho total: margen, borde, relleno, contenido, relleno, borde y margen">
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="30" width="60" height="50" style="fill:#fff3bf;stroke:#e0a100"/><text x="40" y="60" style="fill:#5c4400">45</text>
+        <rect x="70" y="30" width="12" height="50" style="fill:#495057"/>
+        <rect x="82" y="30" width="50" height="50" style="fill:#d0ebff"/><text x="107" y="60" style="fill:#1864ab">35</text>
+        <rect x="132" y="30" width="356" height="50" style="fill:#fff;stroke:#1c7ed6" stroke-width="2"/><text x="310" y="60" font-weight="700" style="fill:#1d2330">contenido (width) = 400</text>
+        <rect x="488" y="30" width="50" height="50" style="fill:#d0ebff"/><text x="513" y="60" style="fill:#1864ab">35</text>
+        <rect x="538" y="30" width="12" height="50" style="fill:#495057"/>
+        <rect x="550" y="30" width="60" height="50" style="fill:#fff3bf;stroke:#e0a100"/><text x="580" y="60" style="fill:#5c4400">45</text>
+        <text x="40" y="22">margin</text><text x="76" y="98" font-size="10.5">border 3</text><text x="107" y="22">padding</text><text x="513" y="22">padding</text><text x="544" y="98" font-size="10.5">border 3</text><text x="580" y="22">margin</text>
+        <text x="310" y="122" font-weight="700" style="fill:var(--c-lm)">45 + 3 + 35 + 400 + 35 + 3 + 45 = 566 px</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="box truco"><b class="t">Fórmula (con box-sizing: content-box, la que hay por defecto)</b>
+    <code>ancho total = width + 2 × padding + 2 × border + 2 × margin</code><br>
+    Con <code>box-sizing: border-box</code>, el width <b>ya incluye</b> el padding y el borde (el margen nunca se incluye). Así es más fácil cuadrar medidas.</div>
+
+  <h3>Atajos: escribir los 4 lados de una vez</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 560 160" width="560" role="img" aria-label="Orden de los lados: arriba, derecha, abajo, izquierda, como las agujas del reloj">
+      <defs><marker id="l-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--c-lm)"/></marker></defs>
+      <rect x="70" y="40" width="120" height="80" rx="6" class="bx"/>
+      <g font-size="13" font-weight="700" text-anchor="middle">
+        <text x="130" y="30">① arriba</text><text x="226" y="85">② derecha</text><text x="130" y="140">③ abajo</text><text x="34" y="85">④ izq.</text>
+      </g>
+      <path d="M150 52 A40 40 0 0 1 176 84 M176 92 A40 40 0 0 1 140 116 M120 116 A40 40 0 0 1 84 92 M84 82 A40 40 0 0 1 112 52" fill="none" style="stroke:var(--c-lm)" stroke-width="2" marker-end="url(#l-c)"/>
+      <g font-size="13" font-family="Consolas,monospace">
+        <text x="290" y="40">margin: 10px;</text><text x="290" y="56" font-family="Segoe UI,sans-serif" font-size="11.5" style="fill:var(--muted)">los 4 lados</text>
+        <text x="290" y="82">margin: 10px 20px;</text><text x="290" y="98" font-family="Segoe UI,sans-serif" font-size="11.5" style="fill:var(--muted)">arriba-abajo · izquierda-derecha</text>
+        <text x="290" y="124">margin: 1px 2px 3px 4px;</text><text x="290" y="140" font-family="Segoe UI,sans-serif" font-size="11.5" style="fill:var(--muted)">como las agujas del reloj, desde arriba</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Escribes</th><th>Significa</th></tr>
+    <tr><td><code>margin: 10px 20px 30px;</code></td><td>arriba · los dos lados · abajo</td></tr>
+    <tr><td><code>border: 2px dotted green;</code></td><td>grosor, estilo y color. Estilos: solid, dashed, dotted, double, groove, ridge, inset, outset</td></tr>
+    <tr><td><code>font: italic bold 1em/1.6 Georgia, serif;</code></td><td>estilo, grosor, tamaño/interlineado y familia</td></tr>
+    <tr><td><code>margin: 0 auto;</code></td><td>centrar una caja que tiene width</td></tr>
+  </table></div>
+  <div class="box truco">El color de fondo se ve detrás del contenido y del padding, pero <b>no</b> en el margen. Mejor no fijar <code>height</code>: si el texto crece, se saldría de la caja.</div>
+
+  <h3>display: cambiar cómo se comporta una caja</h3>
+  <div class="tw"><table>
+    <tr><th>Valor</th><th>Comportamiento</th></tr>
+    <tr><td><code>block</code></td><td>Como un bloque: ocupa todo el ancho (útil en enlaces e imágenes)</td></tr>
+    <tr><td><code>inline</code></td><td>En línea. <code>li { display:inline }</code> + <code>list-style:none</code> = un <b>menú horizontal</b></td></tr>
+    <tr><td><code>inline-block</code></td><td>En línea, pero se le puede dar width y height</td></tr>
+    <tr><td><code>none</code></td><td>Desaparece y no ocupa sitio</td></tr>
+    <tr><td><code>flex</code> · <code>grid</code> · <code>table</code></td><td>Para colocar cajas (siguiente tema)</td></tr>
+  </table></div>
+  <div class="box ojo">El PDF habla de «display: hidden», pero lo correcto es <code>visibility: hidden</code>: el elemento se oculta y su hueco se queda.</div>
+
+  <h3>Media queries: que la web se adapte al móvil</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 150" width="600" role="img" aria-label="La misma web en móvil con una columna, en tablet con dos y en ordenador con tres">
+      <g font-size="12" text-anchor="middle">
+        <rect x="30" y="10" width="80" height="120" rx="10" fill="none" style="stroke:var(--text)" stroke-width="2"/>
+        <rect x="40" y="22" width="60" height="16" rx="2" style="fill:var(--c-lm)"/><rect x="40" y="44" width="60" height="22" rx="2" class="bx"/><rect x="40" y="72" width="60" height="22" rx="2" class="bx"/><rect x="40" y="100" width="60" height="22" rx="2" class="bx"/>
+        <text x="70" y="146">📱 &lt; 480px: 1 columna</text>
+        <rect x="170" y="20" width="150" height="110" rx="10" fill="none" style="stroke:var(--text)" stroke-width="2"/>
+        <rect x="182" y="32" width="126" height="16" rx="2" style="fill:var(--c-lm)"/><rect x="182" y="54" width="60" height="30" rx="2" class="bx"/><rect x="248" y="54" width="60" height="30" rx="2" class="bx"/><rect x="182" y="90" width="60" height="30" rx="2" class="bx"/>
+        <text x="245" y="146">tablet: 2 columnas</text>
+        <rect x="370" y="10" width="210" height="120" rx="6" fill="none" style="stroke:var(--text)" stroke-width="2"/>
+        <rect x="382" y="22" width="186" height="16" rx="2" style="fill:var(--c-lm)"/><rect x="382" y="44" width="58" height="74" rx="2" class="bx"/><rect x="446" y="44" width="58" height="74" rx="2" class="bx"/><rect x="510" y="44" width="58" height="74" rx="2" class="bx"/>
+        <text x="475" y="146">💻 ordenador: 3 columnas</text>
+      </g>
+    </svg>
+    <figcaption>El mismo HTML: el CSS cambia según el ancho de la pantalla</figcaption>
+  </figure>
+<pre class="code"><span class="c">/* 1. En el HTML (imprescindible para que el móvil no "aleje" la página) */</span>
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+<span class="c">/* 2. Una hoja solo para pantallas pequeñas */</span>
+&lt;link rel="stylesheet" href="movil.css" media="screen and (max-width: 480px)"&gt;
+
+<span class="c">/* 3. O dentro del CSS: "si la pantalla mide 480px o menos, aplica esto" */</span>
+<span class="k">@media</span> screen <span class="k">and</span> (max-width: 480px) {
+    <span class="t">.garantia</span> { <span class="n">margin</span>: 0; <span class="n">padding</span>: 0; <span class="n">border</span>: 2px dotted green; <span class="n">background-image</span>: none; }
+}
+<span class="k">@media</span> print { <span class="t">nav</span> { <span class="n">display</span>: none; } }    <span class="c">/* al imprimir, oculta el menú */</span></pre>
+  <p>Tipos de medio: <code>screen</code> (pantalla), <code>print</code> (impresora), <code>speech</code> (lectores de voz), <code>all</code> · operadores: <code>and</code>, <code>not</code>, <code>only</code> · condiciones: <code>min-width</code> (a partir de ese ancho), <code>max-width</code> (hasta ese ancho) y <code>orientation</code> (landscape = horizontal, portrait = vertical). Miden la <b>ventana del navegador</b> (viewport), no la pantalla física.</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary><code>width:300px; padding:10px; border:1px; margin:20px</code>: ¿ancho total?</summary><div>300 + 20 + 2 + 40 = 362 px.</div></details>
+    <details><summary><code>padding: 5px 10px</code>: ¿cuánto vale el padding izquierdo?</summary><div>10px (el segundo valor es para los dos lados).</div></details>
+    <details><summary>¿Qué diferencia hay entre min-width y max-width?</summary><div>min-width se aplica desde ese ancho hacia arriba; max-width, desde ese ancho hacia abajo.</div></details>
+  </div>
+  <p class="fuente">Fuente: 9. El modelo de caja - media queries, 10. Construcción web avanzada, Etiqueta meta viewport (desarrolloweb.com)</p>
+</section>
+
+<!-- ============ 9. MAQUETACIÓN ============ -->
+<section class="tema" id="maquetacion" data-unit="Temas 7–11 · CSS" data-short="9. Maquetación: float, position, flex, grid">
+  <h2>9. Maquetación: float, position, flex y grid</h2>
+  <p class="sub">Tema 11 · Colocar las cajas donde tú quieres</p>
+  <div class="box idea"><b class="t">En una frase</b><b>Maquetar</b> es decidir dónde va cada bloque de la página: la cabecera arriba, el menú a un lado, el contenido en el centro… Por defecto las cajas se colocan una debajo de otra; con CSS las mueves.</div>
+  <h3>Tipos de diseño según el ancho</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 140" width="600" role="img" aria-label="Diseño líquido, congelado y gelatina">
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="10" width="180" height="100" rx="6" fill="none" style="stroke:var(--text)" stroke-width="2"/><rect x="18" y="20" width="164" height="82" rx="3" class="bx"/><text x="100" y="66">se estira 100%</text>
+        <text x="100" y="128" font-weight="700">💧 Líquido (anchos en %)</text>
+        <rect x="210" y="10" width="180" height="100" rx="6" fill="none" style="stroke:var(--text)" stroke-width="2"/><rect x="218" y="20" width="100" height="82" rx="3" class="bx"/><text x="268" y="66">fijo</text><text x="355" y="66" style="fill:var(--muted)">vacío</text>
+        <text x="300" y="128" font-weight="700">🧊 Congelado (px, a la izquierda)</text>
+        <rect x="410" y="10" width="180" height="100" rx="6" fill="none" style="stroke:var(--text)" stroke-width="2"/><rect x="450" y="20" width="100" height="82" rx="3" class="bx"/><text x="500" y="66">fijo</text>
+        <text x="500" y="128" font-weight="700">🍮 Gelatina (fijo y centrado)</text>
+      </g>
+    </svg>
+  </figure>
+  <p>La gelatina se consigue con <code>margin: 0 auto</code>: los márgenes de los lados crecen igual por los dos lados.</p>
+
+  <h3>float y clear (el método clásico)</h3>
+  <div class="demo">
+    <div><div class="lbl">Código</div>
+<pre class="code"><span class="t">.foto</span> { <span class="n">float</span>: right; }
+<span class="t">footer</span> { <span class="n">clear</span>: both; }</pre></div>
+    <div><div class="lbl">Cómo se ve</div>
+      <div class="vista" style="font-family:'Segoe UI',sans-serif;font-size:13px;overflow:hidden">
+        <div style="float:right;width:70px;height:56px;margin:0 0 6px 10px;background:#ae3ec9;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:4px">.foto</div>
+        El texto rodea a la caja que flota a la derecha, como en las revistas. El texto sigue y sigue alrededor de la foto.
+        <div style="clear:both;margin-top:6px;background:#dee2e6;padding:4px 8px;border-radius:4px">footer con clear: debajo de todo</div>
+      </div></div>
+  </div>
+  <p><code>float</code> saca una caja del flujo normal y la pega a un lado; el resto del contenido la rodea. <code>clear: both</code> obliga a un elemento a colocarse <b>debajo</b> de las cajas flotantes.</p>
+
+  <h3>position: mover una caja</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 620 170" width="620" role="img" aria-label="Los cuatro valores de position">
+      <g font-size="11.5" text-anchor="middle">
+        <g><rect x="10" y="10" width="140" height="120" rx="6" fill="none" style="stroke:var(--muted)"/><rect x="25" y="22" width="110" height="20" class="bx"/><rect x="25" y="48" width="110" height="20" style="fill:#f3d9fa;stroke:#ae3ec9" stroke-width="2"/><rect x="25" y="74" width="110" height="20" class="bx"/><text x="80" y="150" font-weight="700">static</text><text x="80" y="164">en su sitio normal</text></g>
+        <g><rect x="165" y="10" width="140" height="120" rx="6" fill="none" style="stroke:var(--muted)"/><rect x="180" y="22" width="110" height="20" class="bx"/><rect x="180" y="48" width="110" height="20" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/><rect x="200" y="58" width="110" height="20" style="fill:#f3d9fa;stroke:#ae3ec9" stroke-width="2"/><rect x="180" y="84" width="110" height="20" class="bx"/><text x="235" y="150" font-weight="700">relative</text><text x="235" y="164">se mueve, deja su hueco</text></g>
+        <g><rect x="320" y="10" width="140" height="120" rx="6" fill="none" style="stroke:var(--muted)"/><rect x="335" y="22" width="110" height="20" class="bx"/><rect x="335" y="48" width="110" height="20" class="bx"/><rect x="395" y="96" width="58" height="26" style="fill:#f3d9fa;stroke:#ae3ec9" stroke-width="2"/><text x="390" y="150" font-weight="700">absolute</text><text x="390" y="164">sin hueco, en el padre</text></g>
+        <g><rect x="475" y="10" width="140" height="120" rx="6" fill="none" style="stroke:var(--text)" stroke-width="2"/><rect x="490" y="22" width="110" height="20" class="bx"/><rect x="490" y="48" width="110" height="20" class="bx"/><rect x="560" y="100" width="46" height="22" rx="11" style="fill:#ae3ec9"/><text x="583" y="115" style="fill:#fff">⬆</text><text x="545" y="150" font-weight="700">fixed</text><text x="545" y="164">pegado a la pantalla</text></g>
+      </g>
+    </svg>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Valor</th><th>Se coloca respecto a…</th><th>¿Deja su hueco?</th></tr>
+    <tr><td><code>static</code></td><td>Su sitio normal (es el valor por defecto; ignora top y left)</td><td>Sí</td></tr>
+    <tr><td><code>relative</code></td><td>Donde estaría normalmente</td><td>Sí</td></tr>
+    <tr><td><code>absolute</code></td><td>El primer antepasado que tenga position (si no hay, la página)</td><td>No</td></tr>
+    <tr><td><code>fixed</code></td><td>La ventana: no se mueve al hacer scroll (botón de «volver arriba»)</td><td>No</td></tr>
+  </table></div>
+  <p>Con <code>top</code>, <code>right</code>, <code>bottom</code> y <code>left</code> lo mueves. <code>z-index</code>: si dos cajas se tapan, la de número mayor queda <b>encima</b> (solo funciona con position).</p>
+
+  <h3>Flexbox: colocar en una fila o en una columna</h3>
+  <div class="box analog">Flexbox es como colocar libros en una <b>estantería</b>: decides si van en fila o en columna, si se juntan a un lado, se centran o se reparten el espacio.</div>
+<pre class="code"><span class="t">.contenedor</span> {                     <span class="c">/* se pone en el PADRE */</span>
+  <span class="n">display</span>: flex;
+  <span class="n">flex-direction</span>: row;            <span class="c">/* row (fila) | row-reverse | column | column-reverse */</span>
+  <span class="n">flex-wrap</span>: wrap;                <span class="c">/* si no caben, pasan a otra línea (por defecto: nowrap) */</span>
+  <span class="n">justify-content</span>: space-between; <span class="c">/* reparto en la dirección principal */</span>
+  <span class="n">align-items</span>: center;           <span class="c">/* colocación en la otra dirección */</span>
+  <span class="n">gap</span>: 10px;                      <span class="c">/* separación entre hijos */</span>
+}
+<span class="t">.item</span>        { <span class="n">flex</span>: 1; }       <span class="c">/* se reparten el espacio que sobra */</span>
+<span class="t">p.primero</span>    { <span class="n">order</span>: -1; }     <span class="c">/* cambia el orden en pantalla (menor = antes) */</span></pre>
+  <div class="card">
+    <h4>🕹️ Prueba flexbox: pulsa los botones</h4>
+    <div class="pgctl" data-prop="flexDirection"><b style="align-self:center;font-size:13px">direction:</b><button class="on">row</button><button>column</button><button>row-reverse</button></div>
+    <div class="pgctl" data-prop="justifyContent"><b style="align-self:center;font-size:13px">justify-content:</b><button class="on">flex-start</button><button>center</button><button>flex-end</button><button>space-between</button><button>space-around</button></div>
+    <div class="pgctl" data-prop="alignItems"><b style="align-self:center;font-size:13px">align-items:</b><button class="on">stretch</button><button>flex-start</button><button>center</button><button>flex-end</button></div>
+    <div class="pg" id="pg"><div>1</div><div style="padding:18px 14px">2</div><div>3</div></div>
+    <p class="muted" id="pgcode" style="font-family:Consolas,monospace;font-size:13px;margin:8px 0 0"></p>
+  </div>
+
+  <h3>Grid: colocar en filas y columnas a la vez</h3>
+  <div class="box analog">Grid es como dibujar una <b>cuadrícula</b> en la página (como un tablero) y decir en qué casillas va cada caja. Una caja puede ocupar varias casillas.</div>
+  <div class="demo">
+    <div><div class="lbl">Código</div>
+<pre class="code"><span class="t">.rejilla</span> {
+  <span class="n">display</span>: grid;
+  <span class="n">grid-template-columns</span>: 1fr 2fr 1fr;
+  <span class="n">gap</span>: 6px;
+}
+<span class="t">.cab</span> { <span class="n">grid-column</span>: 1 / 4; }  <span class="c">/* de la línea 1 a la 4 */</span>
+<span class="t">.pie</span> { <span class="n">grid-column</span>: span 3; } <span class="c">/* ocupa 3 columnas */</span></pre></div>
+    <div><div class="lbl">Cómo se ve</div>
+      <div class="vista" style="font-family:'Segoe UI',sans-serif;font-size:13px">
+        <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:6px;text-align:center;color:#fff;font-weight:700">
+          <div style="grid-column:1 / 4;background:#ae3ec9;padding:8px;border-radius:4px">.cab (1 / 4)</div>
+          <div style="background:#1c7ed6;padding:16px 4px;border-radius:4px">1fr</div><div style="background:#2f9e44;padding:16px 4px;border-radius:4px">2fr (el doble)</div><div style="background:#1c7ed6;padding:16px 4px;border-radius:4px">1fr</div>
+          <div style="grid-column:span 3;background:#495057;padding:8px;border-radius:4px">.pie (span 3)</div>
+        </div></div></div>
+  </div>
+<pre class="code"><span class="n">grid-template-columns</span>: repeat(3, 1fr);              <span class="c">/* 3 columnas iguales */</span>
+<span class="n">grid-template-columns</span>: repeat(2, minmax(100px, 300px)); <span class="c">/* entre 100 y 300px cada una */</span>
+<span class="n">grid-template-rows</span>: 50px auto;                     <span class="c">/* alto de las filas */</span>
+<span class="n">grid-auto-rows</span>: 100px;                             <span class="c">/* alto de TODAS las filas que se vayan creando */</span>
+<span class="t">.lateral</span> { <span class="n">grid-row</span>: 1 / 3; }                      <span class="c">/* = grid-row-start: 1; grid-row-end: 3; */</span></pre>
+  <div class="box truco"><b class="t">¿Flex o grid?</b><b>Flex</b> para colocar cosas en <b>una</b> fila o columna (un menú, tarjetas en línea). <b>Grid</b> para la estructura completa de la página, en filas y columnas (cabecera, lateral, contenido, pie). Se pueden combinar. La unidad <b>fr</b> significa «una parte del espacio libre».</div>
+  <div class="box info"><b>Menú horizontal con una lista</b> (ejercicio típico): <code>ul { list-style:none; display:flex; gap:10px }</code> y <code>a { text-decoration:none; padding:8px 14px }</code> + <code>a:hover { background:… }</code>.</div>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué position usarías para un botón de «volver arriba» que se ve siempre?</summary><div>fixed.</div></details>
+    <details><summary><code>grid-column: 2 / span 2</code>: ¿qué columnas ocupa?</summary><div>La 2 y la 3 (empieza en la línea 2 y abarca 2 columnas).</div></details>
+    <details><summary>¿Para qué sirve <code>clear: both</code>?</summary><div>Para que un elemento se coloque debajo de las cajas flotantes, sin ninguna a sus lados.</div></details>
+    <details><summary>Con <code>grid-template-columns: 1fr 3fr</code>, ¿qué parte del ancho ocupa la segunda columna?</summary><div>3 de cada 4 partes: el 75 %.</div></details>
+  </div>
+  <p class="fuente">Fuente: 11. Diseño y posicionamiento.pdf, Menú horizontal o vertical (aprenderaprogramar.com)</p>
+</section>
+
+</main>
+<script src="../assets/app.js"></script>
+<script>
+// Mini laboratorio de flexbox
+(function () {
+  var pg = document.getElementById("pg"), code = document.getElementById("pgcode");
+  var state = { flexDirection: "row", justifyContent: "flex-start", alignItems: "stretch" };
+  function render() {
+    for (var k in state) pg.style[k] = state[k];
+    code.textContent = "display:flex; flex-direction:" + state.flexDirection + "; justify-content:" + state.justifyContent + "; align-items:" + state.alignItems + ";";
+  }
+  document.querySelectorAll(".pgctl").forEach(function (row) {
+    row.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      row.querySelectorAll("button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on"); state[row.getAttribute("data-prop")] = b.textContent; render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

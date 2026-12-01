@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas Informáticos · Resumen</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+/* ---- test interactivo (cuestionarios de repaso) ---- */
+.tq-bar { position: sticky; top: 57px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0; margin: 10px 0; background: var(--panel); border-bottom: 1px solid var(--line); }
+.tq-bar button { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.tq-bar button:hover { border-color: var(--subj); }
+.tq-bar button.on { background: var(--subj); color: #fff; border-color: var(--subj); }
+.tq-score { margin-left: auto; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.tq { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 14px 0; background: var(--bg); }
+.tq.hide { display: none; }
+.tq .qh { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.tq .qt { font-weight: 600; margin-bottom: 8px; }
+.tq .op { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 8px; padding: 8px 12px; margin: 6px 0; font: inherit; font-size: 14.5px; cursor: pointer; }
+.tq .op:hover:not(:disabled) { border-color: var(--subj); }
+.tq .op:disabled { cursor: default; }
+.tq .op .l { font-weight: 700; margin-right: 6px; color: var(--muted); }
+.tq .op.ok { background: var(--idea); border-color: var(--idea-b); font-weight: 600; }
+.tq .op.mal { background: var(--ojo); border-color: var(--ojo-b); }
+.tq .fb { margin-top: 10px; font-size: 14.5px; padding: 10px 12px; border-radius: 8px; background: var(--panel); border-left: 4px solid var(--subj); }
+.tq .fb p { margin: 0 0 4px; } .tq .fb p:last-child { margin: 0; }
+/* las direcciones IPv6 son muy largas: que puedan partirse en el móvil */
+#ipv6 code, #ipv6 summary, .tq .qt, .tq .op, .tq .fb { overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .tq-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tq-bar button { flex: none; white-space: nowrap; }
+  .tq-score { order: -1; margin: 0 4px 0 0; }
+}
+/* ---- práctica de IP y subredes ---- */
+.ipx-modos { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.ipx-modos button { border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.ipx-modos button:hover { border-color: var(--subj); }
+.ipx-modos button.on { background: var(--subj); color: #fff; border-color: var(--subj); }
+#ipx { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: var(--bg); }
+.ipx-enun { margin: 0 0 12px; font-size: 15.5px; }
+.ipx-f { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.ipx-f label { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; font-weight: 600; min-width: 0; }
+.ipx-f input, .ipx-f select { padding: 8px; border-radius: 8px; border: 2px solid var(--line); background: var(--panel); color: var(--text); font: 15px Consolas, "Cascadia Code", monospace; min-width: 0; width: 100%; }
+.ipx-f label.ok input, .ipx-f label.ok select { border-color: var(--idea-b); background: var(--idea); }
+.ipx-f label.mal input, .ipx-f label.mal select { border-color: var(--ojo-b); background: var(--ojo); }
+.ipx-f small { font-weight: 400; color: var(--muted); font-family: Consolas, monospace; overflow-wrap: anywhere; min-height: 1em; }
+.ipx-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ipx-res { margin-top: 10px; font-weight: 600; }
+.ipx-res:empty { display: none; }
+.ipx-pasos { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--panel); border-left: 4px solid var(--subj); font-size: 14.5px; line-height: 1.7; overflow-wrap: anywhere; }
+.ipx-pasos[hidden] { display: none; }
+</style>
+</head>
+<body data-subj="si">
+<main>
+
+<div class="hero">
+  <h1>🖥️ Sistemas Informáticos</h1>
+  <p>Hardware del ordenador, redes locales, direcciones IP y sistemas operativos. Lo más preguntado: <b>calcular redes IP</b>, <b>tablas de encaminamiento</b> e <b>identificar componentes de una placa base</b>.</p>
+  <div class="chips"><span>U1 · Arquitectura y componentes</span><span>U2 · Redes locales</span><span>U3 · Sistemas operativos</span></div>
+</div>
+
+<!-- ============ Test del tema 1 (cuestionario de repaso) ============ -->
+<section class="tema" id="test-u1" data-unit="🎯 Examen del 1/12" data-short="🎯 Test del tema 1">
+  <h2>🎯 Test del tema 1 · Arquitectura y componentes</h2>
+  <p class="sub">Las 50 preguntas del cuestionario de repaso del profesor, con la solución y un «💬 Por qué» corto en cada una</p>
+
+  <div class="box idea"><b class="t">Cómo usarlo</b>Lee la pregunta y <b>piensa la respuesta antes de pulsar</b>. Al pulsar ves si has acertado, por qué y a qué parte del resumen volver. Las respuestas salen <b>en otro orden cada vez</b>, para que te aprendas la idea y no la letra.</div>
+  <div class="box ojo"><b class="t">Pista para el examen</b>El cuestionario es todo <b>teoría tipo test</b>, con mucho detalle (sufijos de Intel, tipos de panel, conectores de la fuente…). La única «cuenta» es pasar de bits a bytes. Las trampas típicas: una respuesta casi correcta con una palabra cambiada («nunca», «siempre», «solo»).</div>
+
+  <div class="tq-bar" id="tq1-bar"></div>
+  <div id="tq1"></div>
+
+  <p class="fuente">Fuente: Cuestionario tema 1.txt (respuestas marcadas por ti) · U1 de Sistemas Informáticos</p>
+</section>
+
+<!-- ============ Test del tema 2 (cuestionario de repaso) ============ -->
+<section class="tema" id="test-u2" data-unit="🎯 Examen del 1/12" data-short="🎯 Test del tema 2">
+  <h2>🎯 Test del tema 2 · Redes locales</h2>
+  <p class="sub">Las 40 preguntas del cuestionario de repaso. El cuestionario no mostraba las soluciones: las he resuelto y comprobado una a una en el PDF de la U2</p>
+
+  <div class="box idea"><b class="t">Cómo usarlo</b>Igual que el del tema 1: <b>piensa antes de pulsar</b>, lee el «💬 Por qué» de las que falles y luego pulsa <b>🔁 Repetir las falladas</b>.</div>
+  <div class="box ojo"><b class="t">Pista para el examen</b>Este cuestionario también es <b>teoría tipo test</b>: no pide calcular subredes ni hacer tablas de encaminamiento. Pero esos ejercicios son el núcleo del tema (<a href="#ip">direcciones IP</a> y <a href="#rutas">encaminamiento</a>), así que <b>practícalos aparte</b> aunque aquí no salgan.</div>
+  <div class="box info"><b class="t">Errata del PDF</b>En la página 10 pone «Wifi 6 o 802.11<b>ac</b>». Lo correcto es <b>802.11ax</b>: 802.11ac es el WiFi 5.</div>
+
+  <div class="tq-bar" id="tq2-bar"></div>
+  <div id="tq2"></div>
+
+  <p class="fuente">Fuente: Cuestionario tema 2.txt · respuestas comprobadas en «U2 - Tipos y arquitectura de redes locales.pdf»</p>
+</section>
+
+<!-- ============ Test del tema 3 (cuestionario de repaso) ============ -->
+<section class="tema" id="test-u3" data-unit="🎯 Examen del 1/12" data-short="🎯 Test del tema 3">
+  <h2>🎯 Test del tema 3 · Sistemas operativos</h2>
+  <p class="sub">Las 40 preguntas del cuestionario de repaso, con tus respuestas marcadas y comprobadas en el PDF de la U3</p>
+
+  <div class="box idea"><b class="t">Cómo usarlo</b>Igual que los otros dos: <b>piensa antes de pulsar</b>, lee el «💬 Por qué» de las que falles y luego pulsa <b>🔁 Repetir las falladas</b>.</div>
+  <div class="box ojo"><b class="t">Pista para el examen</b>Casi un cuarto del cuestionario son <b>comandos</b> (<code>ls -l</code>, <code>cp -r</code>, <code>mv</code>, <code>mkdir</code>, <code>man</code>, <code>apt</code>…) y comodines. Apréndete la <a href="#so">tabla de comandos Windows vs Linux</a> del resumen: es lo más fácil de preguntar.</div>
+  <div class="box info"><b class="t">Errata del PDF</b>En la página 17 pone <code>mv -r</code> para mover directorios. En Linux, <code>mv</code> <b>no tiene la opción -r</b>: mueve carpetas tal cual (<code>mv fotos destino/</code>). La que sí necesita <code>-r</code> es <code>cp</code>.</div>
+
+  <div class="tq-bar" id="tq3-bar"></div>
+  <div id="tq3"></div>
+
+  <p class="fuente">Fuente: Cuestionario tema 3.txt (respuestas marcadas por ti) · comprobadas en «U3 - Introducción a los SO_cas.pdf»</p>
+</section>
+
+<!-- ============ Práctica de IP y subredes ============ -->
+<section class="tema" id="practica-ip" data-unit="🎯 Examen del 1/12" data-short="🎯 Práctica de IP y subredes">
+  <h2>🎯 Práctica de IP y subredes</h2>
+  <p class="sub">Ejercicios al azar como los de las prácticas del profesor, con corrección y solución paso a paso</p>
+
+  <div class="box idea"><b class="t">Cómo usarlo</b>Elige un tipo de ejercicio, resuélvelo <b>en papel</b> y escribe los resultados. <b>✔️ Comprobar</b> te marca cada casilla en verde o en rojo, pero sin decirte la respuesta. <b>👀 Ver solución</b> te la explica paso a paso con el método del salto.</div>
+  <div class="box truco"><b class="t">Cómo escribir las respuestas</b>Las IP y las máscaras, con puntos: <code>192.168.1.0</code>. La máscara también vale como <code>/26</code>. El número de equipos, como número (<code>62</code>) o como <code>2^6-2</code>. Las subredes se numeran <b>desde la 0</b>, como en las soluciones del profesor.</div>
+
+  <div class="ipx-modos" id="ipx-modos"></div>
+  <div id="ipx"></div>
+
+  <p class="fuente">Basado en «Prácticas IP_solución» y «Ejercicios solucionados 1» · Para comprobar una IP suelta tienes la <a href="#ip">calculadora IP</a></p>
+</section>
+
+<!-- ============ 1. CPU ============ -->
+<section class="tema" id="cpu" data-unit="U1 · Arquitectura y componentes" data-short="1. El procesador (CPU)">
+  <h2>1. Von Neumann y el procesador</h2>
+  <p class="sub">U1 · Cómo está organizado un ordenador por dentro</p>
+
+  <h3>Antes de empezar: bits, bytes y unidades</h3>
+  <p>El ordenador solo entiende <b>dos estados</b>: hay corriente (1) o no hay (0). Todo lo demás (textos, fotos, música) se guarda como largas filas de ceros y unos.</p>
+  <div class="flow">
+    <div class="st"><b>bit</b>un 0 o un 1</div><div class="ar">→</div>
+    <div class="st"><b>byte (B)</b>8 bits<br>= una letra</div><div class="ar">→</div>
+    <div class="st"><b>KB</b>1024 bytes<br>un texto corto</div><div class="ar">→</div>
+    <div class="st"><b>MB</b>1024 KB<br>una canción</div><div class="ar">→</div>
+    <div class="st"><b>GB</b>1024 MB<br>una película</div><div class="ar">→</div>
+    <div class="st"><b>TB</b>1024 GB<br>un disco duro</div>
+  </div>
+  <div class="box ojo"><b class="t">b minúscula ≠ B mayúscula</b>Las velocidades de red se dan en <b>bits</b> (Mb/s) y los tamaños, en <b>bytes</b> (MB). Para pasar de bits a bytes, <b>divide entre 8</b>: una fibra de 600 Mb/s descarga a unos 75 MB/s.</div>
+  <div class="box info"><b class="t">Más palabras que vas a ver</b><b>Hercio (Hz):</b> veces por segundo. 1 GHz = mil millones de veces por segundo · <b>Vatio (W):</b> energía que consume (y calor que produce) · <b>Chip o circuito integrado:</b> una pieza pequeña con millones de transistores dentro.</div>
+
+  <h3>Arquitectura Von Neumann (1944): las piezas básicas</h3>
+  <div class="box idea"><b class="t">En una frase</b>Todo ordenador tiene una <b>CPU</b> (el cerebro) que lee instrucciones y datos de la <b>memoria</b>, hace cálculos y se comunica con el exterior (teclado, pantalla, discos) por los <b>buses de entrada/salida (E/S)</b>.</div>
+  <figure class="svg">
+    <svg viewBox="0 0 640 230" width="640" role="img" aria-label="Esquema Von Neumann">
+      <defs><marker id="s1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <rect class="bx" x="20" y="20" width="300" height="140" rx="12"/>
+      <text x="170" y="42" text-anchor="middle" font-weight="700">CPU (procesador)</text>
+      <rect class="bx" x="40" y="58" width="120" height="40" rx="8"/><text x="100" y="83" text-anchor="middle" font-size="14">Unidad de control</text>
+      <rect class="bx" x="180" y="58" width="120" height="40" rx="8"/><text x="240" y="83" text-anchor="middle" font-size="14">ALU</text>
+      <rect class="bx" x="40" y="108" width="260" height="36" rx="8"/><text x="170" y="131" text-anchor="middle" font-size="14">Registros (memoria ultrarrápida)</text>
+      <rect class="bx" x="400" y="40" width="210" height="60" rx="10"/><text x="505" y="66" text-anchor="middle" font-weight="700">Memoria (RAM)</text><text x="505" y="86" text-anchor="middle" font-size="13">instrucciones + datos</text>
+      <rect class="bx" x="400" y="130" width="210" height="60" rx="10"/><text x="505" y="156" text-anchor="middle" font-weight="700">Entrada / Salida</text><text x="505" y="176" text-anchor="middle" font-size="13">teclado, pantalla, discos…</text>
+      <path class="ln" d="M320 70 H398" marker-end="url(#s1-a)" marker-start="url(#s1-a)"/>
+      <path class="ln" d="M320 140 H360 V160 H398" marker-end="url(#s1-a)" marker-start="url(#s1-a)"/>
+      <text x="170" y="200" text-anchor="middle" font-size="13" style="fill:var(--muted)">Hoy cada «núcleo» es una CPU completa como esta</text>
+    </svg>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Pieza</th><th>Qué hace</th><th>En una cocina 🍳</th></tr>
+    <tr><td><b>Unidad de control</b></td><td>Lee cada instrucción del programa, la entiende y da las órdenes</td><td>El jefe que lee la receta</td></tr>
+    <tr><td><b>ALU</b> (unidad aritmético-lógica)</td><td>Hace las cuentas con números enteros y las comparaciones</td><td>El cocinero que corta y mezcla</td></tr>
+    <tr><td><b>FPU</b> (unidad de coma flotante)</td><td>Hace las cuentas con decimales</td><td>El repostero, que pesa al gramo</td></tr>
+    <tr><td><b>AGU</b></td><td>Calcula en qué posición de memoria está cada dato</td><td>Quien sabe en qué estante está cada cosa</td></tr>
+    <tr><td><b>Registros</b></td><td>Memoria diminuta y rapidísima dentro de la CPU (32 o 64 bits)</td><td>Lo que tienes en la mano</td></tr>
+    <tr><td><b>Caché</b></td><td>Copia de los datos de la RAM que más se usan</td><td>La encimera</td></tr>
+    <tr><td><b>RAM</b></td><td>Los programas que están abiertos ahora</td><td>La nevera</td></tr>
+    <tr><td><b>Disco</b></td><td>Todo lo guardado, aunque apagues el ordenador</td><td>El supermercado</td></tr>
+  </table></div>
+
+  <h3>¿Qué lleva un procesador moderno dentro?</h3>
+  <div class="grid">
+    <div class="card"><div class="big">🧠</div><h4>Núcleos (cores)</h4><p>Cada uno es una CPU completa. Más núcleos = más tareas a la vez.</p></div>
+    <div class="card"><div class="big">🔌</div><h4>Controladora de RAM</h4><p>Habla con la memoria. Antes estaba en la placa («puente norte»).</p></div>
+    <div class="card"><div class="big">🎮</div><h4>Controladora PCIe</h4><p>Conecta sobre todo la tarjeta gráfica.</p></div>
+    <div class="card"><div class="big">🖼️</div><h4>Gráfica integrada (GPU)</h4><p>Dibuja la imagen sin tarjeta gráfica aparte. Es menos potente y no todas la llevan.</p></div>
+    <div class="card"><div class="big">🤖</div><h4>NPU</h4><p>Acelera la inteligencia artificial (Ryzen AI, Core Ultra).</p></div>
+    <div class="card"><div class="big">📱</div><h4>SoC (System on a Chip)</h4><p>Todo en un chip: además lleva USB, WiFi… Típico de los móviles.</p></div>
+  </div>
+
+  <h3>Núcleos e hilos</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 190" width="600" role="img" aria-label="Procesador de 4 núcleos con 2 hilos cada uno y caché L3 compartida">
+      <rect x="10" y="10" width="320" height="170" rx="12" style="fill:var(--accent-soft);stroke:var(--c-si)" stroke-width="2"/>
+      <text x="170" y="30" text-anchor="middle" font-weight="700" font-size="13">Procesador de 4 núcleos con SMT2</text>
+      <g font-size="12">
+        <g><rect x="26" y="42" width="140" height="48" rx="8" style="fill:var(--panel);stroke:var(--c-si)" stroke-width="1.5"/><text x="96" y="58" text-anchor="middle" font-weight="700">Núcleo 1</text><rect x="38" y="66" width="54" height="14" rx="3" style="fill:#4dabf7"/><rect x="100" y="66" width="54" height="14" rx="3" style="fill:#a5d8ff"/></g>
+        <g><rect x="174" y="42" width="140" height="48" rx="8" style="fill:var(--panel);stroke:var(--c-si)" stroke-width="1.5"/><text x="244" y="58" text-anchor="middle" font-weight="700">Núcleo 2</text><rect x="186" y="66" width="54" height="14" rx="3" style="fill:#4dabf7"/><rect x="248" y="66" width="54" height="14" rx="3" style="fill:#a5d8ff"/></g>
+        <g><rect x="26" y="96" width="140" height="48" rx="8" style="fill:var(--panel);stroke:var(--c-si)" stroke-width="1.5"/><text x="96" y="112" text-anchor="middle" font-weight="700">Núcleo 3</text><rect x="38" y="120" width="54" height="14" rx="3" style="fill:#4dabf7"/><rect x="100" y="120" width="54" height="14" rx="3" style="fill:#a5d8ff"/></g>
+        <g><rect x="174" y="96" width="140" height="48" rx="8" style="fill:var(--panel);stroke:var(--c-si)" stroke-width="1.5"/><text x="244" y="112" text-anchor="middle" font-weight="700">Núcleo 4</text><rect x="186" y="120" width="54" height="14" rx="3" style="fill:#4dabf7"/><rect x="248" y="120" width="54" height="14" rx="3" style="fill:#a5d8ff"/></g>
+        <rect x="26" y="150" width="288" height="20" rx="4" style="fill:#1c7ed6"/><text x="170" y="164" text-anchor="middle" font-weight="700" style="fill:#fff">Caché L3 compartida</text>
+        <rect x="350" y="40" width="16" height="12" rx="3" style="fill:#4dabf7"/><rect x="368" y="40" width="16" height="12" rx="3" style="fill:#a5d8ff"/><text x="392" y="51">= 2 hilos por núcleo</text>
+        <text x="350" y="86" font-weight="700" font-size="13">4 núcleos físicos</text>
+        <text x="350" y="106" font-weight="700" font-size="13">× 2 hilos</text>
+        <text x="350" y="126" font-weight="700" font-size="13" style="fill:var(--c-si)">= 8 hilos (lógicos)</text>
+        <text x="350" y="150">Windows te enseñará «8 procesadores»</text>
+      </g>
+    </svg>
+    <figcaption>Un hilo es una tarea que el núcleo puede ir ejecutando. Con SMT cada núcleo lleva dos</figcaption>
+  </figure>
+
+  <h3>La memoria caché: una pirámide</h3>
+  <div class="stack">
+    <div style="background:#1864ab;width:35%">Registros</div>
+    <div style="background:#1c7ed6;width:50%">L1 · ≤128 KB por núcleo</div>
+    <div style="background:#339af0;width:65%">L2 · 512 KB–1 MB por núcleo</div>
+    <div style="background:#4dabf7;width:80%">L3 · varios MB, compartida</div>
+    <div style="background:#74c0fc;width:100%;color:#123">RAM · mucho más lenta que la caché</div>
+  </div>
+  <p>⬆️ más rápida y más pequeña · ⬇️ más grande y más lenta. La CPU busca un dato primero en L1, luego en L2, luego en L3 y, si no está, en la RAM. Cuando tiene que ir a la RAM se llama <b>fallo de caché</b>, y el ordenador va más lento.</p>
+
+  <h3>Qué hace rápido a un procesador</h3>
+  <div class="tw"><table>
+    <tr><th>Concepto</th><th>Explicación sencilla</th></tr>
+    <tr><td><b>Frecuencia (GHz)</b></td><td>Cuántos «pasos» da por segundo. Solo sirve para comparar <b>núcleos del mismo tipo</b>: el diseño interno importa más.</td></tr>
+    <tr><td><b>Frecuencia base</b></td><td>La que mantiene con <b>todos</b> los núcleos trabajando a tope.</td></tr>
+    <tr><td><b>Frecuencia turbo</b></td><td>La máxima, cuando solo trabajan <b>1 o 2</b> núcleos.</td></tr>
+    <tr><td><b>Overclocking</b></td><td>Subirle la frecuencia a mano. Riesgos: pierdes la garantía, dura menos por el calor y puedes romper algo.</td></tr>
+    <tr><td><b>Monolítico, chiplets y tiles</b></td><td>Todo en un único chip, o varios chips pequeños unidos (Infinity Fabric en AMD, Foveros en Intel).</td></tr>
+    <tr><td><b>SMT / HyperThreading</b></td><td>Cada núcleo ejecuta 2 hilos (el dibujo de arriba). Ayuda, pero rinde menos que tener el doble de núcleos de verdad.</td></tr>
+    <tr><td><b>SIMD (SSE, AVX, FMA)</b></td><td>Una sola instrucción opera con muchos datos a la vez. SSE = 128 bits, AVX = 256 bits, AVX-512 = 512 bits.</td></tr>
+    <tr><td><b>Núcleos híbridos</b></td><td>Intel: <b>P-cores</b> (potentes) + <b>E-cores</b> (eficientes, sin HyperThreading). AMD: zen5 + zen5<b>C</b> (iguales, pero más pequeños y a menos frecuencia).</td></tr>
+  </table></div>
+
+  <h3>Cómo leer el nombre de un procesador</h3>
+  <div class="flow">
+    <div class="st"><b>Intel</b>Marca</div><div class="ar">→</div>
+    <div class="st"><b>Core Ultra</b>Tipo (Ultra = con NPU)</div><div class="ar">→</div>
+    <div class="st"><b>9</b>Gama: 3, 5, 7 o 9</div><div class="ar">→</div>
+    <div class="st"><b>2</b>Generación</div><div class="ar">→</div>
+    <div class="st"><b>85</b>Subgama</div><div class="ar">→</div>
+    <div class="st"><b>K</b>Sufijo</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>Sufijos Intel de sobremesa</h4><p><b>K</b> se puede hacer overclock · <b>F</b> sin gráfica integrada · <b>S</b> edición especial · <b>T</b> bajo consumo</p></div>
+    <div class="card"><h4>Sufijos Intel de portátil</h4><p><b>HX</b> máximo · <b>HK</b> alto + overclock · <b>H</b> alto · <b>P</b> intermedio · <b>U</b> bajo · <b>V</b> muy bajo consumo</p></div>
+    <div class="card"><h4>Sufijos AMD</h4><p><b>HX</b> alto rendimiento · <b>HS</b> alto pero contenido · <b>U</b> o nada: bajo consumo · <b>X3D</b> mucha caché L3 (va genial en juegos)</p></div>
+    <div class="card"><h4>Para servidores</h4><p>AMD: Threadripper y Epyc (hasta 192 núcleos). Intel: Xeon-W y Xeon.</p></div>
+  </div>
+
+  <h3>x86 frente a ARM</h3>
+  <p>Una <b>arquitectura</b> es el «idioma» de instrucciones que entiende un procesador. Dos procesadores de la misma arquitectura pueden ejecutar los mismos programas.</p>
+  <div class="grid">
+    <div class="card"><h4>x86</h4><p>La creó Intel en 1978 (8086). Solo la fabrican Intel, AMD y VIA. Está en PCs, servidores y consolas. Pasó de 16 a 64 bits.</p></div>
+    <div class="card"><h4>ARM</h4><p>La empresa ARM <b>vende licencias</b> y otros fabrican los chips. Está en móviles, tablets y Mac (Apple M). Prioriza <b>gastar poca batería</b>. Gamas Cortex: 3 (baja), 5 (media), 7 (alta), X (máxima).</p></div>
+  </div>
+  <div class="box ojo"><b class="t">Ojo en el examen</b>Los GHz no sirven para comparar marcas o arquitecturas distintas. Para eso se usan <b>benchmarks</b> (pruebas de rendimiento).</div>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Cuántos hilos muestra Windows con 6 núcleos y SMT2?</summary><div>12 (6 núcleos × 2 hilos).</div></details>
+    <details><summary>¿Qué es un fallo de caché?</summary><div>Cuando el dato no está en ninguna caché y la CPU tiene que ir a buscarlo a la RAM, que es más lenta.</div></details>
+    <details><summary>¿Qué significa la F en un Intel Core i5-12400F?</summary><div>Que no tiene gráfica integrada: necesita una tarjeta gráfica.</div></details>
+    <details><summary>Tu internet es de 300 Mb/s. ¿Cuántos MB por segundo descargas, más o menos?</summary><div>300 ÷ 8 ≈ 37,5 MB/s.</div></details>
+  </div>
+  <p class="fuente">Fuente: U1 - Arquitectura y componentes.pdf (p. 4–24)</p>
+</section>
+
+<!-- ============ 2. PLACA ============ -->
+<section class="tema" id="placa" data-unit="U1 · Arquitectura y componentes" data-short="2. Caja, placa y refrigeración">
+  <h2>2. Caja, placa base y refrigeración</h2>
+  <p class="sub">U1 · Dónde va cada pieza y cómo se evita que se caliente</p>
+
+  <div class="box idea"><b class="t">En una frase</b>La <b>placa base</b> es la pieza grande donde se enchufa todo lo demás: procesador, memoria, discos y tarjetas. La <b>caja</b> la protege y la <b>refrigeración</b> evita que se queme.</div>
+
+  <h3>Mapa de una placa base</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 430" width="640" role="img" aria-label="Esquema simplificado de una placa base con sus componentes">
+      <rect x="10" y="10" width="620" height="410" rx="12" style="fill:var(--accent-soft);stroke:var(--c-si)" stroke-width="2"/>
+      <g font-size="12">
+        <rect x="22" y="30" width="70" height="170" rx="4" style="fill:var(--panel);stroke:var(--muted)"/>
+        <text x="57" y="100" text-anchor="middle" font-weight="700">Panel</text><text x="57" y="116" text-anchor="middle" font-weight="700">trasero</text>
+        <text x="57" y="138" text-anchor="middle" font-size="10.5">USB, red,</text><text x="57" y="152" text-anchor="middle" font-size="10.5">audio…</text>
+        <rect x="120" y="22" width="60" height="16" rx="3" style="fill:#343a40"/><text x="150" y="54" text-anchor="middle" font-size="10.5">CPU 8 pines</text>
+        <rect x="210" y="40" width="120" height="120" rx="6" style="fill:var(--panel);stroke:var(--text)" stroke-width="2"/>
+        <rect x="235" y="65" width="70" height="70" rx="4" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 3"/>
+        <text x="270" y="96" text-anchor="middle" font-weight="700">Zócalo</text><text x="270" y="112" text-anchor="middle" font-weight="700">(socket)</text>
+        <text x="270" y="176" text-anchor="middle" font-size="10.5">aquí va la CPU</text>
+        <rect x="360" y="30" width="12" height="150" rx="2" style="fill:#4dabf7"/><rect x="380" y="30" width="12" height="150" rx="2" style="fill:#adb5bd"/><rect x="400" y="30" width="12" height="150" rx="2" style="fill:#4dabf7"/><rect x="420" y="30" width="12" height="150" rx="2" style="fill:#adb5bd"/>
+        <text x="396" y="198" text-anchor="middle" font-weight="700">Ranuras RAM</text>
+        <rect x="470" y="40" width="26" height="130" rx="3" style="fill:#343a40"/><text x="504" y="100" font-weight="700">ATX</text><text x="504" y="116" font-weight="700">24 pines</text>
+        <rect x="120" y="212" width="190" height="16" rx="3" style="fill:#fff3bf;stroke:#e0a100"/><text x="215" y="224" text-anchor="middle" font-size="11" style="fill:#5c4400">M.2 (SSD NVMe)</text>
+        <rect x="40" y="250" width="330" height="18" rx="3" style="fill:#1c7ed6"/><text x="205" y="263" text-anchor="middle" font-size="11.5" font-weight="700" style="fill:#fff">PCIe x16 → tarjeta gráfica</text>
+        <rect x="40" y="296" width="80" height="14" rx="3" style="fill:#74c0fc"/><text x="130" y="307" font-size="11">PCIe x1 (tarjetas pequeñas)</text>
+        <rect x="420" y="235" width="80" height="70" rx="6" style="fill:var(--panel);stroke:var(--text)" stroke-width="1.5"/><text x="460" y="274" text-anchor="middle" font-weight="700">Chipset</text>
+        <rect x="540" y="232" width="36" height="16" rx="2" style="fill:#e03131"/><rect x="540" y="254" width="36" height="16" rx="2" style="fill:#e03131"/><rect x="540" y="276" width="36" height="16" rx="2" style="fill:#e03131"/><rect x="540" y="298" width="36" height="16" rx="2" style="fill:#e03131"/>
+        <text x="558" y="332" text-anchor="middle" font-weight="700">SATA</text>
+        <circle cx="230" cy="345" r="20" style="fill:#dee2e6;stroke:#868e96"/><text x="230" y="349" text-anchor="middle" font-size="11" style="fill:#212529">Pila</text><text x="230" y="380" text-anchor="middle" font-size="10.5">(CMOS)</text>
+        <rect x="290" y="330" width="46" height="30" rx="3" style="fill:#343a40"/><text x="313" y="349" text-anchor="middle" font-size="10.5" style="fill:#fff">BIOS</text><text x="313" y="378" text-anchor="middle" font-size="10.5">BIOS/UEFI</text>
+        <rect x="380" y="388" width="46" height="14" rx="2" style="fill:#343a40"/><text x="403" y="380" text-anchor="middle" font-size="10.5">USB interno</text>
+        <rect x="470" y="388" width="70" height="14" rx="2" style="fill:#343a40"/><text x="505" y="380" text-anchor="middle" font-size="10.5">Panel frontal</text>
+      </g>
+    </svg>
+    <figcaption>Esquema simplificado. Cada fabricante coloca las piezas a su manera: búscalas en el manual de tu placa</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Elemento</th><th>Para qué sirve</th></tr>
+    <tr><td><b>Zócalo (socket)</b></td><td>Donde se coloca el procesador. Decide qué procesadores admite la placa.</td></tr>
+    <tr><td><b>Chipset</b></td><td>El chip «ayudante» de la CPU. Decide qué CPU es compatible y añade conexiones extra: PCIe, SATA (y RAID) y USB.</td></tr>
+    <tr><td><b>Ranuras RAM</b></td><td>Donde se pinchan los módulos de memoria.</td></tr>
+    <tr><td><b>ATX 24 pines</b> y <b>CPU 4/8 pines</b></td><td>Los cables de la fuente de alimentación que dan corriente a la placa y al procesador.</td></tr>
+    <tr><td><b>PCIe</b> y <b>M.2</b></td><td>Ranuras para la gráfica, otras tarjetas y los SSD rápidos.</td></tr>
+    <tr><td><b>SATA</b></td><td>Conectores para discos duros, SSD de 2,5" y grabadoras.</td></tr>
+    <tr><td><b>Pila</b></td><td>Mantiene la hora y la configuración de la BIOS (memoria CMOS) con el PC desenchufado.</td></tr>
+    <tr><td><b>BIOS / UEFI</b></td><td>Programa grabado en la placa que comprueba el hardware al encender. UEFI es la versión moderna: más opciones y se maneja con el ratón.</td></tr>
+    <tr><td><b>Panel trasero</b> y <b>panel frontal</b></td><td>Los conectores de fuera (USB, red, audio) y los cables de los botones, LEDs y USB del frontal de la caja (las letras miran hacia fuera de la placa).</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Socket</th><th>Procesadores</th><th>RAM</th></tr>
+    <tr><td><b>AM5</b> (AMD)</td><td>Ryzen 7000–9000</td><td>DDR5 doble canal</td></tr>
+    <tr><td><b>AM4</b> (AMD, anterior)</td><td>Ryzen hasta la serie 5000</td><td>DDR4 doble canal</td></tr>
+    <tr><td><b>sTR5</b> (AMD)</td><td>Threadripper 7000/9000</td><td>DDR5, 4 u 8 canales</td></tr>
+    <tr><td><b>LGA 1851</b> (Intel)</td><td>Core / Core Ultra serie 100–200</td><td>DDR5 doble canal</td></tr>
+    <tr><td><b>LGA 1700</b> (Intel, anterior)</td><td>Core i de 12ª a 14ª generación</td><td>DDR4/DDR5</td></tr>
+  </table></div>
+  <div class="box ojo">Aunque el socket encaje, una placa puede <b>no reconocer</b> un procesador más nuevo hasta que <b>actualices la BIOS</b>. Ejemplo: una placa X370 con un Ryzen 5000.</div>
+
+  <h3>La caja y sus tamaños</h3>
+  <div class="flow">
+    <div class="st"><b>E-ATX</b>la más grande</div><div class="ar">›</div>
+    <div class="st"><b>ATX</b>la estándar</div><div class="ar">›</div>
+    <div class="st"><b>Micro-ATX</b></div><div class="ar">›</div>
+    <div class="st"><b>Mini-ITX</b>la más pequeña</div>
+  </div>
+  <div class="box truco">Una placa <b>pequeña</b> siempre cabe en una caja <b>grande</b>, nunca al revés.</div>
+  <p><b>Partes de la caja:</b> el <b>chasis</b> (el esqueleto metálico), la <b>cubierta</b> (lo de fuera), el <b>frontal</b> (botones, LEDs y USB) y la <b>fuente de alimentación</b>, que da corriente a todo. En las cajas modernas va <b>abajo</b> para coger aire más frío.</p>
+
+  <h3>Ventilación: por dónde entra y sale el aire</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 440 220" width="440" role="img" aria-label="Flujo de aire en la caja">
+      <defs><marker id="s1-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+      <rect x="70" y="20" width="300" height="180" rx="10" fill="none" style="stroke:var(--muted)" stroke-width="3"/>
+      <text x="30" y="150" font-size="13">Frente</text><text x="380" y="80" font-size="13">Atrás</text>
+      <path d="M14 170 H96" stroke="#1c7ed6" stroke-width="5"/><path d="M84 162 L98 170 L84 178" fill="#1c7ed6"/>
+      <text x="14" y="196" font-size="12" style="fill:#1c7ed6">entra aire frío</text>
+      <path d="M110 160 Q220 140 330 60" fill="none" stroke="#e8590c" stroke-width="4" stroke-dasharray="6 5"/>
+      <path d="M340 55 H418" stroke="#e03131" stroke-width="5"/><path d="M406 47 L420 55 L406 63" fill="#e03131"/>
+      <text x="300" y="40" font-size="12" style="fill:#e03131">sale aire caliente</text>
+    </svg>
+    <figcaption>El aire frío entra por delante y abajo, y el caliente sale por detrás y arriba (el calor sube)</figcaption>
+  </figure>
+  <ul>
+    <li>Ventilador con el <b>logo hacia fuera → saca</b> aire. Con el logo hacia dentro → mete aire.</li>
+    <li>Mejor ventiladores grandes (12–14 cm): mueven más aire haciendo menos ruido.</li>
+    <li>Que entre más o menos el mismo aire que sale. Si no, que salga <b>algo más</b>. Lo mínimo: un ventilador trasero que saque el aire caliente.</li>
+  </ul>
+
+  <h3>Refrigerar el procesador</h3>
+  <div class="grid">
+    <div class="card"><h4>🌬️ Por aire</h4><p>Un disipador de metal (aluminio o cobre) con aletas que reparte el calor. <b>Pasiva</b> = sin ventilador; <b>activa</b> = con ventilador. Cuanto más grande, mejor y más silenciosa.</p></div>
+    <div class="card"><h4>💧 Líquida</h4><p>Una bomba mueve líquido hasta un radiador (de 120, 240 o 360 mm). Para procesadores que se calientan mucho o con overclock. Más cara, y si falla la bomba, falla todo.</p></div>
+    <div class="card"><h4>🔥 Limitación térmica (throttling)</h4><p>Si llega a unos 90–100 ºC, la CPU baja su velocidad sola para no quemarse: sigue funcionando, pero más lenta.</p></div>
+    <div class="card"><h4>🧴 Pasta térmica</h4><p>Una capa fina entre la CPU y el disipador que rellena las micro-rayas de ambas superficies para que pase bien el calor. Se seca con los años.</p></div>
+  </div>
+  <p><b>TDP</b> (Thermal Design Power): el calor, más o menos, que hay que disipar. Elige una refrigeración con algo de margen, sin exagerar.</p>
+
+  <h3>📝 Método: ejercicio de identificar una placa</h3>
+  <div class="flow">
+    <div class="st"><b>1</b>Lee la marca y el modelo impresos en la placa</div><div class="ar">→</div>
+    <div class="st"><b>2</b>Busca el manual en la web del fabricante</div><div class="ar">→</div>
+    <div class="st"><b>3</b>Socket y chipset → procesadores compatibles</div><div class="ar">→</div>
+    <div class="st"><b>4</b>Tipo de RAM, canales y velocidad (MT/s)</div><div class="ar">→</div>
+    <div class="st"><b>5</b>Cuenta los USB, M.2 y PCIe con su versión y canales</div>
+  </div>
+  <div class="box info"><b class="t">Ejemplos resueltos en clase</b>Gigabyte <b>B450M DS3H</b> → socket AM4, Ryzen hasta la serie 5000, DDR4 en 2 canales hasta 3200, 4 USB 2.0 + 4 USB 3.1 Gen1, sin WiFi.<br>MSI <b>X870E Gaming Plus</b> → AM5, DDR5, 3 M.2 (uno PCIe 5.0 ×4 = 16 GB/s) y USB4 de 40 Gb/s.</div>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Para qué sirve la pila de la placa?</summary><div>Mantiene la hora y la configuración de la BIOS/UEFI cuando el PC está desenchufado.</div></details>
+    <details><summary>Un ventilador con el logo hacia dentro de la caja: ¿mete o saca aire?</summary><div>Mete aire.</div></details>
+    <details><summary>¿Qué pasa si la refrigeración se queda corta?</summary><div>Thermal throttling: la CPU baja su velocidad, rinde menos y trabaja más caliente (dura menos).</div></details>
+    <details><summary>¿Qué pieza decide qué procesadores admite la placa?</summary><div>El socket (y el chipset, junto con la versión de la BIOS).</div></details>
+  </div>
+  <p class="fuente">Fuente: U1 (p. 6–32), «ejemplo placa base solucionado», «ejercicio 1 - solución»</p>
+</section>
+
+<!-- ============ 3. RAM GPU DISCOS ============ -->
+<section class="tema" id="memoria" data-unit="U1 · Arquitectura y componentes" data-short="3. RAM, gráfica y discos">
+  <h2>3. RAM, gráfica, discos y periféricos</h2>
+  <p class="sub">U1 · Las fórmulas de velocidad que caen en el examen</p>
+
+  <h3>La memoria RAM</h3>
+  <div class="box idea"><b class="t">En una frase</b>La RAM guarda los programas que tienes <b>abiertos ahora</b>. Es muy rápida, pero se borra al apagar. Interesa que tenga <b>más capacidad</b> (GB), <b>más velocidad</b> (MT/s) y <b>menos latencia</b> (CL: lo que tarda en empezar a responder).</div>
+  <ul>
+    <li><b>DDR</b> = 2 transferencias en cada ciclo de reloj. El número del módulo son <b>MT/s</b> (millones de transferencias por segundo), aunque las tiendas digan «MHz»: una DDR5-6000 funciona en realidad a 3000 MHz × 2.</li>
+    <li>Cada módulo envía <b>64 bits</b> en cada transferencia.</li>
+  </ul>
+  <div class="box truco"><b class="t">Fórmula del ancho de banda (lo que puede mover por segundo)</b>
+    <code>MT/s × 64 bits × nº de canales ÷ 8 = MB/s</code><br>
+    Ejemplo: DDR4-3200 en 4 canales → 3200 × 64 × 4 = 819 200 Mb/s → ÷ 8 = <b>102 400 MB/s ≈ 100 GB/s</b></div>
+  <h4>Doble canal: los módulos por parejas</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 560 150" width="560" role="img" aria-label="Doble canal: dos módulos iguales en las ranuras del mismo color">
+      <g font-size="12">
+        <rect x="20" y="20" width="230" height="22" rx="3" style="fill:#4dabf7"/><text x="135" y="36" text-anchor="middle" font-weight="700" style="fill:#0b3a66">ranura 1 · ✔ 8 GB</text>
+        <rect x="20" y="50" width="230" height="22" rx="3" style="fill:#adb5bd"/><text x="135" y="66" text-anchor="middle" style="fill:#212529">ranura 2 · vacía</text>
+        <rect x="20" y="80" width="230" height="22" rx="3" style="fill:#4dabf7"/><text x="135" y="96" text-anchor="middle" font-weight="700" style="fill:#0b3a66">ranura 3 · ✔ 8 GB</text>
+        <rect x="20" y="110" width="230" height="22" rx="3" style="fill:#adb5bd"/><text x="135" y="126" text-anchor="middle" style="fill:#212529">ranura 4 · vacía</text>
+        <text x="280" y="40" font-weight="700" font-size="13" style="fill:var(--c-si)">✅ Doble canal</text>
+        <text x="280" y="60">Dos módulos iguales en las ranuras del</text>
+        <text x="280" y="76">mismo color: trabajan a la vez y se</text>
+        <text x="280" y="92">dobla el ancho de banda.</text>
+        <text x="280" y="118" font-weight="700" style="fill:#e03131">❌ 8 GB + 4 GB → canal simple</text>
+        <text x="280" y="134" style="fill:#e03131">❌ velocidades distintas → todos al más lento</text>
+      </g>
+    </svg>
+    <figcaption>Las posiciones exactas las indica el manual de cada placa</figcaption>
+  </figure>
+
+  <h3>La tarjeta gráfica (GPU)</h3>
+  <ul>
+    <li>Tiene <b>miles de núcleos sencillos</b>: es ideal para hacer muchas cuentas pequeñas a la vez (gráficos, inteligencia artificial, vídeo). Se programa con CUDA (nVidia), ROCm (AMD), oneAPI u OpenCL.</li>
+    <li>Va en la ranura <b>PCIe x16</b>, que controla directamente la CPU.</li>
+    <li>Energía: la ranura le da <b>75 W</b>; un cable de 6 pines, +75 W; uno de 8 pines, +150 W; el 12VHPWR, hasta 600 W.</li>
+    <li>Memoria propia: <b>GDDR6/GDDR7</b> (4 transferencias por ciclo) o <b>HBM</b> (chips apilados, más cara, para IA).</li>
+    <li>Nombre del modelo: nVidia RTX <b>50</b>|<b>90</b> → generación | gama (60 media, 70–80 alta, 90 máxima).</li>
+  </ul>
+  <h4>PCIe: carriles para los datos</h4>
+  <figure class="svg">
+    <svg viewBox="0 0 560 120" width="560" role="img" aria-label="Ranuras PCIe x1, x4 y x16">
+      <g font-size="12.5">
+        <text x="10" y="28" font-weight="700">x1</text><rect x="50" y="14" width="28" height="20" rx="3" style="fill:#74c0fc"/><text x="300" y="28">1 carril · tarjetas de red, sonido…</text>
+        <text x="10" y="64" font-weight="700">x4</text><rect x="50" y="50" width="70" height="20" rx="3" style="fill:#339af0"/><text x="300" y="64">4 carriles · SSD NVMe (M.2)</text>
+        <text x="10" y="100" font-weight="700">x16</text><rect x="50" y="86" width="230" height="20" rx="3" style="fill:#1864ab"/><text x="300" y="100">16 carriles · tarjeta gráfica</text>
+        <g style="stroke:#fff" stroke-width="1.5"><path d="M64 86 V106 M78 86 V106 M92 86 V106 M106 86 V106 M120 86 V106 M134 86 V106 M148 86 V106 M162 86 V106 M176 86 V106 M190 86 V106 M204 86 V106 M218 86 V106 M232 86 V106 M246 86 V106 M260 86 V106"/><path d="M67 50 V70 M85 50 V70 M102 50 V70"/></g>
+      </g>
+    </svg>
+    <figcaption>Más carriles = más datos a la vez, como una autopista con más carriles</figcaption>
+  </figure>
+  <div class="tw"><table class="centro">
+    <tr><th>PCIe</th><th>Por carril</th><th>x4 (SSD NVMe)</th><th>x16 (gráfica)</th></tr>
+    <tr><td>3.0</td><td>1 GB/s</td><td>4 GB/s</td><td>16 GB/s</td></tr>
+    <tr><td>4.0</td><td>2 GB/s</td><td>8 GB/s</td><td>32 GB/s</td></tr>
+    <tr><td>5.0</td><td>4 GB/s</td><td>16 GB/s</td><td>64 GB/s</td></tr>
+  </table></div>
+  <div class="box truco">Cada versión de PCIe va el <b>doble</b> de rápido que la anterior. Velocidad = GB/s por carril × número de carriles.</div>
+
+  <h3>Almacenamiento: disco duro frente a SSD</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 170" width="600" role="img" aria-label="Disco duro mecánico frente a SSD">
+      <g font-size="12">
+        <text x="120" y="16" text-anchor="middle" font-weight="700" font-size="13">💿 Disco duro (HDD)</text>
+        <circle cx="100" cy="90" r="62" style="fill:#adb5bd;stroke:#495057" stroke-width="2"/>
+        <circle cx="100" cy="90" r="44" fill="none" style="stroke:#868e96" stroke-dasharray="3 3"/><circle cx="100" cy="90" r="26" fill="none" style="stroke:#868e96" stroke-dasharray="3 3"/>
+        <circle cx="100" cy="90" r="7" style="fill:#495057"/>
+        <path d="M205 150 L118 62" style="stroke:#212529" stroke-width="5" stroke-linecap="round"/><circle cx="205" cy="150" r="8" style="fill:#212529"/>
+        <text x="215" y="66">cabeza lectora</text><text x="10" y="166">plato magnético que gira (rpm)</text>
+        <path d="M330 20 V160" style="stroke:var(--line)" stroke-dasharray="6 5"/>
+        <text x="470" y="16" text-anchor="middle" font-weight="700" font-size="13">⚡ SSD</text>
+        <rect x="370" y="30" width="200" height="110" rx="8" style="fill:#2b8a3e"/>
+        <g style="fill:#212529"><rect x="385" y="45" width="50" height="35" rx="3"/><rect x="445" y="45" width="50" height="35" rx="3"/><rect x="505" y="45" width="50" height="35" rx="3"/><rect x="385" y="90" width="50" height="35" rx="3"/><rect x="445" y="90" width="50" height="35" rx="3"/></g>
+        <rect x="505" y="90" width="50" height="35" rx="3" style="fill:#fab005"/><text x="530" y="112" text-anchor="middle" font-size="10" style="fill:#212529">control.</text>
+        <text x="470" y="160" text-anchor="middle">memoria flash, sin piezas móviles</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>💿 HDD (mecánico)</h4><p>Platos magnéticos que giran y una cabeza por cara que lee. Se divide en pistas (círculos) y sectores de 512 B.<br><b>Tiempo de acceso</b> = tiempo de búsqueda (mover la cabeza) + latencia (esperar a que pase el dato).<br>Latencia máxima = 60 / rpm → a 7200 rpm, 8,33 ms (la media es la mitad).</p></div>
+    <div class="card"><h4>⚡ SSD</h4><p>Memoria flash: no gira nada, así que es mucho más rápido, aunque más caro por GB. Reparte las escrituras para que las celdas duren: <b>no lo llenes hasta arriba</b>.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Tipo de celda</th><th>Bits por celda</th><th>Estados</th><th>Notas</th></tr>
+    <tr><td>SLC</td><td>1</td><td>2</td><td rowspan="4">Cuantos más bits por celda, <b>más capacidad y más barato</b>, pero <b>más lento y dura menos</b>. TLC: gama alta. QLC: modelos económicos.</td></tr>
+    <tr><td>MLC</td><td>2</td><td>4</td></tr>
+    <tr><td>TLC</td><td>3</td><td>8</td></tr>
+    <tr><td>QLC</td><td>4</td><td>16</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Conexión</th><th>Velocidad</th><th>Detalle</th></tr>
+    <tr><td>SATA 1 / 2 / 3</td><td>150 / 300 / 600 MB/s</td><td>Se anuncia como «6 Gb/s» = 600 MB/s porque usa <b>8b/10b</b>: cada byte viaja en 10 bits (2 de control de errores).</td></tr>
+    <tr><td>NVMe (PCIe x4)</td><td>4 / 8 / 16 GB/s</td><td>Según sea PCIe 3.0, 4.0 o 5.0.</td></tr>
+    <tr><td>M.2</td><td>—</td><td>Es la <b>forma del conector</b>: por dentro puede ir por SATA <b>o</b> por PCIe. Cada disco usa uno de los dos, nunca ambos.</td></tr>
+  </table></div>
+
+  <h3>Otros periféricos (repaso rápido)</h3>
+  <ul>
+    <li><b>Red:</b> por cable (Ethernet 802.3, de 100 Mb/s a 10 Gb/s) o WiFi. Para pasar a bytes, <b>÷ 8</b>. Siempre va a la velocidad del aparato más lento.</li>
+    <li><b>Monitores:</b> LCD (una luz detrás y filtros de color) frente a OLED (cada píxel da su propia luz: negros perfectos). Paneles <b>TN</b> (rápido y barato, peor imagen), <b>IPS</b> (mejores colores y ángulos) y <b>VA</b> (término medio).</li>
+    <li><b>Altavoces</b> 2.1, 5.1… («.1» = subwoofer para los graves). <b>Impresora láser</b> frente a tinta: la láser es más rápida y el tóner no se seca.</li>
+  </ul>
+
+  <h3>Qué pasa al encender el ordenador</h3>
+  <div class="flow">
+    <div class="st"><b>Pulsas el botón</b></div><div class="ar">→</div>
+    <div class="st"><b>BIOS/UEFI</b>comprueba el hardware (POST). Un pitido corto = todo bien</div><div class="ar">→</div>
+    <div class="st"><b>Cargador de arranque</b>en el MBR (BIOS) o la partición EFI (UEFI)</div><div class="ar">→</div>
+    <div class="st"><b>Sistema operativo</b>Windows, Linux…</div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Síntoma</th><th>Causa probable</th></tr>
+    <tr><td>Pantalla negra + <b>pitidos</b></td><td>Placa, CPU o RAM. El significado de los pitidos está en el manual</td></tr>
+    <tr><td>Hay imagen, pero salen errores</td><td>Discos, teclado, ratón u otro periférico</td></tr>
+    <tr><td>Ni ventiladores ni pitidos</td><td><b>Alimentación</b>: la fuente o la placa. También una pila agotada</td></tr>
+  </table></div>
+  <p>Trucos: para probar la fuente, une el cable <b>verde</b> del ATX con uno <b>negro</b>. Para encontrar qué falla, cambia las piezas <b>de una en una</b>. La garantía es de <b>3 años</b> desde 2022.</p>
+  <p><b>MBR</b>: discos de máximo 2 TB (direcciones de 32 bits). <b>GPT</b>: direcciones de 64 bits, sin ese límite.</p>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Ancho de banda de una DDR5-6000 en doble canal</summary><div>6000 × 64 × 2 = 768 000 Mb/s ÷ 8 = 96 000 MB/s ≈ 96 GB/s.</div></details>
+    <details><summary>Latencia media de un disco de 5400 rpm</summary><div>60 / 5400 = 11,1 ms por vuelta → la media es la mitad, unos 5,55 ms.</div></details>
+    <details><summary>¿Por qué SATA III de 6 Gb/s da 600 MB/s y no 750?</summary><div>Por la codificación 8b/10b: cada byte viaja en 10 bits.</div></details>
+    <details><summary>Pones un módulo de 16 GB y otro de 8 GB. ¿Doble canal?</summary><div>No: al ser de distinta capacidad funcionan en canal simple.</div></details>
+  </div>
+  <p class="fuente">Fuente: U1 (p. 33–48)</p>
+</section>
+
+<!-- ============ 4. REDES ============ -->
+<section class="tema" id="redes" data-unit="U2 · Redes locales" data-short="4. Redes locales">
+  <h2>4. Tipos y arquitectura de redes</h2>
+  <p class="sub">U2 · Cómo se conectan los ordenadores entre sí</p>
+
+  <div class="box idea"><b class="t">En una frase</b>Una <b>red</b> son varios aparatos conectados para intercambiar información. Para comunicarse siempre hay un <b>emisor</b> que envía un <b>mensaje</b> por un <b>medio</b> (cable, WiFi) a un <b>receptor</b>, siguiendo unas reglas: el <b>protocolo</b>.</div>
+  <div class="box analog">Es como enviar una carta: tú (emisor) escribes la carta (mensaje), la mandas por correo (medio) a tu amigo (receptor), y los dos usáis el mismo idioma y el mismo formato de dirección (protocolo).</div>
+
+  <h3>Según lo grande que es</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 560 190" width="560" role="img" aria-label="LAN dentro de MAN dentro de WAN">
+      <ellipse cx="280" cy="95" rx="270" ry="88" style="fill:#e7f5ff;stroke:#1c7ed6" stroke-width="2"/>
+      <ellipse cx="230" cy="105" rx="165" ry="60" style="fill:#d0ebff;stroke:#1c7ed6" stroke-width="2"/>
+      <ellipse cx="180" cy="112" rx="70" ry="32" style="fill:#a5d8ff;stroke:#1c7ed6" stroke-width="2"/>
+      <g font-size="13" style="fill:#0b3a66" font-weight="700">
+        <text x="180" y="110" text-anchor="middle" style="fill:#0b3a66">🏠 LAN</text><text x="180" y="126" text-anchor="middle" font-size="11" font-weight="400" style="fill:#0b3a66">tu casa, el instituto</text>
+        <text x="320" y="100" text-anchor="middle" style="fill:#0b3a66">🏙️ MAN</text><text x="320" y="116" text-anchor="middle" font-size="11" font-weight="400" style="fill:#0b3a66">una ciudad</text>
+        <text x="460" y="80" text-anchor="middle" style="fill:#0b3a66">🌍 WAN</text><text x="460" y="96" text-anchor="middle" font-size="11" font-weight="400" style="fill:#0b3a66">países: Internet</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>Una red de casa, pieza a pieza</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 200" width="640" role="img" aria-label="Ordenadores conectados a un switch, el switch al router y el router a Internet">
+      <g font-size="12">
+        <g><rect x="10" y="20" width="70" height="44" rx="6" class="bx"/><text x="45" y="46" text-anchor="middle">💻 PC 1</text></g>
+        <g><rect x="10" y="78" width="70" height="44" rx="6" class="bx"/><text x="45" y="104" text-anchor="middle">💻 PC 2</text></g>
+        <g><rect x="10" y="136" width="70" height="44" rx="6" class="bx"/><text x="45" y="162" text-anchor="middle">🖨️ Impr.</text></g>
+        <path class="ln" d="M80 42 L170 96 M80 100 H170 M80 158 L170 104"/>
+        <rect x="170" y="78" width="100" height="44" rx="6" style="fill:#1c7ed6"/><text x="220" y="98" text-anchor="middle" font-weight="700" style="fill:#fff">Switch</text><text x="220" y="113" text-anchor="middle" font-size="10.5" style="fill:#fff">reparte dentro</text>
+        <path class="ln" d="M270 100 H340"/>
+        <rect x="340" y="78" width="100" height="44" rx="6" style="fill:#e8590c"/><text x="390" y="98" text-anchor="middle" font-weight="700" style="fill:#fff">Router</text><text x="390" y="113" text-anchor="middle" font-size="10.5" style="fill:#fff">sale a otras redes</text>
+        <path class="ln" d="M440 100 H500"/>
+        <path d="M520 118 a22 22 0 0 1 4 -43 a28 28 0 0 1 52 -6 a22 22 0 0 1 40 16 a18 18 0 0 1 -6 33 z" style="fill:var(--accent-soft);stroke:var(--muted)" stroke-width="2"/>
+        <text x="568" y="104" text-anchor="middle" font-weight="700">Internet</text>
+        <text x="140" y="196" text-anchor="middle" style="fill:var(--muted)">Dentro de la LAN se usa la MAC</text>
+        <text x="500" y="196" text-anchor="middle" style="fill:var(--muted)">Entre redes se usa la IP</text>
+      </g>
+    </svg>
+    <figcaption>En casa, el router suele llevar dentro el switch y el punto de acceso WiFi</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>🔀 Switch (conmutador)</h4><p>El centro de la red local: envía cada mensaje <b>solo</b> al aparato al que va dirigido. El antiguo <b>hub</b> lo enviaba a todos.</p></div>
+    <div class="card"><h4>📶 Punto de acceso WiFi</h4><p>Hace lo mismo que el switch, pero sin cables.</p></div>
+    <div class="card"><h4>🌐 Router (encaminador)</h4><p>Une <b>redes distintas</b>, por ejemplo tu casa con Internet. Separa la parte privada (LAN) de la pública (WAN) y decide por dónde va cada paquete.</p></div>
+    <div class="card"><h4>📡 Módem / cablemódem</h4><p>Adapta la señal al cable del proveedor: ADSL/VDSL por el cable del teléfono o DOCSIS por el coaxial.</p></div>
+    <div class="card"><h4>💡 Transceptor de fibra</h4><p>Convierte la señal eléctrica en luz, y al revés.</p></div>
+  </div>
+
+  <h3>Topologías: cómo se colocan los cables</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 660 150" width="660" role="img" aria-label="Topologías bus, anillo, estrella y árbol">
+      <g><line class="ln" x1="15" y1="70" x2="145" y2="70"/>
+        <circle cx="35" cy="40" r="9" class="bx"/><line class="ln" x1="35" y1="49" x2="35" y2="70"/>
+        <circle cx="80" cy="100" r="9" class="bx"/><line class="ln" x1="80" y1="70" x2="80" y2="91"/>
+        <circle cx="125" cy="40" r="9" class="bx"/><line class="ln" x1="125" y1="49" x2="125" y2="70"/>
+        <text x="80" y="140" text-anchor="middle" font-weight="700">Bus</text></g>
+      <g transform="translate(165 0)"><circle cx="70" cy="70" r="40" fill="none" class="ln"/>
+        <circle cx="70" cy="30" r="9" class="bx"/><circle cx="110" cy="70" r="9" class="bx"/><circle cx="70" cy="110" r="9" class="bx"/><circle cx="30" cy="70" r="9" class="bx"/>
+        <text x="70" y="140" text-anchor="middle" font-weight="700">Anillo</text></g>
+      <g transform="translate(330 0)"><line class="ln" x1="70" y1="70" x2="25" y2="30"/><line class="ln" x1="70" y1="70" x2="115" y2="30"/><line class="ln" x1="70" y1="70" x2="25" y2="110"/><line class="ln" x1="70" y1="70" x2="115" y2="110"/>
+        <rect x="55" y="58" width="30" height="24" rx="4" style="fill:var(--c-si)"/>
+        <circle cx="25" cy="30" r="9" class="bx"/><circle cx="115" cy="30" r="9" class="bx"/><circle cx="25" cy="110" r="9" class="bx"/><circle cx="115" cy="110" r="9" class="bx"/>
+        <text x="70" y="140" text-anchor="middle" font-weight="700">Estrella ⭐</text></g>
+      <g transform="translate(495 0)"><rect x="60" y="10" width="30" height="20" rx="4" style="fill:var(--c-si)"/>
+        <line class="ln" x1="75" y1="30" x2="35" y2="60"/><line class="ln" x1="75" y1="30" x2="115" y2="60"/>
+        <rect x="20" y="60" width="30" height="20" rx="4" style="fill:var(--c-si)"/><rect x="100" y="60" width="30" height="20" rx="4" style="fill:var(--c-si)"/>
+        <line class="ln" x1="35" y1="80" x2="15" y2="105"/><line class="ln" x1="35" y1="80" x2="55" y2="105"/><line class="ln" x1="115" y1="80" x2="95" y2="105"/><line class="ln" x1="115" y1="80" x2="135" y2="105"/>
+        <circle cx="15" cy="110" r="7" class="bx"/><circle cx="55" cy="110" r="7" class="bx"/><circle cx="95" cy="110" r="7" class="bx"/><circle cx="135" cy="110" r="7" class="bx"/>
+        <text x="75" y="140" text-anchor="middle" font-weight="700">Árbol</text></g>
+    </svg>
+    <figcaption>Los círculos son ordenadores; los rectángulos azules, switches</figcaption>
+  </figure>
+  <div class="tw"><table>
+    <tr><th>Topología</th><th>Cómo funciona</th><th>Problema</th></tr>
+    <tr><td><b>Bus</b></td><td>Un único cable compartido por todos</td><td>Si dos hablan a la vez chocan (colisión); si se corta el cable, cae toda la red</td></tr>
+    <tr><td><b>Anillo</b></td><td>Hablan por turnos, pasándose un «testigo» (token)</td><td>Si se corta, cae toda; cuesta encontrar dónde está el fallo</td></tr>
+    <tr><td><b>Estrella</b> ⭐ (la más usada)</td><td>Todos conectados a un switch central</td><td>Solo cae si falla el centro</td></tr>
+    <tr><td><b>Árbol</b></td><td>Varias estrellas unidas entre sí</td><td>Si cae un switch, se queda aislada su rama</td></tr>
+  </table></div>
+
+  <h3>Medios de transmisión: por dónde viajan los datos</h3>
+  <div class="tw"><table>
+    <tr><th>Medio</th><th>En qué consiste</th></tr>
+    <tr><td>Par <b>sin</b> trenzar (RJ-11)</td><td>El cable del teléfono fijo y el ADSL. Le afecta mucho el «ruido» eléctrico.</td></tr>
+    <tr><td>Par <b>trenzado</b> (RJ-45)</td><td>El cable de red normal (Ethernet). Los hilos van enroscados por parejas para protegerse de interferencias.</td></tr>
+    <tr><td>Coaxial</td><td>El de la antena de la tele y el cable (DOCSIS 3.1, hasta 10 Gb/s). Lo está sustituyendo la fibra.</td></tr>
+    <tr><td>Fibra óptica</td><td>Envía <b>luz</b> por un hilo de vidrio. No le afectan las interferencias eléctricas. Multimodo (menos de 1 km, barata) y monomodo (hasta 400 km).</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Categoría del cable</th><th>Velocidad</th><th>MHz</th></tr>
+    <tr><td>Cat 3</td><td>10 Mb/s</td><td>16</td></tr>
+    <tr><td>Cat 5 / 5e</td><td>100 Mb/s (1 Gb/s con los 4 pares)</td><td>100</td></tr>
+    <tr><td>Cat 6</td><td>1 Gb/s a 100 m (10 Gb/s en distancias cortas)</td><td>250</td></tr>
+    <tr><td>Cat 6a</td><td>10 Gb/s a 100 m</td><td>500</td></tr>
+    <tr><td>Cat 7</td><td>Como la 6a; conectores TERA, GG45 o ARJ45</td><td>600</td></tr>
+    <tr><td>Cat 8</td><td>40 Gb/s a 30 m</td><td>2000</td></tr>
+  </table></div>
+  <p><b>Protección contra interferencias:</b> U = sin protección · F = lámina de aluminio · S = malla. Se escribe «global/por par». Ejemplos: <b>UTP</b> (sin nada), <b>FTP</b> (lámina en cada par), <b>S/FTP</b> (malla para todo + lámina en cada par).</p>
+
+  <h3>Cable RJ-45: el orden de los colores</h3>
+  <div class="tw"><table class="centro-datos">
+    <tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><td><b>T-568A</b></td><td>⬜🟩</td><td>🟩</td><td>⬜🟧</td><td>🟦</td><td>⬜🟦</td><td>🟧</td><td>⬜🟫</td><td>🟫</td></tr>
+    <tr><td><b>T-568B</b></td><td>⬜🟧</td><td>🟧</td><td>⬜🟩</td><td>🟦</td><td>⬜🟦</td><td>🟩</td><td>⬜🟫</td><td>🟫</td></tr>
+  </table></div>
+  <div class="box truco">De A a B solo se intercambian el <b>verde</b> y el <b>naranja</b>.<br><b>Paralelo</b> (igual en los dos extremos): ordenador ↔ switch.<br><b>Cruzado</b> (A en un extremo y B en el otro): ordenador ↔ ordenador o switch ↔ switch.<br>Hoy los switches cruzan solos si hace falta (auto MDI-X).</div>
+
+  <h3>WiFi (norma IEEE 802.11)</h3>
+  <div class="tw"><table>
+    <tr><th>Estándar</th><th>Banda</th><th>Máximo teórico</th></tr>
+    <tr><td>802.11b</td><td>2,4 GHz</td><td>11 Mb/s</td></tr>
+    <tr><td>802.11g</td><td>2,4 GHz</td><td>54 Mb/s</td></tr>
+    <tr><td>802.11n</td><td>2,4 / 5 GHz</td><td>600 Mb/s (150 por antena)</td></tr>
+    <tr><td>WiFi 5 · 802.11ac</td><td>5 GHz</td><td>~7 Gb/s</td></tr>
+    <tr><td>WiFi 6 / 6E · 802.11ax</td><td>2,4 / 5 / 6 GHz</td><td>9,6 Gb/s; seguridad WPA3; varios aparatos a la vez</td></tr>
+    <tr><td>WiFi 7 · 802.11be</td><td>2,4 / 5 / 6 GHz</td><td>46 Gb/s; canales de 320 MHz</td></tr>
+  </table></div>
+  <p class="muted">En la vida real se consigue más o menos un tercio de la velocidad teórica.</p>
+
+  <h3>Servicios de la red</h3>
+  <ul>
+    <li><b>Cliente/servidor:</b> un ordenador (servidor) ofrece algo y los demás (clientes) lo piden. Tipos de servidor: de archivos, de impresión, de correo, web, de base de datos, FTP y proxy. La alternativa es <b>P2P</b>, donde todos son iguales.</li>
+    <li><b>DNS</b>: la «agenda de contactos» de Internet. Traduce nombres a IP (<code>google.com → 142.250…</code>). Lo puedes probar con <code>ping dominio</code>.</li>
+    <li><b>DHCP</b>: reparte automáticamente a cada aparato su IP, máscara, puerta de enlace y DNS al conectarse. Se acuerda de qué IP dio a cada MAC durante un tiempo (<i>lease</i>).</li>
+  </ul>
+
+  <h3>El modelo TCP/IP: 4 capas, como un sobre dentro de otro</h3>
+  <div class="box analog">Para enviar un mensaje, cada capa lo mete en su propio «sobre» con sus datos y se lo pasa a la capa de abajo. Al llegar, el receptor abre los sobres en orden inverso.</div>
+  <div class="stack" style="max-width:640px">
+    <div style="background:#5f3dc4"><b>Aplicación</b>: el servicio que usas (HTTP para la web, DNS, correo…)</div>
+    <div style="background:#1971c2"><b>Transporte</b>: TCP o UDP · los <b>puertos</b> (0–65535) dicen a qué programa va. Hasta el 1024 están reservados</div>
+    <div style="background:#0c8599"><b>Internet</b>: la dirección <b>IP</b> · los routers eligen el camino entre redes</div>
+    <div style="background:#2b8a3e"><b>Acceso a la red</b>: la <b>MAC</b> · ARP · los switches · dentro de la red local</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h4>TCP 📦✅</h4><p>Fiable, como un paquete con acuse de recibo: ordena los datos, detecta errores y pide que se reenvíen, quita duplicados y evita atascos. Para la web y el correo.</p></div>
+    <div class="card"><h4>UDP 🚀</h4><p>Rápido y sin comprobaciones: si se pierde algo, no lo pide otra vez. Para videollamadas y juegos en tiempo real.</p></div>
+  </div>
+
+  <h3>La MAC y el protocolo ARP</h3>
+  <p>La <b>MAC</b> es el «número de serie» de cada tarjeta de red: viene de fábrica y no se repite. Son 48 bits escritos en 6 parejas hexadecimales, por ejemplo <code>E1:AC:30:00:6F:A7</code>. Las 3 primeras parejas son del <b>fabricante</b> y las 3 últimas identifican la <b>tarjeta</b>.</p>
+  <p>Problema: tú sabes la <b>IP</b> del otro ordenador, pero dentro de la red local hace falta su <b>MAC</b>. Para averiguarla está <b>ARP</b>:</p>
+  <figure class="svg">
+    <svg viewBox="0 0 600 190" width="600" role="img" aria-label="ARP: A pregunta a todos y B responde con su MAC">
+      <defs><marker id="s2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--text)"/></marker></defs>
+      <g font-size="12">
+        <rect x="20" y="10" width="110" height="34" rx="6" class="bx"/><text x="75" y="31" text-anchor="middle" font-weight="700">💻 A</text>
+        <rect x="245" y="10" width="110" height="34" rx="6" class="bx"/><text x="300" y="31" text-anchor="middle" font-weight="700">💻 C</text>
+        <rect x="470" y="10" width="110" height="34" rx="6" class="bx"/><text x="525" y="31" text-anchor="middle" font-weight="700">💻 B</text>
+        <path d="M75 44 V180 M300 44 V180 M525 44 V180" style="stroke:var(--muted)" stroke-dasharray="5 5"/>
+        <path d="M75 78 H296" style="stroke:var(--text)" stroke-width="1.5" marker-end="url(#s2-a)"/><path d="M300 78 H521" style="stroke:var(--text)" stroke-width="1.5" marker-end="url(#s2-a)"/>
+        <text x="300" y="66" text-anchor="middle">1. A TODOS (broadcast FF:FF:FF:FF:FF:FF): «¿quién tiene la IP 192.168.1.20?»</text>
+        <text x="300" y="98" text-anchor="middle" font-size="11" style="fill:var(--muted)">C no es, así que lo ignora</text>
+        <path d="M525 128 H79" style="stroke:var(--c-si)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#s2-a)"/>
+        <text x="300" y="120" text-anchor="middle" style="fill:var(--c-si)" font-weight="700">2. B responde solo a A: «soy yo, mi MAC es E1:AC:30:00:6F:A7»</text>
+        <text x="300" y="164" text-anchor="middle">3. A y B lo apuntan en su <tspan font-weight="700">tabla ARP</tspan> para la próxima vez (<tspan font-family="Consolas,monospace">arp -a</tspan>)</text>
+      </g>
+    </svg>
+  </figure>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué cable usas para unir dos switches antiguos?</summary><div>Uno cruzado (T-568A en un extremo y T-568B en el otro).</div></details>
+    <details><summary>¿Qué diferencia hay entre switch y router?</summary><div>El switch conecta aparatos de la misma red (usa la MAC). El router conecta redes distintas (usa la IP).</div></details>
+    <details><summary>¿Por qué a la fibra no le afectan las interferencias?</summary><div>Porque transmite luz, no electricidad.</div></details>
+    <details><summary>Una videollamada, ¿usa TCP o UDP?</summary><div>UDP: importa más la rapidez que recuperar cada dato perdido.</div></details>
+  </div>
+  <p class="fuente">Fuente: U2 - Tipos y arquitectura de redes locales.pdf (p. 3–19)</p>
+</section>
+
+<!-- ============ 5. IP ============ -->
+<section class="tema" id="ip" data-unit="U2 · Redes locales" data-short="5. Direcciones IP y subredes">
+  <h2>5. Direcciones IP, máscaras y subredes</h2>
+  <p class="sub">U2 · La parte más práctica del examen: domina el método</p>
+
+  <div class="box idea"><b class="t">En una frase</b>La <b>IP</b> es la dirección de un aparato en la red. Son <b>32 bits</b>, que se escriben como 4 números del 0 al 255 (por ejemplo 192.168.1.25). La <b>máscara</b> dice qué parte de la IP es la <b>red</b> y qué parte es el <b>equipo</b>.</div>
+  <div class="box analog">Como una dirección postal: la <b>calle</b> es la red y el <b>número del portal</b> es el equipo. Todos los vecinos de la misma calle comparten la parte de red.</div>
+
+  <h3>Paso a paso: pasar un número a binario</h3>
+  <p>Cada número de la IP ocupa 8 bits. Cada posición vale el doble que la de su derecha. Para pasar a binario, ve de izquierda a derecha: si el valor de la casilla <b>cabe</b> en lo que te queda, pon un 1 y réstalo; si no cabe, pon un 0.</p>
+  <figure class="svg">
+    <svg viewBox="0 0 600 150" width="600" role="img" aria-label="192 en binario es 11000000">
+      <g font-size="13" text-anchor="middle">
+        <text x="40" y="34" font-weight="700" text-anchor="start">valor</text>
+        <text x="40" y="74" font-weight="700" text-anchor="start">192 →</text>
+        <g><rect x="110" y="16" width="56" height="28" class="bx"/><rect x="166" y="16" width="56" height="28" class="bx"/><rect x="222" y="16" width="56" height="28" class="bx"/><rect x="278" y="16" width="56" height="28" class="bx"/><rect x="334" y="16" width="56" height="28" class="bx"/><rect x="390" y="16" width="56" height="28" class="bx"/><rect x="446" y="16" width="56" height="28" class="bx"/><rect x="502" y="16" width="56" height="28" class="bx"/></g>
+        <text x="138" y="35">128</text><text x="194" y="35">64</text><text x="250" y="35">32</text><text x="306" y="35">16</text><text x="362" y="35">8</text><text x="418" y="35">4</text><text x="474" y="35">2</text><text x="530" y="35">1</text>
+        <g><rect x="110" y="54" width="56" height="34" style="fill:#fff3bf;stroke:#e0a100"/><rect x="166" y="54" width="56" height="34" style="fill:#fff3bf;stroke:#e0a100"/><rect x="222" y="54" width="56" height="34" style="fill:var(--panel);stroke:var(--line)"/><rect x="278" y="54" width="56" height="34" style="fill:var(--panel);stroke:var(--line)"/><rect x="334" y="54" width="56" height="34" style="fill:var(--panel);stroke:var(--line)"/><rect x="390" y="54" width="56" height="34" style="fill:var(--panel);stroke:var(--line)"/><rect x="446" y="54" width="56" height="34" style="fill:var(--panel);stroke:var(--line)"/><rect x="502" y="54" width="56" height="34" style="fill:var(--panel);stroke:var(--line)"/></g>
+        <g font-size="18" font-weight="700" font-family="Consolas,monospace"><text x="138" y="78" style="fill:#5c4400">1</text><text x="194" y="78" style="fill:#5c4400">1</text><text x="250" y="78">0</text><text x="306" y="78">0</text><text x="362" y="78">0</text><text x="418" y="78">0</text><text x="474" y="78">0</text><text x="530" y="78">0</text></g>
+        <text x="300" y="116">¿Cabe 128 en 192? Sí → 1, quedan 64. ¿Cabe 64 en 64? Sí → 1, quedan 0. El resto, 0.</text>
+        <text x="300" y="138" font-weight="700" style="fill:var(--c-si)">192 = 128 + 64 = 11000000</text>
+      </g>
+    </svg>
+  </figure>
+
+  <h3>Red y equipo dentro de la IP</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 620 150" width="620" role="img" aria-label="IP 192.168.1.25 con máscara /24 dividida en parte de red y parte de equipo">
+      <g font-family="Consolas,monospace" font-size="15" text-anchor="middle">
+        <rect x="20" y="20" width="438" height="40" rx="6" style="fill:#d0ebff;stroke:#1c7ed6" stroke-width="2"/>
+        <rect x="458" y="20" width="142" height="40" rx="6" style="fill:#fff3bf;stroke:#e0a100" stroke-width="2"/>
+        <text x="90" y="46">192</text><text x="160" y="46">.</text><text x="230" y="46">168</text><text x="300" y="46">.</text><text x="380" y="46">1</text><text x="458" y="46">.</text><text x="530" y="46">25</text>
+        <text x="20" y="90" text-anchor="start" font-size="12" font-family="Segoe UI,sans-serif">máscara</text>
+        <text x="239" y="90">255.255.255</text><text x="530" y="90">.0</text>
+      </g>
+      <g font-size="12.5" text-anchor="middle" font-weight="700">
+        <text x="239" y="120" style="fill:#1864ab">RED (bits de la máscara a 1) → 192.168.1</text>
+        <text x="530" y="120" style="fill:#8f5d00">EQUIPO (a 0) → 25</text>
+        <text x="310" y="144" font-weight="400" style="fill:var(--muted)">/24 significa que los 24 primeros bits son de red</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>Dirección de red</h4><p>La parte de equipo <b>toda a 0</b>: 192.168.1.<b>0</b>. Es el «nombre» de la red; no se da a ningún aparato.</p></div>
+    <div class="card"><h4>Broadcast (difusión)</h4><p>La parte de equipo <b>toda a 1</b>: 192.168.1.<b>255</b>. Un mensaje aquí llega a todos. Tampoco se da a ningún aparato.</p></div>
+    <div class="card"><h4>Equipos</h4><p>Todas las de en medio: de .1 a .254. Con <b>n</b> bits de equipo caben <b>2ⁿ − 2</b> equipos (restamos la de red y la de broadcast).</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Clase</th><th>Máscara</th><th>El primer número va de…</th></tr>
+    <tr><td>A</td><td>/8 · 255.0.0.0</td><td>1 a 126</td></tr>
+    <tr><td>B</td><td>/16 · 255.255.0.0</td><td>128 a 191</td></tr>
+    <tr><td>C</td><td>/24 · 255.255.255.0</td><td>192 a 223</td></tr>
+    <tr><td>D (multicast)</td><td>—</td><td>224 a 239</td></tr>
+  </table></div>
+  <div class="box ojo"><b>127.x.x.x</b> = loopback: el propio ordenador hablando consigo mismo, no se da a equipos. <b>169.254.x.x</b> = la tarjeta no consiguió una IP válida. El PDF de la U2 pone la clase B entre «127 y 191», pero el 127 está reservado: en las prácticas se responde «loopback».</div>
+
+  <h3>📝 El método paso a paso</h3>
+  <div class="flow">
+    <div class="st"><b>1</b>Pasa a binario la IP y la máscara (al menos el número «partido»)</div><div class="ar">→</div>
+    <div class="st"><b>2</b>Separa los bits de red de los de equipo</div><div class="ar">→</div>
+    <div class="st"><b>3</b>Equipo todo a 0 → <b>red</b></div><div class="ar">→</div>
+    <div class="st"><b>4</b>Equipo todo a 1 → <b>broadcast</b></div><div class="ar">→</div>
+    <div class="st"><b>5</b>Red + 1 = 1er equipo · Broadcast − 1 = último</div>
+  </div>
+  <div class="box truco"><b class="t">Atajo del «salto» (sin binario)</b>Mira el número de la máscara que no es ni 255 ni 0. Salto = <b>256 − ese número</b>. Las redes empiezan en múltiplos del salto.<br>
+  Ejemplo: 192.168.20.25 con máscara 255.255.255.240 → salto 256 − 240 = <b>16</b> → las redes empiezan en 0, 16, 32… → el 25 cae en la que empieza en <b>16</b>.<br>
+  Red 192.168.20.<b>16</b> · broadcast 192.168.20.<b>31</b> (la siguiente red − 1) · equipos del .17 al .30 (2⁴ − 2 = 14).</div>
+
+  <h3>Subredes: partir una red en trozos</h3>
+  <p>Para hacer <b>S subredes</b>, «roba» <b>k bits</b> de la parte de equipo, con <b>2ᵏ ≥ S</b>. Cada bit robado duplica el número de subredes y divide a la mitad los equipos de cada una.</p>
+  <figure class="svg">
+    <svg viewBox="0 0 620 120" width="620" role="img" aria-label="192.168.30.0/24 dividida en 4 subredes de 64 direcciones">
+      <g font-size="12" text-anchor="middle">
+        <rect x="20" y="20" width="145" height="44" style="fill:#d0ebff;stroke:#1c7ed6"/><rect x="165" y="20" width="145" height="44" style="fill:#d3f9d8;stroke:#2f9e44"/><rect x="310" y="20" width="145" height="44" style="fill:#fff3bf;stroke:#e0a100"/><rect x="455" y="20" width="145" height="44" style="fill:#ffe3e3;stroke:#e03131"/>
+        <g style="fill:#212529"><text x="92" y="38" font-weight="700">Subred 0</text><text x="92" y="55">.0 → .63</text><text x="237" y="38" font-weight="700">Subred 1</text><text x="237" y="55">.64 → .127</text><text x="382" y="38" font-weight="700">Subred 2</text><text x="382" y="55">.128 → .191</text><text x="527" y="38" font-weight="700">Subred 3</text><text x="527" y="55">.192 → .255</text></g>
+        <text x="20" y="84" text-anchor="start">0</text><text x="165" y="84">64</text><text x="310" y="84">128</text><text x="455" y="84">192</text><text x="600" y="84" text-anchor="end">255</text>
+        <text x="310" y="108" font-weight="700" style="fill:var(--c-si)">192.168.30.0/24 en 4 subredes → 2 bits robados → máscara /26 (255.255.255.192) → salto 64</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="tw"><table class="centro">
+    <tr><th>Subredes</th><th>Bits robados</th><th>Máscara (desde /24)</th><th>Salto</th><th>Equipos por subred</th></tr>
+    <tr><td>2</td><td>1</td><td>/25 · .128</td><td>128</td><td>126</td></tr>
+    <tr><td>3–4</td><td>2</td><td>/26 · .192</td><td>64</td><td>62</td></tr>
+    <tr><td>5–8</td><td>3</td><td>/27 · .224</td><td>32</td><td>30</td></tr>
+    <tr><td>9–16</td><td>4</td><td>/28 · .240</td><td>16</td><td>14</td></tr>
+    <tr><td>—</td><td>6</td><td>/30 · .252</td><td>4</td><td>2 (punto a punto)</td></tr>
+  </table></div>
+  <div class="box info"><b class="t">Ejemplo resuelto (práctica 2)</b>192.168.30.0/24 en 4 subredes → 2 bits → máscara 255.255.255.192, salto 64:<br>
+  · Subred 0: .0 (equipos .1–.62, broadcast .63)<br>· Subred 1: .64 (.65–.126, broadcast .127)<br>· Subred 2: .128 (.129–.190, broadcast .191)<br>· Subred 3: .192 (.193–.254, broadcast .255)<br>
+  Las subredes se numeran <b>desde la 0</b>, como en las soluciones del profesor: la subred <b>n</b> empieza en <b>n × salto</b> (la 2 empieza en 2 × 64 = 128).</div>
+  <div class="box ojo">¿Cuántos bits de equipo hacen falta para <b>7 equipos</b>? Con 3 bits: 2³ − 2 = 6 → <b>no llega</b>. Hacen falta <b>4 bits</b> → 14.</div>
+
+  <h3>🧮 Calculadora para practicar</h3>
+  <div class="card" id="calc">
+    <p>Escribe una IP y una máscara (formato /26 o 255.255.255.192). Primero resuélvelo a mano y después compruébalo aquí.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+      <input id="cip" value="192.168.20.25" style="flex:1 1 150px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+      <input id="cmask" value="/28" style="flex:0 1 160px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
+      <button class="iconbtn" id="cgo">Calcular</button>
+    </div>
+    <div id="cout"></div>
+  </div>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Pasa 168 a binario</summary><div>128 + 32 + 8 = 168 → 10101000.</div></details>
+    <details><summary>147.84.32.0 con máscara 255.255.255.252: red, broadcast y equipos</summary><div>Red .0, broadcast .3 y equipos .1 y .2.</div></details>
+    <details><summary>¿Cuántos equipos permite la máscara 255.255.240.0?</summary><div>Quedan 12 bits de equipo → 2¹² − 2 = 4094.</div></details>
+    <details><summary>200.10.57.0 en 3 subredes: ¿qué máscara?</summary><div>Hacen falta 2 bits (2² = 4 ≥ 3) → 255.255.255.192.</div></details>
+    <details><summary>¿Sirve 150.100.255.255 (clase B) para un equipo?</summary><div>No: es el broadcast de la red 150.100.0.0.</div></details>
+  </div>
+  <p class="fuente">Fuente: U2 (p. 20–21), «Prácticas IP_solución», «Consejos ejercicios IP»</p>
+</section>
+
+<!-- ============ 6. ENCAMINAMIENTO ============ -->
+<section class="tema" id="rutas" data-unit="U2 · Redes locales" data-short="6. Encaminamiento y NAT">
+  <h2>6. Tablas de encaminamiento y NAT</h2>
+  <p class="sub">U2 · Cómo sabe un router por dónde enviar cada paquete</p>
+
+  <div class="box idea"><b class="t">En una frase</b>Cada router tiene una <b>tabla de rutas</b>: una lista que dice «para llegar a <i>esta red</i>, entrégaselo a <i>este vecino</i>». Si el destino no aparece en la lista, usa la <b>ruta por defecto</b> (0.0.0.0), que normalmente lleva a Internet.</div>
+  <div class="box analog">Es como las señales de una rotonda: «Alicante → 2ª salida», «Elche → 3ª salida» y, para todo lo demás, «Todas las direcciones → 1ª salida».</div>
+
+  <h3>Un ejemplo con dibujo</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 640 210" width="640" role="img" aria-label="Red A conectada a R1, R1 a R2 por un enlace, R2 a la red B; R1 sale a Internet">
+      <g font-size="12">
+        <rect x="10" y="70" width="150" height="70" rx="10" style="fill:#d0ebff;stroke:#1c7ed6" stroke-width="2"/>
+        <text x="85" y="96" text-anchor="middle" font-weight="700" style="fill:#0b3a66">Red A</text><text x="85" y="114" text-anchor="middle" style="fill:#0b3a66">192.168.1.0/24</text><text x="85" y="130" text-anchor="middle" font-size="10.5" style="fill:#0b3a66">💻 💻 💻</text>
+        <path class="ln" d="M160 105 H230"/>
+        <circle cx="260" cy="105" r="30" style="fill:#e8590c"/><text x="260" y="110" text-anchor="middle" font-weight="700" style="fill:#fff">R1</text>
+        <text x="196" y="96" text-anchor="middle" font-size="10.5">.1</text>
+        <path class="ln" d="M290 105 H370"/>
+        <text x="330" y="96" text-anchor="middle" font-size="10.5">10.0.0.0/30</text><text x="300" y="122" font-size="10.5">.1</text><text x="350" y="122" font-size="10.5">.2</text>
+        <circle cx="400" cy="105" r="30" style="fill:#e8590c"/><text x="400" y="110" text-anchor="middle" font-weight="700" style="fill:#fff">R2</text>
+        <path class="ln" d="M430 105 H480"/><text x="455" y="96" text-anchor="middle" font-size="10.5">.1</text>
+        <rect x="480" y="70" width="150" height="70" rx="10" style="fill:#d3f9d8;stroke:#2f9e44" stroke-width="2"/>
+        <text x="555" y="96" text-anchor="middle" font-weight="700" style="fill:#1b4d2b">Red B</text><text x="555" y="114" text-anchor="middle" style="fill:#1b4d2b">172.16.0.0/24</text><text x="555" y="130" text-anchor="middle" font-size="10.5" style="fill:#1b4d2b">💻 💻</text>
+        <path class="ln" d="M260 75 V40"/>
+        <path d="M228 38 a16 16 0 0 1 4 -28 a20 20 0 0 1 38 -4 a16 16 0 0 1 28 12 a13 13 0 0 1 -4 22 z" style="fill:var(--accent-soft);stroke:var(--muted)" stroke-width="1.5"/>
+        <text x="262" y="28" text-anchor="middle" font-weight="700">Internet</text>
+        <text x="320" y="190" text-anchor="middle" style="fill:var(--muted)">Los números pequeños (.1, .2) son las IP de cada router en esa red</text>
+      </g>
+    </svg>
+  </figure>
+  <p><b>Tabla de rutas de R1:</b></p>
+  <div class="tw"><table>
+    <tr><th>Red destino</th><th>Máscara</th><th>Puerta de enlace</th><th>Interfaz</th><th>¿Por qué?</th></tr>
+    <tr><td>192.168.1.0</td><td>255.255.255.0</td><td>192.168.1.1</td><td>192.168.1.1</td><td>Directa: R1 está en la Red A</td></tr>
+    <tr><td>10.0.0.0</td><td>255.255.255.252</td><td>10.0.0.1</td><td>10.0.0.1</td><td>Directa: el enlace con R2 también es una red</td></tr>
+    <tr><td>172.16.0.0</td><td>255.255.255.0</td><td><b>10.0.0.2</b> (R2)</td><td>10.0.0.1</td><td>No está conectada a R1: se la paso al vecino R2</td></tr>
+    <tr><td>0.0.0.0</td><td>0.0.0.0</td><td>router de Internet</td><td>la IP de R1 hacia Internet</td><td>Todo lo demás, a Internet (siempre la última)</td></tr>
+  </table></div>
+  <div class="tw"><table>
+    <tr><th>Columna</th><th>Qué poner</th></tr>
+    <tr><td><b>Red destino</b></td><td>La dirección de red + su máscara. El objetivo es llegar a <b>redes</b>, no a routers.</td></tr>
+    <tr><td><b>Puerta de enlace</b></td><td>La IP del <b>router vecino</b> al que entrego el paquete (tiene que estar en una red mía). Si la red es directa: mi propia IP (o «directo»; en Linux, 0.0.0.0).</td></tr>
+    <tr><td><b>Interfaz</b></td><td>Siempre una IP <b>de este mismo router</b>: la «puerta» por la que sale el paquete.</td></tr>
+  </table></div>
+
+  <h3>📝 La receta del profesor</h3>
+  <div class="flow">
+    <div class="st"><b>1</b>Redes <b>directas</b> (donde el router tiene IP): puerta de enlace = interfaz = su IP</div><div class="ar">→</div>
+    <div class="st"><b>2</b>Las demás redes: puerta de enlace = el <b>router vecino</b> que lleva hacia ellas</div><div class="ar">→</div>
+    <div class="st"><b>3</b>Al final, <b>0.0.0.0</b> hacia el router que da salida a Internet</div><div class="ar">→</div>
+    <div class="st"><b>4</b>Simplifica: quita las redes que ya van por la ruta por defecto</div>
+  </div>
+  <div class="box ojo">Los enlaces <b>punto a punto</b> entre routers (/30, solo 2 equipos) <b>también son redes</b>: ¡inclúyelos! Y elige siempre el camino que pasa por <b>menos routers</b>.</div>
+  <p>Comandos para ver la tabla: <code>route print</code> (Windows) · <code>route -n</code> o <code>netstat -rn</code> (Linux).</p>
+
+  <h3>NAT: muchas IP privadas detrás de una pública</h3>
+  <div class="box idea"><b class="t">En una frase</b>Los aparatos de tu casa tienen IP <b>privadas</b> (192.168.x.x) que no sirven en Internet. El router tiene una IP <b>pública</b> y hace de intermediario: cambia la dirección de cada paquete al salir y la vuelve a cambiar al entrar.</div>
+  <div class="box analog">Es como la recepción de un hotel: desde fuera solo se conoce el número del hotel (IP pública). La recepción sabe a qué habitación (IP privada) pasar cada llamada.</div>
+  <div class="grid">
+    <div class="card"><h4>NAT dinámico (salir)</h4><p>Tú abres una conexión hacia fuera. El router apunta «puerto 2020 de mi IP pública = tu IP y puerto» y te pasa la respuesta cuando llega. Es automático.</p></div>
+    <div class="card"><h4>NAT estático (abrir puertos)</h4><p>Para que te conecten <b>desde fuera</b> (por ejemplo, a un servidor web en casa) se configura a mano: <code>IP_pública:80 → 192.168.1.10:80</code>.</p></div>
+  </div>
+  <div class="flow">
+    <div class="st">💻 PC 192.168.2.68:1025</div><div class="ar">→</div>
+    <div class="st">R1 cambia el origen por su IP pública: <b>163.124.2.14:2020</b></div><div class="ar">→</div>
+    <div class="st">R2 recibe en 64.63.171.8:80 → NAT estático</div><div class="ar">→</div>
+    <div class="st">🖥️ Servidor 10.0.0.2:80</div>
+  </div>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Qué se pone en la columna «interfaz»?</summary><div>Una IP del propio router: la de la tarjeta por la que sale el paquete.</div></details>
+    <details><summary>¿Por qué la ruta 0.0.0.0 va la última?</summary><div>Porque se usa cuando no coincide ninguna otra: es «todo lo demás».</div></details>
+    <details><summary>En el dibujo, ¿qué puerta de enlace pondría R2 para llegar a la Red A?</summary><div>10.0.0.1 (la IP de R1 en el enlace que comparten).</div></details>
+    <details><summary>Quiero que desde Internet entren a mi web casera. ¿Qué NAT configuro?</summary><div>NAT estático (redirección de puertos) del puerto 80 de la IP pública a la IP privada del servidor.</div></details>
+  </div>
+  <p class="fuente">Fuente: U2 (p. 22–25), «Consejos ejercicios IP», encaminamiento1–3</p>
+</section>
+
+<!-- ============ 7. IPv6 ============ -->
+<section class="tema" id="ipv6" data-unit="U2 · Redes locales" data-short="7. IPv6">
+  <h2>7. IPv6</h2>
+  <p class="sub">U2 · La nueva versión de las direcciones IP</p>
+  <div class="box idea"><b class="t">En una frase</b>Con IPv4 solo hay unos 4300 millones de direcciones, y se han acabado. <b>IPv6</b> usa <b>128 bits</b>, que dan direcciones de sobra para que cada aparato del mundo tenga la suya, pública y única.</div>
+  <div class="grid">
+    <div class="card"><h4>Cómo se escribe</h4><p>8 grupos de 4 dígitos <b>hexadecimales</b> (0–9 y a–f), separados por «:».<br><code>2001:0db8:85a3:08d3:1319:8a2e:0370:7334</code></p></div>
+    <div class="card"><h4>Red y equipo</h4><p>Normalmente <b>64 bits de red + 64 de equipo</b>. De los de red, 48 son para el proveedor y 16 para tus subredes.</p></div>
+  </div>
+  <h3>Cómo abreviar una dirección, paso a paso</h3>
+  <div class="flow">
+    <div class="st"><b>Original</b><code>2001:0db8:0000:0000:0000:0000:1428:57ab</code></div><div class="ar">→</div>
+    <div class="st"><b>1. Quita los ceros de la izquierda</b> de cada grupo<code>2001:db8:0:0:0:0:1428:57ab</code></div><div class="ar">→</div>
+    <div class="st"><b>2. Cambia un bloque de ceros seguidos por ::</b><code>2001:db8::1428:57ab</code></div>
+  </div>
+  <div class="box ojo">El <code>::</code> solo se puede usar <b>una vez</b>: si no, no se sabría cuántos ceros hay en cada hueco.
+<pre class="code" style="margin:8px 0 0">2001:0db8:0000:0000:1319:0000:0000:7344
+2001:db8::1319:0:0:7344     <span class="s">✔ correcto</span>
+2001:db8::1319::7344        <span class="k">✘ incorrecto (dos ::)</span></pre></div>
+  <div class="tw"><table>
+    <tr><th>En IPv4…</th><th>En IPv6…</th></tr>
+    <tr><td>Broadcast</td><td><b>No existe</b>: se usa multicast (a un grupo) y anycast</td></tr>
+    <tr><td>ARP</td><td><b>NDP</b> (Neighbor Discovery)</td></tr>
+    <tr><td>DHCP</td><td><b>SLAAC</b>: el aparato se configura solo con el prefijo que anuncia el router</td></tr>
+    <tr><td>NAT</td><td>No hace falta: todos tienen IP pública (GUA) y el cortafuegos protege</td></tr>
+    <tr><td>127.0.0.1</td><td><code>::1</code></td></tr>
+    <tr><td>0.0.0.0</td><td><code>::</code></td></tr>
+    <tr><td>IP privadas</td><td>ULA <code>fc00::/7</code></td></tr>
+    <tr><td>—</td><td>Link-local <code>fe80::/10</code> (todas las tarjetas tienen una)</td></tr>
+  </table></div>
+  <p>Una IPv4 escrita en IPv6: <code>192.168.12.4 → ::FFFF:C0A8:0C04</code>. Hoy conviven las dos (<b>doble pila</b>) y se intenta primero IPv6.</p>
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>Abrevia 2001:0DB8:0000:0000:0000:0000:1428:57ab</summary><div>2001:DB8::1428:57ab</div></details>
+    <details><summary>¿Qué sustituye a ARP en IPv6?</summary><div>NDP (Neighbor Discovery Protocol).</div></details>
+    <details><summary>¿Cuántos bits tiene una dirección IPv6? ¿Y una IPv4?</summary><div>128 y 32.</div></details>
+  </div>
+  <p class="fuente">Fuente: U2 (p. 26–28)</p>
+</section>
+
+<!-- ============ 8. SO ============ -->
+<section class="tema" id="so" data-unit="U3 · Sistemas operativos" data-short="8. Sistemas operativos">
+  <h2>8. Introducción a los sistemas operativos</h2>
+  <p class="sub">U3 · Qué es un sistema operativo, tipos, archivos, comandos y particiones</p>
+
+  <div class="box idea"><b class="t">En una frase</b>El <b>sistema operativo</b> (SO) es el programa que hace de <b>intermediario</b> entre tú (y tus programas) y el hardware. Reparte el procesador, la memoria y los discos, y hace que todo sea fácil de usar. Habla con cada pieza mediante sus <b>drivers</b> (controladores).</div>
+  <figure class="svg">
+    <svg viewBox="0 0 520 210" width="520" role="img" aria-label="Capas: usuario, aplicaciones, sistema operativo y hardware">
+      <g font-size="13" text-anchor="middle">
+        <rect x="110" y="8" width="300" height="38" rx="8" style="fill:#e7f5ff;stroke:#1c7ed6"/><text x="260" y="32" style="fill:#0b3a66">🧑 Tú (el usuario)</text>
+        <rect x="80" y="56" width="360" height="40" rx="8" style="fill:#d0ebff;stroke:#1c7ed6"/><text x="260" y="81" style="fill:#0b3a66">Aplicaciones: navegador, Word, juegos…</text>
+        <rect x="50" y="106" width="420" height="46" rx="8" style="fill:#1c7ed6"/><text x="260" y="128" font-weight="700" style="fill:#fff">Sistema operativo (Windows, Linux, macOS)</text><text x="260" y="145" font-size="11.5" style="fill:#fff">gestiona procesos, memoria, archivos y usuarios · drivers</text>
+        <rect x="20" y="162" width="480" height="40" rx="8" style="fill:#343a40"/><text x="260" y="187" style="fill:#fff">Hardware: CPU, RAM, discos, tarjeta de red…</text>
+      </g>
+    </svg>
+  </figure>
+  <p>El SO es lo primero que se carga en la RAM al encender: la BIOS/UEFI busca su <b>cargador de arranque</b> en el disco y lo pone en marcha.</p>
+
+  <h3>Cómo han evolucionado</h3>
+  <div class="flow">
+    <div class="st"><b>Serie</b> (años 40–50)<br>Sin SO: un programa cada vez</div><div class="ar">→</div>
+    <div class="st"><b>Lotes</b> (50)<br>Un «monitor» encadena los trabajos</div><div class="ar">→</div>
+    <div class="st"><b>Multiprogramación</b> (60)<br>Mientras uno espera al disco, otro usa la CPU</div><div class="ar">→</div>
+    <div class="st"><b>Tiempo compartido</b><br>Cada programa usa la CPU un ratito (<i>quantum</i>) y se turnan</div><div class="ar">→</div>
+    <div class="st"><b>Multiprocesador</b><br>Varias CPU a la vez de verdad</div>
+  </div>
+  <div class="box analog">El <b>quantum</b> es como un profesor que atiende a cada alumno 1 minuto por turno: van tan rápido que parece que atiende a todos a la vez.</div>
+
+  <h3>Qué hace y de qué tipos hay</h3>
+  <div class="grid">
+    <div class="card"><h4>⚙️ Procesos</h4><p>Crear, parar, reanudar y cerrar programas, y que se comuniquen.</p></div>
+    <div class="card"><h4>🧠 Memoria</h4><p>Qué parte de la RAM usa cada programa.</p></div>
+    <div class="card"><h4>👥 Usuarios</h4><p>Cuentas, roles y permisos.</p></div>
+    <div class="card"><h4>🔌 Hardware</h4><p>Con los drivers. También controla errores, seguridad y que dos programas no usen lo mismo a la vez.</p></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Según…</th><th>Tipos</th></tr>
+    <tr><td>Usuarios</td><td>Monousuario / <b>multiusuario</b> (varios a la vez)</td></tr>
+    <tr><td>Tareas</td><td>Monotarea / <b>multitarea</b></td></tr>
+    <tr><td>Procesadores</td><td>Monoproceso (simula con el quantum) / <b>multiproceso</b> (de verdad a la vez)</td></tr>
+    <tr><td>Cómo da servicio</td><td>Centralizado (un ordenador central y «terminales tontos») / distribuido (varias máquinas que parecen una)</td></tr>
+    <tr><td>Licencia</td><td>Propietario / <b>libre</b> (4 libertades: usar, estudiar y modificar, distribuir, mejorar y publicar)</td></tr>
+    <tr><td>Otros</td><td>De tiempo real (coches, aviones), en red, cliente o de escritorio</td></tr>
+  </table></div>
+
+  <h3>Los SO actuales</h3>
+  <div class="grid">
+    <div class="card"><h4>🪟 Windows</h4><p>Propietario (Microsoft). Los actuales vienen de <b>Windows NT</b>: XP = NT 5.1, 7 = NT 6.1, 10, 11. Para servidores: Windows Server.</p></div>
+    <div class="card"><h4>🐧 GNU/Linux</h4><p>Núcleo de Linus Torvalds (1991), licencia libre <b>GPL</b>. Se reparte en <b>distribuciones</b> (Ubuntu, Debian…). El escritorio gráfico <b>no</b> forma parte del SO: se puede elegir.</p></div>
+    <div class="card"><h4>🅤 UNIX</h4><p>Años 70. Familias: BSD (donde nació TCP/IP), AIX (IBM), Solaris (Oracle) y HP-UX.</p></div>
+    <div class="card"><h4>🍎 macOS</h4><p>Basado en FreeBSD (Unix). Hoy solo funciona en procesadores ARM (Apple M).</p></div>
+    <div class="card"><h4>📱 Móviles</h4><p>iOS (Apple), <b>Android</b> (basado en Linux) y HarmonyOS NEXT (Huawei).</p></div>
+  </div>
+
+  <h3>Sistemas de archivos: cómo se organiza el disco</h3>
+  <div class="tw"><table>
+    <tr><th>Sistema</th><th>Dónde</th><th>Claves</th></tr>
+    <tr><td><b>FAT32</b></td><td>Windows, memorias USB</td><td>Sin permisos; ningún archivo puede pasar de <b>4 GB</b>; se fragmenta mucho</td></tr>
+    <tr><td><b>NTFS</b></td><td>Windows</td><td>Permisos, archivos de más de 4 GB y <b>journaling</b>: un «diario» que evita que se estropee con un apagón</td></tr>
+    <tr><td><b>ext2/3/4</b></td><td>Linux</td><td>Journaling desde ext3; ext4 admite archivos de 16 TB</td></tr>
+    <tr><td>XFS · JFS · Btrfs</td><td>Linux</td><td>Archivos grandes · servidores · tolerancia a fallos y SSD</td></tr>
+    <tr><td><b>APFS</b></td><td>macOS</td><td>Moderno, pensado para SSD</td></tr>
+  </table></div>
+  <p>Windows <b>no</b> distingue mayúsculas en los nombres; Linux <b>sí</b> (<code>archivo ≠ Archivo</code>). Atributos de Windows: S (sistema), H (oculto; en Linux se pone un punto delante del nombre), R (solo lectura) y D (directorio).</p>
+
+  <h3>Carpetas y rutas</h3>
+  <figure class="svg">
+    <svg viewBox="0 0 600 210" width="600" role="img" aria-label="Árbol de directorios de Linux con una ruta absoluta y una relativa">
+      <g font-size="13" font-family="Consolas,monospace">
+        <path class="ln" d="M40 34 V180 M40 70 H70 M40 180 H70 M90 80 V150 M90 116 H140 M90 150 H140 M154 126 V160 H240 M256 168 V190 H276"/>
+        <text x="30" y="28" font-weight="700">/</text><text x="54" y="28" font-family="Segoe UI,sans-serif" font-size="11" style="fill:var(--muted)">(la raíz)</text>
+        <text x="74" y="74">home/</text>
+        <text x="74" y="184">etc/</text>
+        <text x="144" y="120" font-weight="700" style="fill:var(--c-si)">ana/  ← estás aquí</text>
+        <text x="144" y="154">luis/</text>
+        <text x="244" y="164">Documentos/</text>
+        <text x="280" y="194">a.pdf</text>
+      </g>
+      <g font-size="12.5">
+        <text x="340" y="40" font-weight="700">Ruta absoluta</text><text x="340" y="58">empieza en la raíz /</text>
+        <text x="340" y="78" font-family="Consolas,monospace" style="fill:var(--c-si)">/home/ana/Documentos/a.pdf</text>
+        <text x="340" y="118" font-weight="700">Ruta relativa</text><text x="340" y="136">desde donde estás (ana)</text>
+        <text x="340" y="156" font-family="Consolas,monospace" style="fill:var(--c-si)">Documentos/a.pdf</text>
+        <text x="340" y="190">Ir a luis: <tspan font-family="Consolas,monospace" style="fill:var(--c-si)">cd ../luis</tspan></text>
+      </g>
+    </svg>
+    <figcaption><code>.</code> = la carpeta actual · <code>..</code> = la carpeta de arriba (el padre). En Windows la raíz es <code>C:\</code> y se separa con <code>\</code></figcaption>
+  </figure>
+
+  <h3>Comandos: Windows frente a Linux</h3>
+  <div class="tw"><table>
+    <tr><th>Quiero…</th><th>Windows</th><th>Linux</th></tr>
+    <tr><td>Saber dónde estoy</td><td><code>echo %cd%</code></td><td><code>pwd</code></td></tr>
+    <tr><td>Cambiar de carpeta</td><td><code>cd ruta</code></td><td><code>cd ruta</code></td></tr>
+    <tr><td>Ver qué hay</td><td><code>dir</code></td><td><code>ls</code> / <code>ls -l</code></td></tr>
+    <tr><td>Crear una carpeta</td><td><code>mkdir d</code></td><td><code>mkdir d</code></td></tr>
+    <tr><td>Crear un archivo vacío</td><td>—</td><td><code>touch a</code></td></tr>
+    <tr><td>Copiar</td><td><code>copy a dest</code></td><td><code>cp -r a dest</code></td></tr>
+    <tr><td>Mover o cambiar el nombre</td><td><code>move a dest</code></td><td><code>mv a dest</code></td></tr>
+    <tr><td>Borrar</td><td><code>del a</code> · <code>rmdir /s d</code></td><td><code>rm a</code> · <code>rm -r d</code></td></tr>
+    <tr><td>Pedir ayuda</td><td><code>comando /?</code></td><td><code>comando --help</code> · <code>man comando</code></td></tr>
+    <tr><td>Ver la tabla ARP</td><td><code>arp -a</code></td><td><code>arp -n</code></td></tr>
+  </table></div>
+  <div class="box ojo">Si un nombre tiene espacios, ponlo entre comillas: <code>cd "Mis documentos"</code>. Si no, el espacio separa las partes del comando.</div>
+  <p><b>Comodines:</b> <code>*</code> = cualquier cosa (incluso nada) · <code>?</code> = exactamente un carácter. Ejemplo: <code>?ote.*</code> → note.txt, lote.dat.</p>
+  <p><b>Comprimir en Linux:</b> <code>tar cvzf x.tar.gz …</code> (gzip) · <code>tar cvjf x.tar.bz2</code> (bzip2) · <code>tar cvJf x.tar.xz</code> (xz). Para descomprimir, cambia la <code>c</code> (crear) por una <code>x</code> (extraer). También <code>zip -r</code> / <code>unzip</code>.</p>
+  <p><b>Instalar programas (Debian/Ubuntu):</b> <code>apt update</code> (descarga la lista de novedades) → <code>apt upgrade</code> (actualiza) · <code>apt install</code> / <code>remove</code> / <code>purge</code> (también borra la configuración) · <code>apt-cache search</code> (buscar).</p>
+
+  <h3>Particiones: dividir el disco en trozos</h3>
+  <p>Una <b>partición</b> es un trozo del disco que funciona como si fuera un disco aparte. Así, si se estropea uno, los demás siguen bien, y puedes tener Windows y Linux en el mismo disco.</p>
+  <figure class="svg">
+    <svg viewBox="0 0 620 110" width="620" role="img" aria-label="Disco con particiones MSR, EFI, Windows, raíz de Linux y home">
+      <g font-size="11.5" text-anchor="middle">
+        <rect x="10" y="20" width="36" height="50" style="fill:#868e96"/><text x="28" y="49" style="fill:#fff">MSR</text>
+        <rect x="46" y="20" width="60" height="50" style="fill:#e8590c"/><text x="76" y="42" style="fill:#fff" font-weight="700">EFI</text><text x="76" y="58" style="fill:#fff">FAT32</text>
+        <rect x="106" y="20" width="200" height="50" style="fill:#1c7ed6"/><text x="206" y="42" style="fill:#fff" font-weight="700">C: Windows</text><text x="206" y="58" style="fill:#fff">NTFS</text>
+        <rect x="306" y="20" width="120" height="50" style="fill:#2f9e44"/><text x="366" y="42" style="fill:#fff" font-weight="700">/ (raíz) Linux</text><text x="366" y="58" style="fill:#fff">ext4</text>
+        <rect x="426" y="20" width="184" height="50" style="fill:#37b24d"/><text x="518" y="42" style="fill:#fff" font-weight="700">/home</text><text x="518" y="58" style="fill:#fff">tus archivos de Linux</text>
+        <text x="310" y="96" style="fill:var(--muted)">Un disco GPT con arranque dual Windows + Linux</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="grid">
+    <div class="card"><h4>MBR (antiguo)</h4><p>Discos de 2 TB como máximo. 4 particiones primarias, o 3 primarias + 1 extendida con otras dentro.</p></div>
+    <div class="card"><h4>GPT (con UEFI)</h4><p>Sin esos límites. Necesita una partición <b>EFI</b> (FAT32) donde van los arranques de cada sistema.</p></div>
+  </div>
+  <ul>
+    <li><b>Windows</b> necesita como mínimo: MSR (16 MB, oculta), EFI (100–300 MB) y C: (NTFS).</li>
+    <li><b>Linux</b> necesita como mínimo: EFI (montada en <code>/boot/efi</code>) y la raíz <code>/</code> (ext4). Se recomienda <code>/home</code> aparte para no perder tus archivos si reinstalas. Si hay poca RAM, una partición <b>swap</b>.</li>
+  </ul>
+  <div class="box ojo">En un arranque dual, instala <b>primero Windows y después Linux</b>: el arranque de Linux (GRUB) sabe arrancar Windows, pero no al revés.</div>
+  <p>Requisitos mínimos de Windows 11 según el PDF: CPU de 1 GHz, 4 GB de RAM, gráfica DX12 y 64 GB de disco. Para crear un USB de instalación: <b>Rufus</b>. Escritorios de Linux: GNOME, KDE, XFCE, Cinnamon… (los gestores de ventanas, como IceWM, son más ligeros).</p>
+
+  <div class="quiz"><h4>🧪 Ponte a prueba</h4>
+    <details><summary>¿Para qué sirve el journaling?</summary><div>Para que el sistema de archivos no se estropee con un apagón (aunque se pueda perder algún dato).</div></details>
+    <details><summary>Copia la carpeta «fotos» con todo su contenido en Linux</summary><div><code>cp -r fotos destino/</code></div></details>
+    <details><summary>¿Qué archivos selecciona <code>docum_*.od?</code>?</summary><div>Los que empiezan por «docum_» y tienen la extensión .od + un carácter (docum_viaje.ods, docum_x.odt…).</div></details>
+    <details><summary>¿Por qué no puedes copiar una ISO de 5 GB a un USB en FAT32?</summary><div>Porque FAT32 no admite archivos de más de 4 GB.</div></details>
+    <details><summary>Estás en /home/ana. ¿Cuál es la ruta relativa de /home/luis?</summary><div><code>../luis</code></div></details>
+  </div>
+  <p class="fuente">Fuente: U3 - Introducción a los SO.pdf</p>
+</section>
+
+</main>
+<script src="../assets/app.js"></script>
+<script>
+// Calculadora IP para practicar
+(function () {
+  function toInt(ip) { var p = ip.trim().split("."); if (p.length !== 4) return null; var n = 0;
+    for (var i = 0; i < 4; i++) { var v = +p[i]; if (!/^\d+$/.test(p[i]) || v > 255) return null; n = n * 256 + v; } return n; }
+  function toIp(n) { return [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join("."); }
+  function bin(n, bits) { var s = (n >>> 0).toString(2).padStart(32, "0"), out = "";
+    for (var i = 0; i < 32; i++) { out += (i < bits ? '<b style="color:var(--c-si)">' + s[i] + "</b>" : s[i]); if (i % 8 === 7 && i < 31) out += "."; } return out; }
+  function go() {
+    var ip = toInt(document.getElementById("cip").value), m = document.getElementById("cmask").value.trim(), bits;
+    if (m[0] === "/") bits = +m.slice(1); else { var mi = toInt(m); if (mi === null) bits = NaN; else { var s = (mi >>> 0).toString(2).padStart(32, "0"); bits = s.indexOf("0") < 0 ? 32 : s.indexOf("0"); if (/01/.test(s)) bits = NaN; } }
+    var o = document.getElementById("cout");
+    if (ip === null || !(bits >= 0 && bits <= 32)) { o.innerHTML = '<p class="muted">IP o máscara no válida.</p>'; return; }
+    var mask = bits === 0 ? 0 : (0xFFFFFFFF << (32 - bits)) >>> 0, net = (ip & mask) >>> 0, bc = (net | (~mask >>> 0)) >>> 0;
+    var hosts = bits >= 31 ? 0 : Math.pow(2, 32 - bits) - 2;
+    o.innerHTML = '<div class="tw"><table>' +
+      "<tr><td>Máscara</td><td>" + toIp(mask) + " (/" + bits + ")</td></tr>" +
+      "<tr><td>IP en binario</td><td><code>" + bin(ip, bits) + "</code></td></tr>" +
+      "<tr><td>Máscara en binario</td><td><code>" + bin(mask, bits) + "</code></td></tr>" +
+      "<tr><td><b>Red</b></td><td>" + toIp(net) + "</td></tr>" +
+      "<tr><td><b>Broadcast</b></td><td>" + toIp(bc) + "</td></tr>" +
+      "<tr><td>Primer equipo</td><td>" + (hosts ? toIp(net + 1) : "—") + "</td></tr>" +
+      "<tr><td>Último equipo</td><td>" + (hosts ? toIp(bc - 1) : "—") + "</td></tr>" +
+      "<tr><td>Nº de equipos</td><td>2<sup>" + (32 - bits) + "</sup> − 2 = " + hosts + "</td></tr></table></div>" +
+      '<p class="muted">En azul, los bits de red.</p>';
+  }
+  document.getElementById("cgo").onclick = go;
+  ["cip", "cmask"].forEach(function (id) { document.getElementById(id).addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); });
+  go();
+})();
+</script>
+<script>
+// Tests interactivos de los cuestionarios de repaso (uno por tema, con crearTest).
+// En "o", la PRIMERA opción es la correcta (luego se barajan). "r" es el id del tema del resumen.
+(function () {
+  var SEC = { cpu: "El procesador", placa: "Caja, placa y refrigeración", memoria: "RAM, gráfica y discos" };
+  var BLOQUES = [
+    ["cpu", "🧠 Procesador"], ["placa", "🔌 Caja, placa y refrigeración"],
+    ["mem", "💾 RAM, discos y gráfica"], ["peri", "🖨️ Periféricos y diagnóstico"]
+  ];
+  var Q = [
+    // ---------- Procesador ----------
+    { b: "cpu", r: "cpu", q: "Según la arquitectura Von Neumann, ¿qué componente se encarga de interpretar las instrucciones de los programas y ordenar a la ALU los cálculos a realizar?",
+      o: ["Unidad de control", "Bus de Entrada/Salida", "Registros", "Unidad Aritmético-Lógica (ALU)"],
+      e: "La unidad de control es el «jefe»: lee cada instrucción, la interpreta y le dice a la ALU qué cálculo hacer. La ALU solo calcula." },
+    { b: "cpu", r: "cpu", q: "¿Cuál es la principal característica o enfoque de la arquitectura ARM en comparación con la arquitectura x86?",
+      o: ["Generalmente está más orientada al bajo consumo que al rendimiento bruto.", "Fue desarrollada por Intel y AMD.", "Es la arquitectura estándar utilizada en servidores y workstations de alto rendimiento.", "Ofrece un rendimiento superior en todas las situaciones de alto consumo."],
+      e: "ARM nació para móviles: gasta poco y se calienta poco. x86 es la de Intel y AMD, la de siempre en PC y servidores." },
+    { b: "cpu", r: "cpu", q: "En la jerarquía de memoria caché de un procesador, ¿qué nivel se caracteriza por ser el más rápido y de menor tamaño?",
+      o: ["Nivel 1 (L1)", "Nivel 2 (L2)", "Nivel 3 (L3)", "Memoria RAM"],
+      e: "Cuanto más cerca del núcleo, más rápida y más pequeña. L1 es la más rápida y la más pequeña; luego L2, L3 y, por último, la RAM." },
+    { b: "cpu", r: "cpu", q: "Si un procesador tiene 8 núcleos físicos y utiliza la tecnología SMT2 (como HyperThreading), ¿cuántos núcleos lógicos mostrará el sistema operativo?",
+      o: ["16 núcleos lógicos", "24 núcleos lógicos", "8 núcleos lógicos", "12 núcleos lógicos"],
+      e: "SMT2 = 2 hilos por núcleo. 8 núcleos × 2 = 16 núcleos lógicos." },
+    { b: "cpu", r: "cpu", q: "¿Cuál es el propósito fundamental de las instrucciones SIMD (Single Instruction – Multiple Data) como AVX o SSE?",
+      o: ["Permiten operar con varios datos en paralelo con una sola instrucción, mejorando el rendimiento.", "Permiten que el procesador ejecute programas diseñados para otra arquitectura.", "Son instrucciones diseñadas para reducir el consumo del procesador en estado de reposo.", "Gestionan la comunicación entre los diferentes núcleos del procesador."],
+      e: "El nombre lo dice: una sola instrucción (Single Instruction) para muchos datos (Multiple Data). Por ejemplo, sumar 8 números de golpe." },
+    { b: "cpu", r: "cpu", q: "Según se describe en la sección de «Instrucciones SIMD», ¿qué tamaño de registros utilizan las instrucciones SSE?",
+      o: ["128 bits", "64 bits", "512 bits", "256 bits"],
+      e: "SSE = 128 bits · AVX = 256 bits · AVX-512 = 512 bits (este último lleva el número en el nombre)." },
+    { b: "cpu", r: "cpu", q: "¿Qué describe un diseño de procesador «monolítico»?",
+      o: ["Un diseño donde todos los núcleos del procesador se integran en un único chip.", "Un diseño que agrupa varios chips independientes (chiplets o tiles) para formar el procesador.", "Un procesador diseñado exclusivamente para servidores de alto rendimiento.", "Un procesador que solo tiene un único núcleo de procesamiento."],
+      e: "Monolítico = de un solo bloque: todos los núcleos en un único chip. Lo contrario son los chiplets (AMD) o tiles (Intel). Ojo: «un único chip» no es lo mismo que «un único núcleo»." },
+    { b: "cpu", r: "cpu", q: "En las arquitecturas híbridas de Intel, ¿qué caracteriza a los «E-cores» (efficient cores)?",
+      o: ["Son núcleos más pequeños, de menor rendimiento y especializados en un consumo bajo.", "Son núcleos especializados exclusivamente en acelerar operaciones de Inteligencia Artificial.", "Son los únicos núcleos que tienen capacidad de hyperthreading (multi-hilo).", "Son núcleos grandes, complejos y diseñados para alcanzar las frecuencias más altas."],
+      e: "E de Efficient: pequeños, menos potentes y de bajo consumo (además, sin HyperThreading). Los grandes y rápidos son los P-cores (Performance)." },
+    { b: "cpu", r: "cpu", q: "¿Para qué tarea específica está diseñado un componente como la NPU (Neural Processing Unit) integrada en procesadores modernos?",
+      o: ["Acelerar operaciones de Inteligencia Artificial.", "Procesar los gráficos integrados del ordenador.", "Gestionar la comunicación directa con la memoria RAM.", "Controlar las unidades de almacenamiento NVMe."],
+      e: "Neural = redes neuronales, es decir, IA: reconocer voz, difuminar el fondo de la webcam… gastando poca energía." },
+    { b: "cpu", r: "cpu", q: "¿Qué caracteriza a un procesador que es un «SoC» (System on a Chip)?",
+      o: ["Que integra en un solo chip el procesador junto con otras controladoras (USB, SATA, WIFI, etc.) que normalmente estarían en el chipset.", "Que utiliza múltiples chips (chiplets) para funcionar.", "Que es un procesador que no necesita refrigeración.", "Que es un chip dedicado exclusivamente al procesamiento de sonido."],
+      e: "System on a Chip = «todo el sistema en un chip»: el procesador más lo que normalmente haría el chipset. Es lo típico en móviles." },
+    { b: "cpu", r: "cpu", q: "En la nomenclatura de procesadores Intel para escritorio, ¿qué suele indicar el sufijo «F»?",
+      o: ["Que el procesador no tiene gráficos integrados (GPU deshabilitada) y requiere una tarjeta gráfica dedicada.", "Que es una edición especial con mayor rendimiento.", "Que es un procesador de muy bajo consumo.", "Que el procesador está desbloqueado para permitir overclocking."],
+      e: "F = sin gráfica integrada (truco: «le Falta la gráfica»). K = overclock · S = edición especial · T = bajo consumo." },
+    { b: "cpu", r: "cpu", q: "En la gama de procesadores de alto rendimiento de AMD, ¿qué familia de productos está orientada a servidores y ofrece el mayor número de núcleos (hasta 128 o 192)?",
+      o: ["Epyc", "Ryzen AI", "Threadripper", "Ryzen 9"],
+      e: "Epyc = servidores (hasta 192 núcleos). Threadripper = estaciones de trabajo potentes. Ryzen = ordenadores normales." },
+    { b: "cpu", r: "cpu", q: "¿Cuál de las siguientes es una de las desventajas o riesgos de practicar «overclocking» en una CPU?",
+      o: ["Anulación de la garantía y reducción de la vida útil.", "Mejora automática de la refrigeración del sistema.", "Aumento de la estabilidad general del sistema.", "Disminución del consumo eléctrico del procesador."],
+      e: "Subir la frecuencia a mano significa más calor y más consumo: pierdes la garantía y el procesador dura menos. Las otras tres opciones son ventajas inventadas." },
+
+    // ---------- Caja, placa y refrigeración ----------
+    { b: "placa", r: "placa", q: "¿Qué afirmación sobre los factores de forma de las cajas y placas base es correcta?",
+      o: ["Una caja diseñada para un factor de forma grande (ej. ATX) generalmente puede alojar placas base de factores de forma más pequeños (ej. Micro-ATX).", "Se debe usar una placa base con el mismo factor de forma exacto que la caja, sin excepciones.", "Los factores de forma como ATX y Mini-ITX son completamente incompatibles entre sí.", "Una caja pequeña (ej. Mini-ITX) está diseñada para soportar placas base de cualquier tamaño superior."],
+      e: "Como una caja de zapatos: en una grande cabe una placa pequeña (ATX → Micro-ATX → Mini-ITX), pero no al revés." },
+    { b: "placa", r: "placa", q: "Dentro de las partes de una caja de ordenador, ¿a qué se refiere el término «Chasis»?",
+      o: ["A la estructura metálica interna que sirve de soporte para montar los componentes.", "A la fuente de alimentación que viene incluida en algunas cajas.", "Al panel frontal donde se encuentran los botones y puertos USB.", "A la cubierta exterior y los paneles laterales que protegen del polvo."],
+      e: "El chasis es el «esqueleto» metálico donde se atornilla todo. La cubierta y los paneles laterales son la «piel»." },
+    { b: "placa", r: "placa", q: "Para optimizar la ventilación en la mayoría de las cajas de ordenador, ¿cuál es el flujo de aire más eficiente?",
+      o: ["Generar una corriente desde la parte frontal inferior (entrada de aire) hacia la parte trasera superior (salida de aire).", "Generar una corriente desde la parte superior (entrada de aire) hacia la parte inferior (salida de aire).", "Utilizar todos los ventiladores para meter aire en la caja, creando presión positiva.", "Meter aire por la parte trasera y sacarlo por la parte frontal."],
+      e: "El aire caliente sube: el fresco entra por delante y abajo, y el caliente sale por detrás y arriba." },
+    { b: "placa", r: "placa", q: "¿Dónde se especifica la forma correcta de conectar los cables del panel frontal de la caja (botones, LEDs, USB) a la placa base?",
+      o: ["En el manual de la placa base.", "En el manual del sistema operativo.", "En una etiqueta pegada a la propia fuente de alimentación.", "En la parte trasera de la CPU."],
+      e: "Cada placa coloca esos pines a su manera, así que hay que mirar su manual." },
+    { b: "placa", r: "placa", q: "¿Cuál es la función principal de la pila (batería CMOS) que se encuentra en la placa base?",
+      o: ["Mantener alimentado el reloj de la placa y la configuración de la BIOS/UEFI cuando el ordenador está desenchufado.", "Alimentar los LEDs de estado del panel frontal de la caja.", "Proporcionar un impulso de energía extra a la CPU durante el arranque.", "Guardar una copia de seguridad del sistema operativo."],
+      e: "La pila mantiene la hora y la configuración de la BIOS con el ordenador desenchufado. Cuando se gasta, el PC «pierde la hora» cada vez que lo desenchufas." },
+    { b: "placa", r: "placa", q: "¿Cuál es una de las funciones principales que realiza el chipset en la placa base?",
+      o: ["Proporcionar conectividad para dispositivos internos y externos como los puertos SATA o USB.", "Ejecutar los cálculos aritmético-lógicos de los programas.", "Almacenar de forma permanente los programas del usuario.", "Regular el voltaje que llega a los módulos de memoria RAM."],
+      e: "El chipset es la «centralita» de la placa: da los puertos SATA, USB, etc. Los cálculos los hace la CPU." },
+    { b: "placa", r: "placa", q: "¿Cuál es una de las principales ventajas del sistema UEFI en comparación con la BIOS tradicional?",
+      o: ["Ofrece más posibilidades y una interfaz gráfica más moderna.", "Consume menos memoria para almacenar su configuración.", "Es un sistema más antiguo y compatible con hardware obsoleto.", "Solo permite arrancar desde discos duros con particiones MBR."],
+      e: "UEFI es la sustituta moderna de la BIOS: tiene interfaz gráfica con ratón y arranca desde discos GPT de más de 2 TB." },
+    { b: "placa", r: "placa", q: "¿Por qué una placa base con zócalo AM4 antigua podría no funcionar con un procesador Ryzen de última generación compatible con AM4?",
+      o: ["Porque la BIOS/UEFI de la placa base es demasiado antigua y necesita una actualización para reconocer el nuevo procesador.", "Porque los procesadores más nuevos consumen menos energía y la placa no puede regular un voltaje tan bajo.", "Porque el chipset de la placa antigua es incompatible con la memoria RAM que usan los nuevos Ryzen.", "Porque los procesadores Ryzen más nuevos cambian físicamente la forma del zócalo AM4."],
+      e: "El procesador encaja porque el zócalo es el mismo, pero la BIOS antigua no lo «conoce». La solución es actualizar la BIOS." },
+    { b: "placa", r: "placa", q: "¿Qué conector de la fuente de alimentación está destinado específicamente a alimentar la CPU (procesador)?",
+      o: ["Un conector de 4 u 8 pines (a veces 12), que se conecta cerca del zócalo del procesador.", "Un conector de alimentación SATA.", "El conector principal ATX de 24 pines.", "Un conector PCI-Express de 6+2 pines."],
+      e: "Cada conector tiene su función. CPU: 4 u 8 pines, junto al zócalo · placa: 24 pines · tarjeta gráfica: PCIe de 6+2 pines · discos: SATA." },
+    { b: "placa", r: "placa", q: "Para comprobar si una fuente de alimentación funciona, hay un método para arrancarla sin estar conectada a la placa base. ¿Cómo se realiza?",
+      o: ["Punteando (conectando) el cable de color verde con cualquiera de los cables de color negro del conector ATX.", "Midiendo el voltaje del cable amarillo con un multímetro.", "Conectando el cable verde con el cable rojo.", "Conectando directamente la fuente a un disco duro."],
+      e: "Unir el verde (encendido) con un negro (tierra) engaña a la fuente: cree que has pulsado el botón de encender. Verde con negro, nunca con rojo." },
+    { b: "placa", r: "placa", q: "¿Cuál es la función principal de la pasta térmica que se aplica entre el procesador y el disipador?",
+      o: ["Mejorar la transferencia de calor entre el procesador y el disipador rellenando las imperfecciones microscópicas de las superficies.", "Reducir el ruido que produce el ventilador del disipador.", "Aislar eléctricamente al procesador de la placa base.", "Pegar el disipador a la CPU para que no se mueva."],
+      e: "Las superficies parecen lisas, pero tienen huecos diminutos llenos de aire, y el aire conduce mal el calor. La pasta rellena esos huecos. No sirve para pegar." },
+    { b: "placa", r: "placa", q: "En un sistema de refrigeración líquida para CPU, ¿cuál es la función del radiador?",
+      o: ["Enfriar el líquido que ha absorbido el calor de la CPU, disipando ese calor al aire con la ayuda de ventiladores.", "Bombear el líquido a través del circuito cerrado.", "Almacenar el líquido refrigerante de reserva.", "Absorber directamente el calor de la CPU."],
+      e: "El circuito es así: el bloque sobre la CPU absorbe el calor, la bomba mueve el líquido y el radiador, con sus ventiladores, lo enfría." },
+    { b: "placa", r: "placa", q: "¿Qué significa el TDP (Thermal Design Power) de un procesador?",
+      o: ["Es un valor orientativo sobre el calor que el procesador va a disipar y ayuda a dimensionar la refrigeración necesaria.", "Es la frecuencia máxima exacta que puede alcanzar el procesador en modo turbo.", "Es un estándar que mide la vida útil del procesador bajo condiciones normales.", "Es la cantidad de transistores que contiene el procesador, medida en vatios."],
+      e: "TDP = cuánto calor hay que sacar, más o menos. Sirve para elegir un disipador suficiente." },
+    { b: "placa", r: "placa", q: "¿Qué ocurre cuando un procesador activa el mecanismo de «Thermal Throttling»?",
+      o: ["El procesador reduce automáticamente su frecuencia (y rendimiento) para evitar sobrecalentarse.", "El ventilador de la CPU se apaga para ahorrar energía.", "El ordenador se apaga inmediatamente para evitar daños permanentes.", "Se aumenta el voltaje del procesador para que sea más estable a altas temperaturas."],
+      e: "Si se calienta demasiado, la CPU baja su velocidad ella sola para protegerse. Por eso un PC mal refrigerado va lento." },
+
+    // ---------- RAM, discos y gráfica ----------
+    { b: "mem", r: "memoria", q: "Para aprovechar el «doble canal» (dual channel) de la memoria RAM, ¿qué requisito deben cumplir los módulos instalados?",
+      o: ["Deben colocarse por parejas de módulos iguales (misma capacidad y velocidad) en los zócalos correctos.", "Solo es necesario que todos los módulos sean del mismo tipo (ej. todos DDR5), sin importar capacidad o velocidad.", "El doble canal se activa automáticamente al instalar un solo módulo de memoria.", "Se pueden mezclar módulos de cualquier capacidad siempre que sean de la misma marca."],
+      e: "Doble canal = dos carriles a la vez. Necesita parejas iguales (misma capacidad y velocidad) en las ranuras que indique el manual. Con un solo módulo no hay doble canal." },
+    { b: "mem", r: "memoria", q: "¿Qué mide exactamente la Latencia CAS (CL) en un módulo de memoria RAM?",
+      o: ["La cantidad de ciclos de reloj que tarda la memoria en empezar a enviar los datos después de recibir una petición.", "La capacidad total de almacenamiento del módulo.", "La velocidad de transferencia máxima del módulo, medida en GB/s.", "El voltaje necesario para que el módulo funcione de forma estable."],
+      e: "La latencia es el tiempo de espera: los ciclos que pasan desde que se pide un dato hasta que empieza a llegar. Cuanto más bajo sea el CL, mejor." },
+    { b: "mem", r: "memoria", q: "¿Cómo evoluciona el ancho de banda al pasar de una versión de PCI-Express a la siguiente (por ejemplo, de PCIe 4.0 a PCIe 5.0)?",
+      o: ["Se duplica en cada nueva versión principal.", "Aumenta un 25% con cada nueva versión.", "Se mantiene constante, solo mejora la latencia.", "Se reduce para ahorrar energía."],
+      e: "Cada versión duplica la anterior: de PCIe 3.0 a 4.0, ×2, y de 4.0 a 5.0, otra vez ×2." },
+    { b: "mem", r: "memoria", q: "¿Qué tipo de tareas son ideales para ser procesadas por una GPU en lugar de una CPU?",
+      o: ["Operaciones simples que se pueden aplicar a muchos datos en paralelo.", "La gestión del sistema de archivos y el almacenamiento.", "Tareas que requieren tomar decisiones complejas y secuenciales.", "La ejecución del código principal de los programas de ofimática."],
+      e: "La GPU tiene miles de núcleos sencillos: es ideal para hacer lo mismo con muchos datos a la vez (píxeles, IA). Lo complejo y paso a paso es cosa de la CPU." },
+    { b: "mem", r: "memoria", q: "Existen estándares para la programación de tarjetas gráficas en tareas de computación general. ¿Cuál de los siguientes es un estándar abierto?",
+      o: ["OpenCL", "AMD ROCm", "Nvidia CUDA", "Intel oneAPI"],
+      e: "La pista está en el nombre: Open = abierto. Las otras tres opciones llevan delante el nombre de su fabricante." },
+    { b: "mem", r: "memoria", q: "Además de la memoria GDDR, existe otro tipo de memoria utilizada en tarjetas de computación de alto rendimiento como la serie Instinct Mi de AMD. ¿Cuál es?",
+      o: ["HBM (High Bandwidth Memory)", "SDRAM", "NVMe", "DDR5"],
+      e: "HBM = High Bandwidth Memory, memoria de ancho de banda altísimo. Va en tarjetas para IA y supercomputación. NVMe no es memoria: es una forma de conectar discos." },
+    { b: "mem", r: "memoria", q: "¿Qué importante característica tecnológica marcó el cambio de la nomenclatura de NVIDIA de la serie «GTX» a la serie «RTX»?",
+      o: ["La adición de soporte para Ray Tracing y «tensor cores» para inteligencia artificial.", "El soporte para la interfaz PCI-Express 4.0.", "La introducción del conector de alimentación de 12 pines.", "El cambio de memoria GDDR5 a GDDR6."],
+      e: "La R es de Ray Tracing: luces y reflejos realistas. Con las RTX llegaron también los tensor cores para IA." },
+    { b: "mem", r: "memoria", q: "¿Qué característica especial tiene el conector M.2 para unidades de almacenamiento?",
+      o: ["Puede utilizar tanto la interfaz SATA como la interfaz PCI-Express, pero nunca ambas a la vez.", "Puede combinar la velocidad de SATA y PCI-Express para un rendimiento superior.", "Es un formato diseñado exclusivamente para discos duros mecánicos.", "Solo es compatible con la interfaz PCI-Express de alta velocidad."],
+      e: "M.2 es solo la forma del conector. Por dentro, cada disco va por SATA o por PCIe (NVMe), según el modelo, pero no por las dos. Ojo con la trampa: no se «combinan»." },
+    { b: "mem", r: "memoria", q: "La interfaz SATA 3, publicitada como 6 Gbits/seg, equivale a 600 MBytes/seg. ¿A qué se debe esta aparente discrepancia en la conversión?",
+      o: ["A que se utiliza una codificación (8b/10b) que transmite 10 bits por cada 8 bits de datos para control de errores.", "A que es una velocidad máxima teórica que nunca se alcanza.", "Al overhead generado por los drivers del sistema operativo.", "A que una parte del ancho de banda se reserva para la alimentación del disco."],
+      e: "Por cada 8 bits de datos se envían 10 (2 son de control). Por eso se divide entre 10 y no entre 8: 6000 Mbit/s ÷ 10 = 600 MB/s." },
+    { b: "mem", r: "memoria", q: "Una velocidad de red de 46 Gbit/s equivale a 5,75 GByte/s. ¿Por qué se debe dividir entre 8 para hacer esta conversión?",
+      o: ["Porque hay 8 bits en 1 Byte.", "Porque las redes envían cada paquete de datos 8 veces para asegurar que llegue.", "Porque se reservan 8 bits de cada Byte para la dirección del destinatario.", "Porque 8 es el número máximo de dispositivos que se pueden conectar a una red WiFi."],
+      e: "1 byte = 8 bits. Las redes se miden en bits (b minúscula) y los archivos en bytes (B mayúscula): 46 ÷ 8 = 5,75 GB/s." },
+    { b: "mem", r: "memoria", q: "¿Cuál es el propósito de la memoria caché incluida en los discos duros mecánicos (HDD)?",
+      o: ["Almacenar temporalmente los últimos datos leídos para acelerar un futuro acceso a los mismos.", "Corregir los errores de lectura que se producen en los platos magnéticos.", "Almacenar de forma permanente el firmware del disco duro.", "Aumentar la capacidad total del disco duro."],
+      e: "Toda caché funciona igual: guarda lo último que se ha usado para dárselo rápido si se vuelve a pedir. Así el disco no tiene que mover el cabezal." },
+    { b: "mem", r: "memoria", q: "En los discos SSD, ¿cuál es la principal desventaja de almacenar más bits por celda (por ejemplo, en QLC frente a SLC)?",
+      o: ["Menor rendimiento y mayor degradación con las escrituras (menor vida útil).", "Menor densidad de almacenamiento y mayor coste.", "Mayor consumo de energía eléctrica.", "Incompatibilidad con la interfaz SATA 3."],
+      e: "Con más bits por celda cabe más y sale más barato, pero el disco es más lento y se gasta antes. SLC (1 bit) es lo contrario: rápido y duradero, pero caro." },
+    { b: "mem", r: "memoria", q: "Los SSD de gama alta utilizan un tipo de memoria específico como caché interna para acelerar el acceso a los datos. ¿Cuál es?",
+      o: ["Memoria DRAM.", "Celdas flash de tipo SLC.", "Memoria caché L3 del procesador.", "Celdas flash de tipo QLC."],
+      e: "Los SSD buenos llevan un chip de DRAM (la misma tecnología que la RAM) que hace de caché. Los baratos no lo llevan y van más lentos." },
+    { b: "mem", r: "memoria", q: "¿Por qué el láser de un Blu-Ray es de color azul?",
+      o: ["Porque el color azul permite una mayor precisión para leer surcos más pequeños, lo que aumenta la capacidad del disco.", "Porque el láser azul permite velocidades de rotación del disco mucho más altas.", "Porque el soporte del disco está teñido de azul y requiere un láser del mismo color.", "Porque los láseres azules son más baratos de fabricar que los rojos."],
+      e: "La luz azul hace un punto más fino que la roja (la de los CD y DVD). Así se pueden leer surcos más pequeños y en el mismo disco cabe más información." },
+
+    // ---------- Periféricos y diagnóstico ----------
+    { b: "peri", r: "memoria", q: "Si al arrancar un ordenador, los ventiladores no giran (o se paran enseguida), no se emite ningún pitido y la pantalla no muestra nada, ¿cuál es la causa más probable del problema según la guía de diagnóstico?",
+      o: ["Un fallo de alimentación, ya sea en la fuente o en la placa base.", "Un fallo del teclado o del ratón.", "Un fallo de la memoria RAM o del procesador.", "Un fallo en el disco duro o en el sistema operativo."],
+      e: "Si ni siquiera giran los ventiladores, es que no llega corriente: el fallo está en la fuente o en la placa." },
+    { b: "peri", r: "memoria", q: "Si al encender el ordenador la pantalla no se enciende pero la placa base emite una serie de pitidos, ¿cuál es el área más probable del fallo?",
+      o: ["Un fallo general de la placa, procesador o memoria.", "Un fallo en la fuente de alimentación.", "Un periférico de entrada/salida (teclado, ratón) desconectado.", "Un problema con el sistema operativo o el disco de arranque."],
+      e: "Si pita, la placa tiene corriente (así que la fuente funciona) y te está avisando de un fallo de placa, procesador o RAM. El significado de cada pitido viene en el manual." },
+    { b: "peri", r: "memoria", q: "Según se indica en la sección de «Puesta en marcha y diagnóstico», ¿cuál es una limitación importante del sistema de particiones MBR (Master Boot Record)?",
+      o: ["Soporta un tamaño máximo de disco de 2TB.", "Ocupa más espacio en el disco que el sistema GPT.", "No puede contener un sistema operativo.", "Es solo compatible con discos SSD y no con discos mecánicos."],
+      e: "MBR no puede usar discos de más de 2 TB (ni más de 4 particiones primarias). GPT, que es más moderno, no tiene ese límite." },
+    { b: "peri", r: "memoria", q: "¿Qué recomendación se debe tener en cuenta sobre la reparación de un ordenador premontado que está en garantía?",
+      o: ["No se debe intentar reparar por cuenta propia, ya que se podría perder la garantía.", "La garantía se anula si no se realiza una limpieza interna del equipo cada seis meses.", "Es obligatorio que el usuario compre las piezas de repuesto para que el servicio técnico las instale.", "La garantía de 3 años solo cubre defectos de software."],
+      e: "Si lo abres o lo reparas tú, puedes perder la garantía. Mientras esté en garantía, llévalo al servicio técnico." },
+    { b: "peri", r: "memoria", q: "En las configuraciones de altavoces externos como 2.1 o 5.1, ¿qué indica específicamente el número «.1»?",
+      o: ["Que el sistema incluye un subwoofer para las frecuencias graves.", "Que uno de los altavoces es el canal central para diálogos.", "Que el sistema tiene una conexión inalámbrica.", "Que es la primera revisión del modelo de altavoces."],
+      e: "El primer número cuenta los altavoces normales y el «.1» es el subwoofer, el de los graves. 5.1 = 5 altavoces + 1 subwoofer." },
+    { b: "peri", r: "memoria", q: "Dentro de la tecnología de monitores LCD, ¿qué tipo de panel se describe como el que ofrece la mejor calidad de imagen (colores) y el mejor ángulo de visión, aunque su precio sea alto?",
+      o: ["IPS", "TN", "OLED", "VA"],
+      e: "IPS: los mejores colores y ángulos de visión. TN: rápido y barato. VA: buen contraste. OLED es la trampa: no es un panel LCD." },
+    { b: "peri", r: "memoria", q: "¿Cuál es una ventaja clave de una impresora láser frente a una de inyección de tinta?",
+      o: ["El tóner no se seca si la impresora no se usa durante un tiempo, a diferencia de la tinta líquida.", "Incorporan siempre escáner, a diferencia de las de inyección.", "Son la única opción para imprimir a color.", "Los cartuchos de tóner son considerablemente más baratos que los de tinta."],
+      e: "El tóner es un polvo, así que no se seca aunque pases meses sin imprimir. La tinta líquida sí se seca y atasca los cabezales." },
+    { b: "peri", r: "memoria", q: "¿Cuál es el objetivo principal de los teclados «ergonómicos»?",
+      o: ["Tener una mejor disposición para las manos y promover una mejor postura para reducir el cansancio.", "Ser más silenciosos que los teclados de membrana.", "Incluir más teclas de función y accesos directos.", "Tener una mayor durabilidad que los teclados mecánicos."],
+      e: "Ergonómico = adaptado al cuerpo: mejor postura de manos y muñecas, así que te cansas menos." },
+    { b: "peri", r: "memoria", q: "¿Qué diferencia principal hay entre los teclados mecánicos y los de membrana («normales»)?",
+      o: ["Los teclados mecánicos tienen mayor durabilidad y mejor respuesta a la pulsación.", "Los teclados de membrana son más ergonómicos por defecto.", "Los teclados mecánicos son siempre más silenciosos que los de membrana.", "Los teclados mecánicos no son compatibles con los conectores USB modernos."],
+      e: "Cada tecla mecánica tiene su propio interruptor: duran más y responden mejor. Suelen hacer más ruido, no menos." }
+  ];
+
+  // ================= Tema 2 · Redes locales =================
+  var SEC2 = { redes: "Redes locales", ip: "Direcciones IP y subredes", rutas: "Encaminamiento y NAT", ipv6: "IPv6" };
+  var BLOQUES2 = [
+    ["cab", "🧵 Cables y conectores"], ["disp", "📡 Dispositivos, WiFi y tipos de red"],
+    ["prot", "🗂️ Protocolos y servicios"], ["ip", "🔢 IP, rutas e IPv6"]
+  ];
+  var Q2 = [
+    // ---------- Cables y conectores ----------
+    { b: "cab", r: "redes", q: "¿Qué conector se utiliza habitualmente en las redes Ethernet con cables de par trenzado de Categoría 5 o 6?",
+      o: ["RJ-45", "RJ-11", "TERA", "Coaxial F"],
+      e: "RJ-45 es el conector de red de toda la vida (8 pines). El RJ-11 es el del teléfono, más pequeño (2 cables). TERA solo se usa en cables de categoría 7 y 8." },
+    { b: "cab", r: "redes", q: "Al momento de crear un cable de red, existen dos normativas de colores, T-568A y T-568B. Según la norma T-568A, ¿cuál es el orden correcto de los dos primeros cables (pines 1 y 2)?",
+      o: ["Blanco-Verde, Verde", "Blanco-Azul, Azul", "Blanco-Marrón, Marrón", "Blanco-Naranja, Naranja"],
+      e: "T-568A empieza por el verde; T-568B, por el naranja (truco: <b>A</b> de «<b>A</b>rbol» → verde). Las dos acaban igual: blanco-marrón y marrón." },
+    { b: "cab", r: "redes", q: "Según la normativa, si se quieren conectar directamente dos ordenadores entre sí sin utilizar un switch, se debe usar un cable especial que intercambia los pines de transmisión y recepción. ¿Cómo se denomina a este tipo de cable?",
+      o: ["Cable cruzado (crossover)", "Cable coaxial", "Cable de fibra óptica", "Cable paralelo (straight-through)"],
+      e: "Cruzado = un extremo en T-568A y el otro en T-568B: así los cables por los que uno envía (1 y 2) llegan a los que el otro escucha (3 y 6). El paralelo (los dos extremos iguales) es para conectar un equipo a un switch." },
+    { b: "cab", r: "redes", q: "Al comparar un cable de Categoría 5e con uno de Categoría 6, ¿cuál es la principal mejora de rendimiento que ofrece la Categoría 6?",
+      o: ["Opera a una frecuencia más alta (250 MHz frente a 100 MHz), lo que reduce la diafonía (ruido) y permite velocidades de 10 Gb/s más estables en distancias mayores.", "Es siempre un cable apantallado (STP), mientras que el Cat 5e es siempre sin apantallar (UTP).", "Está diseñado exclusivamente para conexiones de fibra óptica.", "Utiliza un conector diferente al RJ-45 para evitar interferencias."],
+      e: "Cat 5 y 5e trabajan a 100 MHz; Cat 6, a 250 MHz (y Cat 6a, a 500). Las otras opciones son falsas: los dos usan RJ-45 y pueden ser UTP o apantallados." },
+    { b: "cab", r: "redes", q: "¿Cómo se denomina al cable de par trenzado que no posee ninguna capa de blindaje o protección contra interferencias electromagnéticas, siendo por ello más flexible pero también más vulnerable al ruido?",
+      o: ["UTP (Unshielded Twisted Pair)", "STP (Shielded Twisted Pair)", "FTP (Foiled Twisted Pair)", "S/FTP (Shielded/Foiled Twisted Pair)"],
+      e: "La <b>U</b> es de <b>U</b>nshielded = sin protección. La S (Shielded) es malla y la F (Foiled), lámina de aluminio." },
+    { b: "cab", r: "redes", q: "¿Cuál es la razón principal por la que la fibra óptica es inmune a las interferencias electromagnéticas?",
+      o: ["Porque transmite los datos mediante pulsos de luz en lugar de señales eléctricas.", "Porque solo se utiliza en conexiones punto a punto.", "Porque su núcleo está hecho de plástico en lugar de vidrio.", "Porque está recubierta por una malla metálica muy gruesa."],
+      e: "Las interferencias electromagnéticas afectan a la electricidad. Por la fibra viaja luz, así que un motor o un cable de corriente al lado no le hacen nada." },
+    { b: "cab", r: "redes", q: "Para comunicaciones de muy larga distancia y alta velocidad, como las redes troncales o los cables submarinos, se utiliza un tipo de fibra óptica que reduce la dispersión de la señal al transmitir un único haz de luz en línea recta. ¿Cuál es?",
+      o: ["Monomodo", "Multimodo", "Par trenzado", "Cable coaxial"],
+      e: "<b>Mono</b> = uno: un solo haz en línea recta, que llega hasta 400 km. La multimodo tiene un núcleo más gordo, rebota la luz y solo sirve para menos de 1 km." },
+    { b: "cab", r: "redes", q: "El módem ADSL utiliza un medio físico que es muy sensible a las interferencias electromagnéticas. ¿Cuál es este medio?",
+      o: ["El cable de par de cobre sin trenzar (cable telefónico).", "El cable coaxial.", "La fibra óptica.", "El cable de par trenzado de Categoría 5e o superior"],
+      e: "ADSL va por el cable del teléfono de siempre: 2 cables de cobre sin trenzar (categoría 1, conector RJ-11). Como no está trenzado, le afecta mucho el ruido." },
+
+    // ---------- Dispositivos, WiFi y tipos de red ----------
+    { b: "disp", r: "redes", q: "Según la cobertura geográfica, ¿qué tipo de red se utilizaría para interconectar varias redes locales (LANs) dentro de una misma ciudad?",
+      o: ["MAN (Metropolitan Area Network)", "Punto a punto", "WAN (Wide Area Network)", "LAN (Local Area Network)"],
+      e: "Por tamaño: LAN (un edificio) → MAN (una ciudad, <b>M</b>etropolitana) → WAN (países enteros: Internet)." },
+    { b: "disp", r: "redes", q: "¿Cuál es la topología de red más utilizada en la actualidad, donde todos los equipos se conectan a un dispositivo central como un switch?",
+      o: ["Topología en estrella", "Topología en árbol", "Topología en bus", "Topología en anillo"],
+      e: "Estrella: todos al switch, como los radios de una estrella. Es la de casi todas las redes de hoy. Solo se cae entera si falla el switch." },
+    { b: "disp", r: "redes", q: "¿Qué problema fundamental compartían tanto la topología en bus como la topología en anillo?",
+      o: ["Que un fallo en un único punto (un nodo o el cable principal) podía provocar la caída de toda la red.", "Requerían un dispositivo central muy costoso para funcionar.", "Permitían ampliar la red añadiendo equipos sin degradar el rendimiento.", "Eran inmunes a las colisiones de datos."],
+      e: "En las dos, los datos pasan por un único camino: si se corta en un punto, se cae toda la red. Como unas luces de Navidad antiguas: se funde una y se apagan todas." },
+    { b: "disp", r: "redes", q: "¿Qué dispositivo de interconexión se utiliza para conectar varios equipos en una red local y retransmite los paquetes de datos únicamente al puerto del destinatario?",
+      o: ["Switch", "Hub", "Módem ADSL", "Router"],
+      e: "El switch sabe en qué puerto está cada equipo y envía el mensaje solo por ahí. El hub (antiguo) lo enviaba por todos los puertos y saturaba la red." },
+    { b: "disp", r: "redes", q: "¿Con qué dispositivo de una red cableada se puede comparar la función de un Punto de Acceso Wifi?",
+      o: ["Con un switch (conmutador).", "Con un módem.", "Con una tarjeta de red (NIC).", "Con un router."],
+      e: "El PDF lo dice tal cual: hace lo mismo que un switch (unir equipos en la red local), pero sin cables." },
+    { b: "disp", r: "redes", q: "¿Cuál es la función de un transceptor de fibra óptica (media converter)?",
+      o: ["Traducir (convertir) las señales eléctricas de un cable de cobre (RJ-45) a señales luminosas para un cable de fibra óptica, y viceversa.", "Asignar direcciones IP a los dispositivos conectados por fibra óptica.", "Dividir una señal de fibra óptica en varias para conectar múltiples dispositivos.", "Combinar las funcionalidades de un switch y un router en un solo dispositivo."],
+      e: "Es un «traductor»: por un lado entra electricidad (cable de cobre) y por el otro sale luz (fibra), y al revés." },
+    { b: "disp", r: "redes", q: "¿Qué tecnología se utiliza para la transmisión de datos a alta velocidad aprovechando la infraestructura existente del cable coaxial de televisión?",
+      o: ["DOCSIS (Data Over Cable Service Interface Specification)", "VDSL2 (Very-high-bit-rate Digital Subscriber Line 2)", "ADSL (Asymmetric Digital Subscriber Line)", "WiMax"],
+      e: "DOCSIS = «datos por el <b>cable</b>» (el coaxial de la tele), hasta 10 Gb/s en la versión 3.1. ADSL y VDSL van por el cable del teléfono." },
+    { b: "disp", r: "redes", q: "¿Bajo qué estándar de la IEEE se definen las tecnologías de interconexión inalámbrica conocidas comercialmente como Wi-Fi?",
+      o: ["IEEE 802.11", "ISO/IEC 11801", "DOCSIS", "IEEE 802.3"],
+      e: "WiFi = 802.11 (de ahí 802.11ac, 802.11ax…). La trampa es 802.3, que es Ethernet, es decir, la red con cable." },
+    { b: "disp", r: "redes", q: "¿Qué estándar de Wi-Fi, conocido como Wi-Fi 5, fue el primero en operar exclusivamente en la banda de 5 GHz, permitiendo un mayor ancho de banda y el uso de hasta 8 flujos espaciales (antenas)?",
+      o: ["802.11ac", "802.11n", "802.11g", "802.11be"],
+      e: "WiFi 4 = 802.11n · WiFi 5 = 802.11<b>ac</b> · WiFi 6 = 802.11<b>ax</b> · WiFi 7 = 802.11be. Van en orden alfabético: ac → ax → be." },
+    { b: "disp", r: "redes", q: "Una de las mejoras más significativas de Wi-Fi 6 (802.11ax) respecto a estándares anteriores es que permite la comunicación simultánea en ambos sentidos (del router a los equipos y de los equipos al router). ¿Cómo se llama esta tecnología?",
+      o: ["OFDMA y MU-MIMO bidireccional", "Canales de 160 Mhz", "WPA3", "Beamforming"],
+      e: "El PDF explica la idea (antes solo el router podía hablar a varios equipos a la vez; con WiFi 6, los equipos también al router), pero no le pone nombre. Se saca descartando: WPA3 es seguridad, los 160 MHz ya los tenía WiFi 5 y beamforming es apuntar la señal." },
+
+    // ---------- Protocolos y servicios ----------
+    { b: "prot", r: "redes", q: "Dentro de los componentes de un sistema de comunicación, ¿qué elemento se define como el conjunto de reglas que se aplican para la transmisión de los datos, asegurando que el emisor y el receptor puedan entenderse?",
+      o: ["Protocolo", "Mensaje", "Medio", "Receptor"],
+      e: "Los 5 elementos: mensaje (lo que se envía), emisor, receptor, medio (el cable o el aire) y protocolo (las reglas, como el idioma que hablan los dos)." },
+    { b: "prot", r: "redes", q: "¿En qué capa del modelo TCP/IP operan los switches para enviar las tramas de datos únicamente al puerto donde está conectado el dispositivo con la dirección MAC de destino?",
+      o: ["Capa de Acceso a la red", "Capa de Aplicación", "Capa de Transporte", "Capa de Internet"],
+      e: "Dentro de la red local se usa la dirección MAC, y eso es la capa de acceso a la red: la de los switches y del protocolo ARP. Los routers trabajan una capa más arriba (Internet, con IP)." },
+    { b: "prot", r: "redes", q: "La dirección MAC de 48 bits identifica de forma única a cada dispositivo de red. Estos 48 bits se dividen en dos partes de 24 bits. ¿Qué identifica la primera mitad (los primeros 24 bits)?",
+      o: ["Al fabricante del dispositivo", "Al tipo de red a la que está conectado (Ethernet, Wifi, etc.)", "Al dispositivo de forma única dentro de la red", "Al protocolo de comunicación que está utilizando"],
+      e: "Primera mitad = fabricante; segunda mitad = el aparato concreto. Como un DNI que empezara por el código de la fábrica." },
+    { b: "prot", r: "redes", q: "Dentro de una red local, ¿qué protocolo se encarga de encontrar la dirección física MAC que corresponde a una determinada dirección IP?",
+      o: ["ARP (Address Resolution Protocol)", "UDP (User Datagram Protocol)", "IP (Internet Protocol)", "DHCP (Dynamic Host Configuration Protocol)"],
+      e: "ARP pregunta a todos (broadcast): «¿quién tiene la IP 192.168.1.5?». El dueño contesta con su MAC y se guarda en la tabla ARP." },
+    { b: "prot", r: "redes", q: "El protocolo ARP mantiene una tabla con las correspondencias entre direcciones IP y MAC. ¿Qué característica tienen las entradas dinámicas de esta tabla?",
+      o: ["Son temporales y se borran cada cierto tiempo para asegurar que la información esté actualizada.", "Se configuran manualmente por el administrador de la red y nunca cambian.", "Una vez que se añaden, permanecen en la tabla hasta que el equipo se reinicia.", "Solo almacenan las direcciones MAC de los routers y servidores de la red."],
+      e: "Se borran cada cierto tiempo porque un equipo puede cambiar de tarjeta de red o de IP. Las que se ponen a mano y no cambian son las estáticas." },
+    { b: "prot", r: "redes", q: "¿Cuál es la función de los números de puerto (ej. puerto 80 para HTTP) en la capa de transporte?",
+      o: ["Permitir que el sistema operativo sepa a qué aplicación o servicio específico debe entregar los datos recibidos.", "Identificar la dirección física del dispositivo de red.", "Determinar la ruta que debe seguir un paquete para llegar a otra red.", "Corregir errores en la transmisión de señales eléctricas por el cable."],
+      e: "La IP es la dirección del edificio; el puerto, el número de piso: dice a qué programa le toca el paquete (80 = web, 21 = FTP…). La dirección física es la MAC y la ruta la decide el router." },
+    { b: "prot", r: "redes", q: "Para aplicaciones como el streaming de vídeo o las videollamadas, donde es crucial que los datos lleguen lo más rápido posible y no importa tanto si se pierde algún paquete ocasionalmente, ¿qué protocolo de la capa de transporte se utiliza?",
+      o: ["UDP (User Datagram Protocol)", "ARP (Address Resolution Protocol)", "TCP (Transmission Control Protocol)", "HTTP (Hypertext Transfer Protocol)"],
+      e: "TCP lo comprueba todo (orden, errores, duplicados) y por eso es más lento. UDP no comprueba nada: es rápido, y en una videollamada da igual perder un trocito." },
+    { b: "prot", r: "redes", q: "¿Cuál es la función principal de un servidor DNS (Domain Name System)?",
+      o: ["Traducir nombres de dominio (ej. www.google.com) a su dirección IP correspondiente.", "Asignar direcciones IP de forma automática a los equipos de una red.", "Gestionar el envío y recepción de correos electrónicos.", "Almacenar y servir páginas web a los clientes que las solicitan."],
+      e: "El DNS es la «agenda de contactos» de Internet: tú escribes el nombre y él te da la IP. La trampa es «asignar direcciones IP automáticamente», que es lo que hace DHCP." },
+    { b: "prot", r: "redes", q: "¿Qué tipo de servidor actúa como intermediario entre los equipos de una red local e Internet, permitiendo monitorizar y filtrar el tráfico, por ejemplo, para bloquear el acceso a determinadas páginas web?",
+      o: ["Servidor Proxy", "Servidor DHCP", "Servidor FTP", "Servidor DNS"],
+      e: "Proxy = intermediario: todo el tráfico pasa por él, así que puede vigilarlo y bloquear páginas (como en el instituto)." },
+    { b: "prot", r: "redes", q: "¿Cuál de los siguientes es un claro ejemplo de una arquitectura Cliente/Servidor?",
+      o: ["Un ordenador de oficina que accede a una carpeta compartida alojada en un equipo central para obtener documentos.", "Dos switches conectados entre sí para ampliar la capacidad de la red.", "Una videollamada entre dos personas usando una aplicación P2P (peer-to-peer).", "Un ordenador que se envía un correo a sí mismo usando la dirección 127.0.0.1."],
+      e: "Cliente/servidor: un equipo central ofrece algo (los archivos) y los demás se lo piden. En P2P (como la videollamada) todos son iguales y no hay uno central." },
+    { b: "prot", r: "redes", q: "Dentro de una arquitectura cliente-servidor, ¿qué tecnología permite ejecutar varios servidores (web, de archivos, DNS, etc.) de manera independiente en una única máquina física?",
+      o: ["La virtualización", "El protocolo DHCP", "La arquitectura P2P (Peer-to-Peer)", "El encaminamiento estático"],
+      e: "Virtualizar es crear varios «ordenadores de mentira» dentro de uno real, cada uno con su propio servidor." },
+
+    // ---------- IP, rutas e IPv6 ----------
+    { b: "ip", r: "ip", q: "¿Para qué se utiliza la máscara de red en el direccionamiento IPv4?",
+      o: ["Para diferenciar qué parte de la dirección IP identifica a la red y qué parte identifica al equipo.", "Para limitar la velocidad de conexión de un dispositivo en la red.", "Para traducir una dirección IP pública en una privada.", "Para identificar de forma única la tarjeta de red de un dispositivo."],
+      e: "Los unos de la máscara marcan la parte de red y los ceros, la parte de equipo. Traducir IP pública a privada es NAT, y la tarjeta se identifica con la MAC." },
+    { b: "ip", r: "ip", q: "Dentro de una red IPv4, existe una dirección especial que se utiliza para enviar un mensaje a todos los equipos de esa red simultáneamente. ¿Cómo se forma esta dirección?",
+      o: ["Poniendo a 1 todos los bits de la parte de equipo (host) de la dirección.", "Poniendo a 0 todos los bits de la parte de equipo (host) de la dirección.", "Usando siempre la dirección 255.255.255.255.", "Poniendo a 1 todos los bits de la parte de red de la dirección."],
+      e: "Parte de equipo toda a <b>1</b> = broadcast (todos). Toda a <b>0</b> = la dirección de la red. Ejemplo: en 192.168.1.0/24, el broadcast es 192.168.1.255." },
+    { b: "ip", r: "ip", q: "Según la clasificación estándar de redes, ¿a qué tipo de red pertenece una dirección IP que comienza con el número 192?",
+      o: ["Tipo C", "Dirección de loopback", "Tipo A", "Tipo B"],
+      e: "A: 1–126 · B: 128–191 · C: 192–223. El 192 es justo el primero de la clase C. Loopback es el 127." },
+    { b: "ip", r: "ip", q: "¿Cuál es el principal beneficio de utilizar subredes para dividir una red grande, como por ejemplo una red de Clase C (máscara /24), en varias redes más pequeñas?",
+      o: ["Genera zonas independientes con menor cantidad de tráfico de broadcast y saturación.", "Simplifica la tabla de encaminamiento de los routers.", "Elimina la necesidad de tener una puerta de enlace (gateway) para cada segmento.", "Permite conectar más equipos de los que la dirección de red original permitía."],
+      e: "Dividir en subredes es como poner tabiques en una oficina diáfana: cada zona tiene su propio «ruido» (broadcast). Ojo con «permite conectar más equipos»: al dividir caben <b>menos</b> equipos, no más, porque cada subred gasta 2 direcciones (la de red y la de broadcast)." },
+    { b: "ip", r: "rutas", q: "En la tabla de rutas de un equipo, ¿qué dirección de destino se utiliza para definir la «ruta por defecto», es decir, la ruta que deben seguir todos los paquetes cuya red de destino no coincide con ninguna otra entrada de la tabla?",
+      o: ["0.0.0.0", "255.255.255.255", "192.168.1.1", "127.0.0.1"],
+      e: "0.0.0.0 con máscara 0.0.0.0 = «cualquier destino». Por eso va la última en la tabla: se usa cuando no coincide ninguna otra ruta." },
+    { b: "ip", r: "rutas", q: "En una tabla de encaminamiento, siempre aparece la red 127.0.0.0/8. ¿Cuál es el propósito de esta red?",
+      o: ["Se utiliza para la comunicación interna del propio equipo; las aplicaciones la usan para enviarse mensajes a sí mismas sin salir a la red física.", "Es la red que se utiliza para enviar paquetes de broadcast a todos los dispositivos de la LAN.", "Es una red reservada para la comunicación directa entre un ordenador y un router.", "Identifica a todos los equipos que no han podido obtener una dirección IP válida a través de DHCP."],
+      e: "127.x.x.x es el loopback: el equipo hablando consigo mismo, sin salir por el cable. La trampa es la de «equipos sin IP de DHCP»: esos son los 169.254.x.x." },
+    { b: "ip", r: "rutas", q: "Los routers domésticos suelen crear una zona privada (LAN) y una zona pública (WAN). ¿Cuál es la principal característica de esta configuración de seguridad?",
+      o: ["Los equipos externos de la parte pública no pueden acceder directamente a un equipo interno de la parte privada.", "La velocidad de conexión es la misma en la toma WAN que en las tomas LAN.", "La comunicación entre la zona pública y la privada no requiere traducción de direcciones (NAT).", "Los equipos de la red privada no pueden acceder a Internet."],
+      e: "Desde dentro puedes salir a Internet, pero desde fuera no pueden entrar directamente a tu ordenador. Para que puedan hace falta NAT estático (la pregunta siguiente)." },
+    { b: "ip", r: "rutas", q: "¿Qué mecanismo permite que un equipo en una red externa (Internet) inicie una conexión con un servidor específico (por ejemplo, un servidor web en el puerto 80) ubicado en una red interna privada?",
+      o: ["NAT estático", "Subnetting", "NAT dinámico", "DHCP"],
+      e: "NAT <b>estático</b>: se configura a mano «lo que llegue al puerto 80 del router, mándalo al servidor 10.0.0.2». El <b>dinámico</b> es automático y sirve para salir desde dentro, no para entrar desde fuera." },
+    { b: "ip", r: "ipv6", q: "Frente al problema de escasez de direcciones IPv4, se creó el estándar IPv6. ¿Cuál es el tamaño en bits de una dirección IPv6?",
+      o: ["128 bits", "64 bits", "32 bits", "48 bits"],
+      e: "IPv4 = 32 bits · IPv6 = 128 bits (4 veces más larga). Los 48 bits son la MAC, y los 64, la mitad de una IPv6." },
+    { b: "ip", r: "ipv6", q: "Las direcciones IPv6 son muy largas y se pueden abreviar. ¿Cuál es la compresión correcta para la dirección IPv6 2001:0db8:0000:0000:1319:0000:0000:7344?",
+      o: ["2001:db8::1319:0:0:7344", "2001:db8::1319::7344", "2001:0db8::1319::7344", "2001:db8:0:0:1319:0:0:7344"],
+      e: "El <b>::</b> solo se puede usar <b>una vez</b> (si no, no sabrías cuántos ceros van en cada hueco), así que las opciones con dos :: están mal. La que pone todos los 0 sin :: es válida, pero no está comprimida. Es el mismo ejemplo que el del resumen." },
+    { b: "ip", r: "ipv6", q: "Sobre cómo representar direcciones IPv4 en el formato de IPv6 para facilitar la transición y tener sistemas híbridos. ¿Cuál es el formato correcto para hacerlo?",
+      o: ["La dirección IPv4 se convierte a hexadecimal y se coloca en los últimos 32 bits, precedida por el bloque ::FFFF.", "Se añaden dos bloques de ceros al final de la dirección IPv4.", "Se utiliza la dirección IPv4 como los primeros 32 bits de la dirección IPv6.", "La dirección IPv4 se escribe tal cual y se completa con ceros hasta llegar a los 128 bits."],
+      e: "Ejemplo del PDF: 192.168.12.4 → ::FFFF:C0A8:0C04 (192 = C0, 168 = A8, 12 = 0C, 4 = 04)." }
+  ];
+
+  // ================= Tema 3 · Sistemas operativos =================
+  var SEC3 = { so: "Sistemas operativos" };
+  var BLOQUES3 = [
+    ["hist", "📜 Historia y tipos de SO"], ["act", "🐧 SO actuales y software libre"],
+    ["fs", "🗂️ Archivos y rutas"], ["cmd", "⌨️ Comandos"], ["part", "💽 Particiones y arranque"]
+  ];
+  var Q3 = [
+    // ---------- Historia y tipos de SO ----------
+    { b: "hist", r: "so", q: "Según el documento, ¿cuál es la definición principal de un sistema operativo?",
+      o: ["Es el intermediario entre el usuario/aplicaciones y el hardware del ordenador.", "Es el software encargado exclusivamente de la seguridad del sistema.", "Es el primer programa que se instala en el disco duro.", "Es un conjunto de herramientas para navegar por internet."],
+      e: "El SO es el «traductor» entre tú (y tus programas) y el hardware: gestiona los recursos para que nadie tenga que hablar directamente con las piezas. Ojo: es el primero que se <b>carga en la RAM</b>, no «el primero que se instala»." },
+    { b: "hist", r: "so", q: "Según el diagrama de la página 3, ¿qué capa se encuentra directamente entre la «Aplicación» y el «Hardware»?",
+      o: ["Sistema Operativo", "Controladores (Drivers)", "BIOS/UEFI", "Usuario"],
+      e: "Es la definición de SO («el intermediario»), pero en dibujo: Usuario → Aplicación → <b>Sistema operativo</b> → Hardware." },
+    { b: "hist", r: "so", q: "En la era del «Procesamiento en serie» (Años 40,50), ¿cuál era la principal característica de la interacción con el ordenador?",
+      o: ["El programador interactuaba directamente con el hardware, sin un sistema operativo.", "El sistema operativo gestionaba los errores y reiniciaba los programas automáticamente.", "Varios usuarios podían interactuar con la máquina a la vez.", "Se utilizaba un programa «monitor» para gestionar trabajos por lotes."],
+      e: "Al principio no había SO: el programador tenía que conocer la máquina a fondo y reservar turno para usarla. El «monitor» llegó después, con los sistemas por lotes." },
+    { b: "hist", r: "so", q: "En los primeros sistemas por lotes, las «instrucciones privilegiadas» eran aquellas que:",
+      o: ["Solo podía ejecutar el programa «monitor» (el núcleo del SO).", "Permitían a un programa de usuario acceder a toda la memoria.", "Servían para comunicarse con otros ordenadores en la red.", "Se ejecutaban con mayor velocidad que las instrucciones normales."],
+      e: "Privilegiadas = solo para el jefe (el monitor). Si un programa normal intentaba usarlas, daba error. Así se protegía el sistema." },
+    { b: "hist", r: "so", q: "¿Cuál fue la mejora clave introducida por los «sistemas por lotes con multiprogramación»?",
+      o: ["Permitir que la CPU ejecutara otro trabajo mientras el actual esperaba una operación de Entrada/Salida.", "Gestionar múltiples procesadores de forma simultánea.", "Permitir que varios usuarios usaran el ordenador al mismo tiempo a través de terminales.", "Eliminar por completo la necesidad de un programa «monitor»."],
+      e: "La E/S (leer de un disco, imprimir…) es muy lenta y la CPU se quedaba parada esperando. Con la multiprogramación, mientras un trabajo espera, la CPU adelanta otro." },
+    { b: "hist", r: "so", q: "En los sistemas de tiempo compartido, ¿qué concepto permite que varias tareas se ejecuten de forma aparentemente simultánea en un único procesador?",
+      o: ["El quantum o tiempo de ejecución limitado.", "El procesamiento en serie.", "La protección de memoria.", "Las instrucciones privilegiadas."],
+      e: "Cada tarea usa la CPU un trocito de tiempo (el quantum) y deja paso a la siguiente. Como los turnos son tan cortos, parece que todas van a la vez." },
+    { b: "hist", r: "so", q: "Según la clasificación de los SO por número de tareas simultáneas, ¿cómo se denomina a un sistema que puede ejecutar varios procesos a la vez?",
+      o: ["Multitarea", "Monotarea", "Multiproceso", "Multiusuario"],
+      e: "Por <b>tareas</b>: monotarea / multitarea. Por <b>procesadores</b>: monoproceso / multiproceso. Por <b>usuarios</b>: monousuario / multiusuario. La pregunta habla de tareas." },
+    { b: "hist", r: "so", q: "De acuerdo con la clasificación por número de procesadores, un sistema «Monoproceso» es aquel que:",
+      o: ["Solo aprovecha 1 CPU, aunque puede simular multitarea con un quantum.", "Está diseñado para ser utilizado por un solo usuario.", "Solo puede ejecutar una única tarea a la vez, de principio a fin.", "No puede gestionar periféricos de Entrada/Salida."],
+      e: "Monoproceso = 1 CPU. Pero con el quantum puede parecer multitarea. La trampa es «una única tarea de principio a fin»: eso es monotarea." },
+    { b: "hist", r: "so", q: "¿Cuál es la característica fundamental de un «Sistema de tiempo real»?",
+      o: ["La fiabilidad y la capacidad de responder a peticiones críticas en un tiempo muy limitado.", "Gestionar varios procesadores de forma simultánea.", "Permitir que varios usuarios trabajen a la vez compartiendo tiempo de procesador.", "Ser de código libre y permitir su modificación."],
+      e: "Piensa en el airbag de un coche: tiene que reaccionar ya, sin fallar. Para eso son los sistemas de tiempo real (coches, aviones…)." },
+
+    // ---------- SO actuales y software libre ----------
+    { b: "act", r: "so", q: "¿Cuál de las siguientes opciones corresponde a una de las libertades del software libre definidas en el documento?",
+      o: ["La libertad de estudiar cómo funciona el programa y modificarlo para adaptarlo a tus necesidades.", "La prohibición de vender copias del software.", "La obligación de solicitar permiso al autor original para distribuir copias.", "La libertad de usar el programa únicamente con fines educativos."],
+      e: "Las 4 libertades: usarlo para lo que quieras, estudiarlo y modificarlo, distribuir copias y publicar tus mejoras. Libre no significa gratis: se puede vender." },
+    { b: "act", r: "so", q: "Según el texto, las versiones modernas de Microsoft Windows (desde XP hasta la 10) están basadas en el núcleo de:",
+      o: ["Windows NT", "Xenix", "MS-DOS", "UNIX"],
+      e: "Los Windows antiguos (95, 98, Me) dependían de MS-DOS. Desde XP todos derivan de Windows NT (XP = NT 5.1, Vista = NT 6.0…)." },
+    { b: "act", r: "so", q: "¿Qué importante protocolo, fundamental para el desarrollo de internet, se implementó por primera vez en la familia de sistemas UNIX BSD?",
+      o: ["TCP/IP", "NTFS", "HTTP", "FAT32"],
+      e: "BSD (de la Universidad de Berkeley) fue el primero en tener TCP/IP, el protocolo de Internet. NTFS y FAT32 son sistemas de archivos, no protocolos." },
+    { b: "act", r: "so", q: "Según el documento, las versiones modernas de MAC OS (a partir de la versión X) están basadas en:",
+      o: ["Unix FreeBSD", "Windows NT", "AmigaOS", "El núcleo de Linux"],
+      e: "macOS viene de Unix (FreeBSD), por eso por dentro se parece a Linux, pero no es Linux." },
+    { b: "act", r: "so", q: "Una diferencia clave entre Linux y Windows mencionada en el texto es que:",
+      o: ["Linux puede funcionar en muchas más arquitecturas de CPU diferentes.", "Linux no soporta el sistema de archivos NTFS.", "Linux no tiene interfaz gráfica, es solo línea de comandos.", "Windows es software libre, mientras que Linux es propietario."],
+      e: "Linux funciona en más de 20 arquitecturas de CPU (x86, ARM…), muchas más que Windows. Ojo con la que dice que Windows es libre: es al revés." },
+    { b: "act", r: "so", q: "En el contexto de Linux, ¿qué es un «Entorno de escritorio» como GNOME o KDE?",
+      o: ["Un conjunto completo de software para la gestión gráfica del sistema (ventanas, menús, iconos, etc.).", "Un programa que únicamente gestiona la posición y el aspecto de las ventanas.", "El núcleo del sistema operativo Linux.", "Un tipo de sistema de archivos optimizado para gráficos."],
+      e: "Entorno de escritorio = el paquete completo (ventanas, menús, iconos, gestor de archivos…). La trampa: «solo las ventanas» es un <b>gestor de ventanas</b> (como IceWM), más ligero." },
+    { b: "act", r: "so", q: "¿Qué permite hacer el formato «LiveCD» o «LiveDVD» mencionado en la sección de instalación de Linux?",
+      o: ["Ejecutar y probar el sistema operativo completo sin instalarlo en el disco duro.", "Formatear el disco duro con un sistema de archivos específico de Linux.", "Crear una copia de seguridad de un sistema ya instalado.", "Instalar únicamente el software básico del sistema, sin entorno gráfico."],
+      e: "Live = «en vivo»: arranca desde el CD o el USB y lo pruebas sin tocar el disco (va más lento y no guarda los cambios)." },
+    { b: "act", r: "so", q: "¿Qué característica clave se menciona sobre la versión más reciente del sistema operativo de Huawei, HarmonyOS NEXT?",
+      o: ["No es compatible con las aplicaciones de Android.", "Está basado directamente en iOS de Apple.", "Es una versión modificada del núcleo de Linux.", "Requiere una licencia de Google para funcionar."],
+      e: "HarmonyOS NEXT usa un microkernel propio de Huawei y ya no ejecuta apps de Android. Las versiones anteriores sí estaban basadas en Android." },
+
+    // ---------- Archivos y rutas ----------
+    { b: "fs", r: "so", q: "Según el documento, un concepto fundamental en los sistemas tipo Unix o Linux es que internamente, todo se representa como:",
+      o: ["Archivos", "Procesos", "Sockets de red", "Objetos"],
+      e: "En Linux «todo es un archivo»: hasta un disco duro o un teclado aparecen como archivos (en /dev)." },
+    { b: "fs", r: "so", q: "¿Qué diferencia fundamental existe entre Windows y Linux/OSX en cuanto a los nombres de archivo?",
+      o: ["Linux distingue entre mayúsculas y minúsculas ('Archivo' es diferente de 'archivo'), mientras que Windows no.", "En Linux la extensión es obligatoria, mientras que en Windows es opcional.", "La longitud máxima del nombre de un archivo es mayor en Windows que en Linux.", "Windows permite espacios en los nombres de archivo, pero Linux no."],
+      e: "En Linux, «Foto.jpg» y «foto.jpg» son dos archivos distintos; en Windows, el mismo. Y en Linux la extensión NO es obligatoria (la trampa está al revés)." },
+    { b: "fs", r: "so", q: "En sistemas Linux, ¿cómo se consigue que un archivo sea «oculto»?",
+      o: ["Poniendo un punto (.) al principio de su nombre.", "No es posible ocultar archivos en Linux, solo en Windows.", "Moviéndolo a una carpeta llamada «.hidden».", "Cambiando el atributo a (H) con un comando especial."],
+      e: "En Linux basta con que el nombre empiece por punto: <code>.bashrc</code>. El atributo (H) es el de Windows." },
+    { b: "fs", r: "so", q: "¿Qué carácter se utiliza como separador de directorios en las rutas de sistemas operativos como Linux y MAC OS?",
+      o: ["La barra normal (/)", "Los dos puntos (:)", "El punto (.)", "La barra invertida (\\)"],
+      e: "Linux y Mac: <code>/home/ana/Documentos</code>. Windows: <code>C:\\Users\\ana</code> (barra invertida)." },
+    { b: "fs", r: "so", q: "Al trabajar con rutas relativas en la terminal, ¿qué representa la entrada especial «..»?",
+      o: ["El directorio padre o anterior.", "El directorio actual.", "El directorio personal del usuario.", "El directorio raíz del sistema."],
+      e: "<code>..</code> = sube un nivel (el padre). <code>.</code> = donde estás ahora. <code>cd ../..</code> sube dos." },
+    { b: "fs", r: "so", q: "¿Qué sistema de archivos, utilizado nativamente por Windows, introduce el registro transaccional (journaling) y soporta permisos en los archivos?",
+      o: ["NTFS", "APFS", "FAT32", "ext4"],
+      e: "NTFS es el de Windows: permisos, archivos de más de 4 GB y journaling. FAT32 no tiene nada de eso; APFS es el de Apple y ext4, el de Linux." },
+    { b: "fs", r: "so", q: "Según el texto, ¿qué característica principal incorporaron los sistemas de archivos ext3 y ext4 en Linux, similar a NTFS?",
+      o: ["El registro transaccional (journaling).", "La capacidad de autorreparación de datos.", "La compatibilidad con archivos de más de 16TB.", "La optimización específica para unidades SSD."],
+      e: "ext2 no tenía journaling; desde ext3, sí. El journaling es un «diario» que evita que el sistema de archivos se estropee con un apagón." },
+    { b: "fs", r: "so", q: "¿Qué sistema de archivos para Linux se menciona específicamente por estar centrado en la tolerancia a fallos y la optimización para unidades SSD?",
+      o: ["Btrfs", "XFS", "JFS", "ZFS"],
+      e: "Btrfs es el más nuevo: tolerancia a fallos y SSD. JFS es el de IBM para servidores." },
+
+    // ---------- Comandos ----------
+    { b: "cmd", r: "so", q: "¿Qué comando se menciona como válido tanto en Windows como en Linux para crear un nuevo directorio?",
+      o: ["mkdir", "newdir", "touch", "crdir"],
+      e: "<code>mkdir</code> = <b>m</b>a<b>k</b>e <b>dir</b>ectory, y funciona igual en los dos. <code>touch</code> crea archivos vacíos, no carpetas." },
+    { b: "cmd", r: "so", q: "En Linux, ¿qué comando y opción se utiliza para obtener una lista detallada del contenido de un directorio (permisos, propietario, tamaño, etc.)?",
+      o: ["ls -l", "list -d", "dir /all", "show --details"],
+      e: "<code>ls</code> lista; con <code>-l</code> (de <b>l</b>ong, largo) sale el detalle. En Windows sería <code>dir</code>." },
+    { b: "cmd", r: "so", q: "Al usar el comando cp en Linux, ¿qué opción es indispensable para poder copiar un directorio completo con todo su contenido?",
+      o: ["-r", "-a", "--all", "-d"],
+      e: "<code>-r</code> = <b>r</b>ecursivo: entra en la carpeta y copia todo lo de dentro. Lo mismo para borrar carpetas: <code>rm -r</code>." },
+    { b: "cmd", r: "so", q: "En un sistema Linux, ¿qué comando se utiliza para mover o renombrar un archivo?",
+      o: ["mv", "rm", "move", "cp"],
+      e: "<code>mv</code> (<b>m</b>o<b>v</b>e) mueve, y si el destino es otro nombre en la misma carpeta, renombra. <code>move</code> es el de Windows. Errata del PDF: pone <code>mv -r</code>, pero <code>mv</code> no necesita -r para mover carpetas." },
+    { b: "cmd", r: "so", q: "En la línea de comandos, ¿qué función tiene el carácter comodín ?",
+      o: ["Sustituye a un único carácter cualquiera.", "Indica que el comando necesita ayuda.", "Finaliza la ejecución de un comando.", "Sustituye a cualquier secuencia de caracteres."],
+      e: "<code>?</code> = exactamente 1 carácter (<code>?ote.txt</code> → note.txt, lote.txt). <code>*</code> = cualquier cantidad de caracteres." },
+    { b: "cmd", r: "so", q: "Además de «comando --help», ¿qué otro comando se menciona para obtener ayuda más detallada sobre un comando en Linux?",
+      o: ["man comando", "info comando", "help comando", "comando /?"],
+      e: "<code>man</code> = <b>man</b>ual. <code>comando /?</code> es la ayuda de Windows." },
+    { b: "cmd", r: "so", q: "¿Qué herramienta de línea de comandos se menciona en el documento para instalar y actualizar software en distribuciones Linux basadas en Debian/Ubuntu?",
+      o: ["apt", "yum", "pacman", "install"],
+      e: "En Debian, Ubuntu y Mint se usa <code>apt</code> (por ejemplo, <code>apt install firefox</code>). yum y pacman existen, pero son de otras familias de Linux y no salen en el PDF." },
+    { b: "cmd", r: "so", q: "En distribuciones basadas en Debian, ¿qué comando de apt actualiza el sistema instalando nuevos paquetes si es necesario para resolver dependencias y borrando los obsoletos?",
+      o: ["apt dist-upgrade", "apt upgrade", "apt install --upgrade-all", "apt update"],
+      e: "<code>update</code> solo descarga la lista de novedades · <code>upgrade</code> actualiza lo instalado, pero sin añadir nada · <code>dist-upgrade</code> actualiza, instala lo que haga falta y borra lo que sobra." },
+    { b: "cmd", r: "so", q: "De las herramientas de compresión para Linux, ¿cuál se asocia con el algoritmo LZMA2 (el mismo que 7zip) y ofrece un alto ratio de compresión?",
+      o: ["xz", "zip", "Bzip2", "Gzip"],
+      e: "<code>xz</code> usa LZMA2, como 7zip: comprime mucho. Archivos <code>.tar.xz</code> (se descomprimen con <code>tar xvJf</code>)." },
+
+    // ---------- Particiones y arranque ----------
+    { b: "part", r: "so", q: "En el proceso de arranque de un ordenador con BIOS, el cargador de arranque (Bootloader) se encuentra normalmente en:",
+      o: ["El Master Boot Record (MBR).", "La partición EFI.", "Un archivo de configuración de la BIOS.", "El primer clúster de la memoria RAM."],
+      e: "BIOS → MBR (el primer sector del disco). UEFI → partición EFI. Es una pareja que hay que saberse." },
+    { b: "part", r: "so", q: "¿Cuál es el estándar de particionado moderno que sustituye a MBR, está asociado a UEFI y no tiene el límite de capacidad de 2TB?",
+      o: ["gpt", "mbr", "msr", "efi"],
+      e: "GPT llegó con UEFI: sin el límite de 2 TB y sin el límite de 4 particiones primarias de MBR." },
+    { b: "part", r: "so", q: "En una instalación de un sistema operativo en un disco con estándar GPT, ¿cuál es el propósito principal de la partición EFI?",
+      o: ["Almacenar los cargadores de arranque de los sistemas operativos.", "Contener la partición de recuperación de Windows.", "Guardar los datos temporales del sistema (swap).", "Almacenar los archivos personales del usuario raíz."],
+      e: "La partición EFI guarda los cargadores de arranque de todos los SO instalados. Mínimo 100 MB; 300 MB si hay arranque dual." },
+    { b: "part", r: "so", q: "En una instalación de Windows, ¿cuál es el propósito de la partición MSR (Microsoft Reserved Partition)?",
+      o: ["Es utilizada por Windows para operaciones internas de gestión de disco.", "Almacena una copia de seguridad del sistema de archivos.", "Contiene los cargadores de arranque (bootloaders).", "Funciona como una partición de intercambio (swap)."],
+      e: "MSR: unos 16 MB, sin formato y oculta, para uso interno de Windows. No confundir con la EFI, que es la de los cargadores de arranque." },
+    { b: "part", r: "so", q: "Al realizar una instalación mixta (Windows/Linux), ¿cuál es el orden correcto para instalar los sistemas operativos?",
+      o: ["Instalar primero Windows y después Linux.", "El orden es indiferente, ambos cargadores de arranque son compatibles.", "Instalar primero Linux y después Windows.", "Se deben instalar en particiones lógicas dentro de una partición extendida."],
+      e: "Primero Windows, después Linux: el cargador de Linux (GRUB) sabe arrancar Windows, pero el de Windows no sabe arrancar Linux." },
+    { b: "part", r: "so", q: "En una instalación de Linux, ¿en qué punto de montaje se recomienda separar los datos de los usuarios para que no se vean afectados al reinstalar el sistema?",
+      o: ["/home", "/boot/efi", "/", "/root"],
+      e: "<code>/home</code> son las carpetas personales (como «Usuarios» en Windows). Si va en su propia partición, puedes reinstalar <code>/</code> sin perder tus archivos. <code>/root</code> es solo la carpeta del administrador." }
+  ];
+
+  crearTest("tq1", SEC, BLOQUES, Q);
+  crearTest("tq2", SEC2, BLOQUES2, Q2);
+  crearTest("tq3", SEC3, BLOQUES3, Q3);
+
+  function crearTest(id, SEC, BLOQUES, Q) {
+  var box = document.getElementById(id), bar = document.getElementById(id + "-bar");
+  var filtro = "todas", soloFalladas = false, verTodo = false;
+
+  function barajar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nuevaRonda(lista) { lista.forEach(function (x) { x.estado = null; x.orden = barajar([0, 1, 2, 3]); }); }
+  nuevaRonda(Q);
+
+  function pinta() {
+    var html = "";
+    Q.forEach(function (x, n) {
+      var visible = (filtro === "todas" || x.b === filtro) && (!soloFalladas || x.repaso);
+      var resuelta = x.estado !== null || verTodo;
+      html += '<div class="tq' + (visible ? "" : " hide") + '" data-n="' + n + '">' +
+        '<div class="qh">Pregunta ' + (n + 1) + " · " + BLOQUES.filter(function (b) { return b[0] === x.b; })[0][1] + "</div>" +
+        '<div class="qt">' + x.q + "</div>";
+      x.orden.forEach(function (k, i) {
+        var cls = "";
+        if (resuelta && k === 0) cls = " ok";
+        else if (x.estado === k) cls = " mal";
+        html += '<button class="op' + cls + '" data-k="' + k + '"' + (resuelta ? " disabled" : "") + '><span class="l">' + "abcd"[i] + ")</span>" + x.o[k] + "</button>";
+      });
+      if (resuelta) {
+        var msg = x.estado === null ? "" : (x.estado === 0 ? "<p><b>✅ ¡Correcto!</b></p>" : "<p><b>❌ No era esa.</b> La buena está en verde.</p>");
+        html += '<div class="fb">' + msg + "<p>💬 <b>Por qué:</b> " + x.e + '</p><p class="muted">📖 Repasar: <a href="#' + x.r + '">' + SEC[x.r] + "</a></p></div>";
+      }
+      html += "</div>";
+    });
+    box.innerHTML = html;
+    pintaBarra();
+  }
+
+  function pintaBarra() {
+    var vis = Q.filter(function (x) { return (filtro === "todas" || x.b === filtro) && (!soloFalladas || x.repaso); });
+    var bien = vis.filter(function (x) { return x.estado === 0; }).length;
+    var mal = vis.filter(function (x) { return x.estado !== null && x.estado !== 0; }).length;
+    var nFall = Q.filter(function (x) { return x.fallada; }).length;
+    var h = '<button data-f="todas" class="' + (filtro === "todas" ? "on" : "") + '">Todas (' + Q.length + ')</button>';
+    BLOQUES.forEach(function (b) {
+      var c = Q.filter(function (x) { return x.b === b[0]; }).length;
+      h += '<button data-f="' + b[0] + '" class="' + (filtro === b[0] ? "on" : "") + '">' + b[1] + " (" + c + ")</button>";
+    });
+    h += '<button data-a="fall" class="' + (soloFalladas ? "on" : "") + '">🔁 Repetir las falladas (' + nFall + ")</button>";
+    h += '<button data-a="ver" class="' + (verTodo ? "on" : "") + '">👀 Ver soluciones</button>';
+    h += '<button data-a="reset">↺ Empezar de nuevo</button>';
+    h += '<span class="tq-score">✅ ' + bien + " · ❌ " + mal + " · quedan " + (vis.length - bien - mal) + "</span>";
+    bar.innerHTML = h;
+  }
+
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest(".op"); if (!b || b.disabled) return;
+    var x = Q[+b.closest(".tq").getAttribute("data-n")], k = +b.getAttribute("data-k");
+    x.estado = k; x.fallada = k !== 0;
+    pinta();
+  });
+  bar.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var f = b.getAttribute("data-f"), a = b.getAttribute("data-a");
+    if (f) { filtro = f; soloFalladas = false; }
+    else if (a === "ver") verTodo = !verTodo;
+    else if (a === "fall") {
+      soloFalladas = !soloFalladas;
+      if (soloFalladas) { filtro = "todas"; verTodo = false; Q.forEach(function (x) { x.repaso = !!x.fallada; }); nuevaRonda(Q.filter(function (x) { return x.repaso; })); }
+    }
+    else if (a === "reset") { soloFalladas = false; verTodo = false; filtro = "todas"; Q.forEach(function (x) { x.fallada = false; }); nuevaRonda(Q); }
+    pinta();
+  });
+  pinta();
+  }
+})();
+</script>
+<script>
+// Práctica de IP y subredes: genera ejercicios al azar, los corrige y explica la solución con el método del salto
+(function () {
+  var box = document.getElementById("ipx"), barra = document.getElementById("ipx-modos");
+  if (!box) return;
+  var MODOS = [["clase", "🔤 Clase y máscara"], ["red", "🎯 Red y broadcast"], ["sub", "✂️ Subredes"]];
+  var modo = "red", ej = null;
+  var SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+
+  function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function ip(n) { return [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join("."); }
+  function mk(b) { return b === 0 ? 0 : (0xFFFFFFFF << (32 - b)) >>> 0; }
+  function oct(n, i) { return (n >>> (24 - 8 * i)) & 255; }          // i = 0..3
+  function pot(e) { return "2" + String(e).split("").map(function (d) { return SUP[+d]; }).join(""); }
+  function primerOcteto(a) { return (a * 16777216); }                   // a << 24 sin signo
+
+  // ---------- leer lo que escribe el estudiante ----------
+  function leerIp(s) {
+    var p = s.replace(/\s/g, "").split(".");
+    if (p.length !== 4) return null;
+    var n = 0;
+    for (var i = 0; i < 4; i++) { if (!/^\d{1,3}$/.test(p[i]) || +p[i] > 255) return null; n = n * 256 + +p[i]; }
+    return n;
+  }
+  function leerMasc(s) {
+    s = s.replace(/\s/g, "");
+    var m = /^\/(\d{1,2})$/.exec(s);
+    if (m) return +m[1] <= 32 ? +m[1] : null;
+    var n = leerIp(s);
+    if (n === null) return null;
+    var b = n.toString(2).padStart(32, "0");
+    if (/01/.test(b)) return null;
+    return b.indexOf("0") < 0 ? 32 : b.indexOf("0");
+  }
+  function leerNum(s) {
+    s = s.replace(/\s/g, "").replace(/2([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/, function (x, e) {
+      return "2^" + e.split("").map(function (c) { return SUP.indexOf(c); }).join("");
+    }).replace(/[−–]/g, "-");
+    if (/^\d+$/.test(s)) return +s;
+    var m = /^2\^(\d{1,2})(-2)?$/.exec(s);
+    if (m) return Math.pow(2, +m[1]) - (m[2] ? 2 : 0);
+    return null;
+  }
+  function correcto(c, v) {
+    v = v.trim();
+    if (c.sol === null) return v === "";
+    if (c.tipo === "sel") return v === c.sol;
+    if (c.tipo === "ip") return leerIp(v) === c.sol;
+    if (c.tipo === "masc") return leerMasc(v) === c.sol;
+    return leerNum(v) === c.sol;
+  }
+  function mostrar(c) {
+    if (c.sol === null) return "(vacío)";
+    if (c.tipo === "sel") return c.op.filter(function (o) { return o[0] === c.sol; })[0][1];
+    if (c.tipo === "ip") return ip(c.sol);
+    if (c.tipo === "masc") return ip(mk(c.sol)) + "  (/" + c.sol + ")";
+    return c.expr ? c.expr + " = " + c.sol : String(c.sol);
+  }
+
+  // Lista de inicios de red: 0, salto, 2·salto… (recortada si es muy larga)
+  function inicios(salto, base) {
+    var todos = [];
+    for (var v = 0; v < 256; v += salto) todos.push(v);
+    if (todos.length <= 9) return todos.map(function (v) { return v === base ? "<b>" + v + "</b>" : v; }).join(", ");
+    var i = base / salto, sel = [0, salto];
+    if (i > 3) sel.push("…");
+    for (var j = Math.max(2, i - 1); j <= Math.min(todos.length - 1, i + 1); j++) sel.push(j * salto);
+    if (i + 1 < todos.length - 1) sel.push("…");
+    return sel.map(function (v) { return v === base ? "<b>" + v + "</b>" : v; }).join(", ");
+  }
+
+  // Explica red y broadcast con el método del salto
+  function pasosSalto(n, p, red, bc) {
+    var m = mk(p), h = [];
+    if (p % 8 === 0) {
+      h.push("La máscara solo tiene 255 y 0, así que no hay salto: copia los números que están debajo de un <b>255</b> y pon <b>0</b> en el resto → red <b>" + ip(red) + "</b>.");
+      h.push("Broadcast: lo mismo, pero con <b>255</b> en el resto → <b>" + ip(bc) + "</b>.");
+    } else {
+      var i = Math.floor(p / 8), mo = oct(m, i), salto = 256 - mo, v = oct(n, i), base = Math.floor(v / salto) * salto;
+      h.push("Busca el número de la máscara que no es ni 255 ni 0: el <b>" + mo + "</b> (el " + (i + 1) + "º número).");
+      h.push("Salto = 256 − " + mo + " = <b>" + salto + "</b>. Las redes empiezan en " + inicios(salto, base) + ".");
+      h.push("El " + v + " de la IP cae en la que empieza en <b>" + base + "</b>. Los números de antes se copian" + (i < 3 ? " y los de después se ponen a 0" : "") + " → red <b>" + ip(red) + "</b>.");
+      h.push("Broadcast = la siguiente red − 1 = " + (base + salto) + " − 1 = <b>" + (base + salto - 1) + "</b>" + (i < 3 ? ", y los números de después, a 255" : "") + " → <b>" + ip(bc) + "</b>.");
+    }
+    return h;
+  }
+
+  // ---------- generadores ----------
+  function genClase() {
+    var t = Math.random(), a;
+    if (t < 0.1) a = 127;
+    else if (t < 0.2) a = rnd(224, 239);
+    else { var c = rnd(0, 2); a = c === 0 ? rnd(1, 126) : c === 1 ? rnd(128, 191) : rnd(192, 223); }
+    var n = primerOcteto(a) + rnd(0, 255) * 65536 + rnd(0, 255) * 256 + rnd(1, 254);
+    var clase = a === 127 ? "L" : a >= 224 ? "D" : a <= 126 ? "A" : a <= 191 ? "B" : "C";
+    var campos = [{ id: "c", label: "Clase", tipo: "sel", sol: clase,
+      op: [["", "Elige…"], ["A", "A"], ["B", "B"], ["C", "C"], ["D", "D (multicast)"], ["L", "Loopback (127)"]] }];
+    var pasos = [];
+    if (clase === "L" || clase === "D") {
+      campos.push({ id: "m", label: "Máscara por defecto", tipo: "masc", sol: null },
+                  { id: "r", label: "Dirección de red", tipo: "ip", sol: null },
+                  { id: "b", label: "Broadcast", tipo: "ip", sol: null });
+      pasos.push("El primer número es <b>" + a + "</b>.");
+      pasos.push(clase === "L"
+        ? "El 127 está reservado para el <b>loopback</b> (el equipo hablando consigo mismo): no es de ninguna clase y no se da a equipos. Las demás casillas se dejan vacías."
+        : "Entre 224 y 239 es la <b>clase D</b>, reservada para multicast: no se da a equipos. Las demás casillas se dejan vacías.");
+    } else {
+      var b = clase === "A" ? 8 : clase === "B" ? 16 : 24, m = mk(b), red = (n & m) >>> 0, bc = (red | (~m >>> 0)) >>> 0;
+      var rango = clase === "A" ? "1 y 126" : clase === "B" ? "128 y 191" : "192 y 223";
+      campos.push({ id: "m", label: "Máscara por defecto", tipo: "masc", sol: b },
+                  { id: "r", label: "Dirección de red", tipo: "ip", sol: red },
+                  { id: "b", label: "Broadcast", tipo: "ip", sol: bc });
+      pasos.push("El primer número es <b>" + a + "</b>, que está entre " + rango + " → <b>clase " + clase + "</b>.");
+      pasos.push("Máscara por defecto de la clase " + clase + ": <b>" + ip(m) + "</b> (/" + b + ").");
+      pasos.push("Red: copia los números que están debajo de un 255 y pon 0 en el resto → <b>" + ip(red) + "</b>.");
+      pasos.push("Broadcast: igual, pero con 255 en el resto → <b>" + ip(bc) + "</b>.");
+    }
+    return { enun: "¿De qué clase es la IP <b>" + ip(n) + "</b>? Si es A, B o C, escribe también su máscara por defecto, la dirección de red y la de broadcast (si no, deja esas casillas vacías).",
+             campos: campos, pasos: pasos };
+  }
+
+  function genRed() {
+    var p = Math.random() < 0.7 ? rnd(24, 30) : rnd(16, 23);
+    var a = rnd(1, 222); if (a === 127) a = 10;
+    var n = primerOcteto(a) + rnd(0, 255) * 65536 + rnd(0, 255) * 256 + rnd(0, 255);
+    var m = mk(p), red = (n & m) >>> 0, bc = (red | (~m >>> 0)) >>> 0, h = 32 - p, eq = Math.pow(2, h) - 2;
+    if (n === red || n === bc) n = red + 1;
+    var pasos = pasosSalto(n, p, red, bc);
+    pasos.push("Primer equipo = red + 1 → <b>" + ip(red + 1) + "</b> · Último equipo = broadcast − 1 → <b>" + ip(bc - 1) + "</b>.");
+    pasos.push("La máscara tiene " + p + " unos (/" + p + "), así que quedan 32 − " + p + " = " + h + " bits de equipo → " + pot(h) + " − 2 = <b>" + eq + "</b> equipos.");
+    return {
+      enun: "Tienes la IP <b>" + ip(n) + "</b> con la máscara <b>" + ip(m) + "</b>. Calcula:",
+      campos: [{ id: "r", label: "Dirección de red", tipo: "ip", sol: red },
+               { id: "b", label: "Broadcast", tipo: "ip", sol: bc },
+               { id: "p1", label: "Primer equipo", tipo: "ip", sol: red + 1 },
+               { id: "pu", label: "Último equipo", tipo: "ip", sol: bc - 1 },
+               { id: "e", label: "Nº de equipos", tipo: "num", sol: eq, expr: pot(h) + " − 2" }],
+      pasos: pasos
+    };
+  }
+
+  function genSub() {
+    var claseB = Math.random() < 0.3, a, base, b0, S;
+    if (claseB) { a = rnd(128, 191); base = primerOcteto(a) + rnd(0, 255) * 65536; b0 = 16; S = rnd(3, 60); }
+    else { a = rnd(192, 223); base = primerOcteto(a) + rnd(0, 255) * 65536 + rnd(0, 255) * 256; b0 = 24; S = rnd(3, 16); }
+    var k = 1; while (Math.pow(2, k) < S) k++;
+    var p = b0 + k, m = mk(p), tam = Math.pow(2, 32 - p), total = Math.pow(2, k), h = 32 - p, eq = Math.pow(2, h) - 2;
+    var num = Math.random() < 0.25 ? total - 1 : rnd(1, total - 1);
+    var red = base + num * tam, bc = red + tam - 1;
+    var i = Math.floor(p / 8), mo = oct(m, i), salto = 256 - mo, inicio = num * salto;
+    var pasos = [];
+    pasos.push("Clase " + (claseB ? "B" : "C") + " → máscara por defecto <b>" + ip(mk(b0)) + "</b> (/" + b0 + ").");
+    pasos.push("Subredes: busca la primera potencia de 2 que llegue a " + S + ": " + (k > 1 ? pot(k - 1) + " = " + Math.pow(2, k - 1) + " no llega; " : "") + pot(k) + " = " + total + " sí → robas <b>" + k + " bits</b>.");
+    pasos.push("Nueva máscara: /" + b0 + " + " + k + " = /" + p + " → <b>" + ip(m) + "</b>.");
+    pasos.push("Equipos por subred: quedan 32 − " + p + " = " + h + " bits → " + pot(h) + " − 2 = <b>" + eq + "</b>.");
+    pasos.push("Salto = 256 − " + mo + " = <b>" + salto + "</b>, en el " + (i + 1) + "º número. La subred 0 empieza en 0, la 1 en " + salto + ", la 2 en " + (2 * salto) + "…");
+    pasos.push("La subred " + num + " empieza en " + num + " × " + salto + " = <b>" + inicio + "</b> → red <b>" + ip(red) + "</b>.");
+    pasos.push("Broadcast = la siguiente subred − 1 → <b>" + ip(bc) + "</b>" + (claseB ? " (el último número, a 255)" : "") + ".");
+    pasos.push("Primer equipo = red + 1 → <b>" + ip(red + 1) + "</b> · Último = broadcast − 1 → <b>" + ip(bc - 1) + "</b>.");
+    return {
+      enun: "Tienes la red <b>" + ip(base) + "</b> y necesitas <b>" + S + " subredes</b>. Calcula la nueva máscara y los datos de la <b>subred número " + num + "</b>" +
+            (num === total - 1 ? " (la última)" : "") + ". La primera es la 0.",
+      campos: [{ id: "k", label: "Bits que robas", tipo: "num", sol: k },
+               { id: "m", label: "Nueva máscara", tipo: "masc", sol: p },
+               { id: "e", label: "Equipos por subred", tipo: "num", sol: eq, expr: pot(h) + " − 2" },
+               { id: "r", label: "Red de la subred " + num, tipo: "ip", sol: red },
+               { id: "b", label: "Broadcast", tipo: "ip", sol: bc },
+               { id: "p1", label: "Primer equipo", tipo: "ip", sol: red + 1 },
+               { id: "pu", label: "Último equipo", tipo: "ip", sol: bc - 1 }],
+      pasos: pasos
+    };
+  }
+
+  // ---------- pintar y corregir ----------
+  function pintaModos() {
+    barra.innerHTML = MODOS.map(function (m) {
+      return '<button data-m="' + m[0] + '" class="' + (modo === m[0] ? "on" : "") + '">' + m[1] + "</button>";
+    }).join("");
+  }
+  function nuevo() {
+    ej = modo === "clase" ? genClase() : modo === "red" ? genRed() : genSub();
+    var h = '<p class="ipx-enun">' + ej.enun + '</p><div class="ipx-f">';
+    ej.campos.forEach(function (c) {
+      h += "<label><span>" + c.label + "</span>";
+      if (c.tipo === "sel") h += '<select data-id="' + c.id + '">' + c.op.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select>";
+      else h += '<input data-id="' + c.id + '" autocomplete="off" spellcheck="false" inputmode="' + (c.tipo === "num" ? "text" : "decimal") + '" placeholder="' + (c.tipo === "num" ? "62 o 2^6-2" : c.tipo === "masc" ? "255.255.255.0 o /24" : "0.0.0.0") + '">';
+      h += "<small></small></label>";
+    });
+    h += '</div><div class="ipx-btns"><button class="iconbtn" data-a="comp">✔️ Comprobar</button><button class="iconbtn" data-a="sol">👀 Ver solución</button><button class="iconbtn" data-a="otro">🔄 Otro ejercicio</button></div>' +
+         '<div class="ipx-res"></div><div class="ipx-pasos" hidden></div>';
+    box.innerHTML = h;
+  }
+  function campo(c) { return box.querySelector('[data-id="' + c.id + '"]'); }
+  function comprobar() {
+    var bien = 0;
+    ej.campos.forEach(function (c) {
+      var el = campo(c), ok = correcto(c, el.value);
+      el.parentNode.className = ok ? "ok" : "mal";
+      if (ok) bien++;
+    });
+    var n = ej.campos.length;
+    box.querySelector(".ipx-res").innerHTML = bien === n
+      ? "🎉 ¡Todo bien! Pulsa «🔄 Otro ejercicio» para seguir."
+      : "✅ " + bien + " de " + n + " bien. Corrige las casillas en rojo o pulsa «👀 Ver solución».";
+  }
+  function solucion() {
+    ej.campos.forEach(function (c) { campo(c).parentNode.querySelector("small").textContent = "Solución: " + mostrar(c); });
+    var p = box.querySelector(".ipx-pasos");
+    p.innerHTML = "<b>Paso a paso</b><br>" + ej.pasos.map(function (t, i) { return (i + 1) + ". " + t; }).join("<br>");
+    p.hidden = false;
+  }
+
+  barra.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    modo = b.getAttribute("data-m"); pintaModos(); nuevo();
+  });
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-a]"); if (!b) return;
+    var a = b.getAttribute("data-a");
+    if (a === "comp") comprobar(); else if (a === "sol") solucion(); else nuevo();
+  });
+  box.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") comprobar(); });
+
+  // para las pruebas automáticas
+  window.__ipx = { ej: function () { return ej; }, nuevo: function (m) { modo = m; pintaModos(); nuevo(); }, mostrar: mostrar, leerNum: leerNum, leerMasc: leerMasc };
+  pintaModos(); nuevo();
+})();
+</script>
+</body>
+</html>
